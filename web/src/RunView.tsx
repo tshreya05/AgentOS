@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, cap, fmtDay, fmtHours, type Gap, type RunDetail, type Verdict } from "./api";
 import { go, STATUS_LABEL } from "./App";
+import AgentRelay from "./components/reactbits/AgentRelay";
+import CountUp from "./components/reactbits/CountUp";
+import LatticeLoader from "./components/reactbits/LatticeLoader";
+import SpotlightCard from "./components/reactbits/SpotlightCard";
+import StatusMark from "./components/reactbits/StatusMark";
+import { AGENTS, STEP_AGENT, useColorScheme } from "./theme";
 
 const STEP_TEXT: Record<string, [string, string]> = {
   plan_tasks: ["Plan the tasks", "Sets out the four tasks and how each will be checked."],
@@ -22,15 +28,14 @@ const DECIDED_TEXT: Record<string, string> = {
 
 type Filter = "all" | "gaps" | "met";
 
-function useElapsed(since: string, active: boolean): string {
+function useElapsed(since: string, active: boolean): number {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!active) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [active]);
-  const s = Math.max(0, Math.round((now - new Date(since).getTime()) / 1000));
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  return Math.max(0, Math.round((now - new Date(since).getTime()) / 1000));
 }
 
 export default function RunView({ id, onChange }: { id: string; onChange: () => void }) {
@@ -144,32 +149,89 @@ export default function RunView({ id, onChange }: { id: string; onChange: () => 
   );
 }
 
-function Progress({ run, elapsed }: { run: RunDetail; elapsed: string }) {
+function Progress({ run, elapsed }: { run: RunDetail; elapsed: number }) {
+  const current = run.steps.find((s) => s.state === "running");
+  const nextUp = current ?? run.steps.find((s) => s.state === "pending");
+  const agent = STEP_AGENT[nextUp?.name ?? ""] ?? null;
+  const label =
+    run.status === "queued" ? "Waiting for the previous run to finish"
+      : run.status === "interrupted" ? "Stopped partway"
+        : (STEP_TEXT[current?.name ?? ""]?.[0] ?? "Starting") + "…";
   return (
-    <section className="card">
-      <div className="card-title-row">
-        <h2 className="card-title">
-          {run.status === "queued" ? "Waiting for the previous run to finish" : run.status === "interrupted" ? "Stopped partway" : "Working on it"}
-        </h2>
-        {run.status === "running" && <span className="muted mono">{elapsed}</span>}
+    <section className="card progress-card">
+      <div className="progress-top">
+        <LatticeLoader
+          label={label}
+          status={run.status === "interrupted" ? "error" : "working"}
+          errorLabel="Stopped partway"
+          pattern="ripple"
+          grid={4}
+          shape="round"
+          color="var(--accent)"
+          glow
+          elapsed={run.status === "running" ? elapsed : undefined}
+          showTimer={run.status === "running"}
+          className="progress-loader"
+        />
       </div>
       {run.status === "interrupted" && (
         <p className="muted">Finished steps are saved. Resume to continue from the next step.</p>
       )}
-      <ol className="steps">
-        {run.steps.map((s) => (
-          <li key={s.name} className={`step step-${s.state}`}>
-            <span className="step-icon" aria-hidden>
-              {s.state === "done" ? "✓" : s.state === "running" ? <span className="spinner" /> : ""}
-            </span>
-            <div>
-              <div className="step-title">{STEP_TEXT[s.name]?.[0] ?? s.name}</div>
-              <div className="step-desc">{STEP_TEXT[s.name]?.[1]}</div>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="progress-grid">
+        <ol className="steps">
+          {run.steps.map((s) => (
+            <li key={s.name} className={`step step-${s.state}`}>
+              <StatusMark
+                status={s.state === "done" ? "done" : s.state === "running" ? "running" : "pending"}
+                size={22}
+                strokeWidth={2}
+                color={s.state === "running" ? "var(--accent)" : "var(--muted)"}
+                doneColor="var(--met)"
+                className="step-mark"
+              />
+              <div>
+                <div className="step-title">{STEP_TEXT[s.name]?.[0] ?? s.name}</div>
+                <div className="step-desc">{STEP_TEXT[s.name]?.[1]}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="progress-relay" aria-hidden inert>
+          <div className="eyebrow-text">{agent ? "Working now" : "Planner"}</div>
+          <AgentRelay
+            agents={AGENTS}
+            value={agent ?? AGENTS[0].id}
+            onChange={() => undefined}
+            label="Planner"
+            width={320}
+            className={`relay${agent ? "" : " relay-idle"}`}
+          />
+        </div>
+      </div>
     </section>
+  );
+}
+
+const TONE_GLOW: Record<Verdict | "plan", string> = {
+  met: "rgba(52, 199, 123, 0.18)",
+  partial: "rgba(232, 184, 92, 0.18)",
+  missing: "rgba(242, 135, 123, 0.18)",
+  plan: "rgba(139, 155, 255, 0.2)",
+};
+
+function Tile({ tone, children }: { tone: Verdict | "plan"; children: React.ReactNode }) {
+  const scheme = useColorScheme();
+  return (
+    <SpotlightCard
+      theme={scheme}
+      className="stat"
+      spotlightColor={TONE_GLOW[tone]}
+      spotlightSize={260}
+      borderGlow={scheme === "dark" ? 0.7 : 0.4}
+      grain={0}
+    >
+      {children}
+    </SpotlightCard>
   );
 }
 
@@ -182,23 +244,25 @@ function Summary({ run }: { run: RunDetail }) {
       <Stat label="Met" value={count("met")} of={gaps.length} tone="met" />
       <Stat label="Partial" value={count("partial")} of={gaps.length} tone="partial" />
       <Stat label="Missing" value={count("missing")} of={gaps.length} tone="missing" />
-      <div className="stat">
+      <Tile tone="plan">
         <div className="stat-label">Study time planned</div>
-        <div className="stat-value">{planned === null ? "—" : fmtHours(planned)}</div>
+        <div className="stat-value">
+          {planned === null ? "—" : <CountUp to={planned} decimals={planned % 1 ? 1 : 0} suffix="h" duration={1.1} trigger="load" />}
+        </div>
         <div className="stat-sub">until {fmtDay(run.interview)}</div>
-      </div>
+      </Tile>
     </div>
   );
 }
 
 function Stat({ label, value, of, tone }: { label: string; value: number; of: number; tone: Verdict }) {
   return (
-    <div className="stat">
+    <Tile tone={tone}>
       <div className="stat-label"><span className={`dot dot-v-${tone}`} aria-hidden />{label}</div>
-      <div className="stat-value">{value}</div>
+      <div className="stat-value"><CountUp to={value} duration={0.9} trigger="load" /></div>
       <div className="stat-sub">of {of} requirements</div>
       <div className="bar"><span className={`bar-fill bar-${tone}`} style={{ width: `${of ? (value / of) * 100 : 0}%` }} /></div>
-    </div>
+    </Tile>
   );
 }
 

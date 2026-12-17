@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, fmtDay, type RunSummary } from "./api";
+import GradientText from "./components/reactbits/GradientText";
+import StatusMark, { type StatusMarkStatus } from "./components/reactbits/StatusMark";
 import NewRun from "./NewRun";
 import RunView from "./RunView";
 
@@ -15,6 +17,14 @@ function useHashRoute(): string {
 
 export const go = (path: string) => {
   window.location.hash = path;
+};
+
+const MARK: Record<RunSummary["status"], StatusMarkStatus> = {
+  queued: "pending",
+  running: "running",
+  done: "done",
+  failed: "failed",
+  interrupted: "cancelled",
 };
 
 const STATUS_LABEL: Record<RunSummary["status"], string> = {
@@ -54,17 +64,30 @@ export default function App() {
     <div className="shell">
       <aside className="sidebar">
         <a className="brand" href="#/">
-          <span className="brand-mark" aria-hidden>A</span>
-          AgentOS
+          <span className="brand-mark" aria-hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <path d="M4 19 12 5l8 14M7.5 13.5h9" />
+            </svg>
+          </span>
+          <GradientText colors={["#8b9bff", "#c084fc", "#5eead4", "#8b9bff"]} animationSpeed={10} className="brand-text">
+            AgentOS
+          </GradientText>
         </a>
-        <button className="btn btn-primary btn-block" onClick={() => go("/")}>
-          New analysis
+        <button className="btn btn-new btn-block" onClick={() => go("/")}>
+          <span aria-hidden>+</span> New analysis
         </button>
         <nav className="run-list" aria-label="Past runs">
           {runs.length > 0 && <div className="nav-label">Runs</div>}
           {runs.map((r) => (
             <a key={r.id} href={`#/run/${r.id}`} className={`run-link${r.id === runId ? " active" : ""}`}>
-              <span className={`dot dot-${r.status}`} aria-hidden />
+              <StatusMark
+                status={MARK[r.status]}
+                size={14}
+                strokeWidth={2}
+                doneColor="var(--met)"
+                errorColor="var(--missing)"
+                className="run-mark"
+              />
               <span className="run-link-text">
                 <span className="run-link-title">{r.jd_title}</span>
                 <span className="run-link-meta">
@@ -74,9 +97,10 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <p className="sidebar-foot">
-          Runs on this computer only. Resumes are read by the local model and never uploaded.
-        </p>
+        <div className="sidebar-foot">
+          <span className="local-pill"><span className="local-dot" aria-hidden />Local model</span>
+          <p>Runs on this computer only. Resumes are read by the local model and never uploaded.</p>
+        </div>
       </aside>
       <main className="main">
         {offline && (
