@@ -1,0 +1,33 @@
+[project]
+name = "agentos"
+version = "0.0.1"
+description = "Personal AI operating system: resume + job description -> gap analysis -> study plan"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+# Added in later phases (kept here so the plan is visible):
+# phase1 = ["pypdf", "pdfplumber", "python-docx"]
+# phase2 = ["mcp", "anthropic"]
+# phase3 = ["langgraph", "langchain-mcp-adapters"]
+# phase5 = ["fastapi", "uvicorn", "psycopg[binary]"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["agentos*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

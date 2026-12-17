@@ -1,0 +1,23 @@
+{
+  "pair_id": "p00",
+  "requirements": [
+    {"id": "R1", "text": "3+ years of Python in production", "skill": "Python", "priority": "must"},
+    {"id": "R2", "text": "Experience with Kubernetes", "skill": "Kubernetes", "priority": "must"},
+    {"id": "R3", "text": "Familiarity with GraphQL is a plus", "skill": "GraphQL", "priority": "nice"}
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [{"resume_line": 12, "quote": "Built and ran Python services for 4 years at Acme"}],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [{"resume_line": 18, "quote": "Deployed containers with Docker Compose"}],
+      "note": "Containers yes, no orchestration shown."
+    },
+    {"requirement_id": "R3", "status": "missing", "evidence": [], "note": ""}
+  ]
+}
