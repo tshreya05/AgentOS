@@ -10,3 +10,4 @@ node_modules/
 # Real pairs are named r01, r02...; synthetic pairs (s01...) are committed.
 eval/pairs/r*/
 data/
+eval/real_resume/

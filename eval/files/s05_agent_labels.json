@@ -1,0 +1,136 @@
+{
+  "pair_id": "s05",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of product management experience",
+      "skill": "Product management",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Experience owning developer-facing products or APIs",
+      "skill": "Developer-facing products / APIs",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Strong data skills, including writing your own SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "B2B SaaS experience",
+      "skill": "B2B SaaS",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience leading work across multiple engineering teams",
+      "skill": "Cross-team leadership",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Pricing and packaging experience",
+      "skill": "Pricing / packaging",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "A technical background (computer science degree or former engineer)",
+      "skill": "Technical background",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Experience with usage-based billing",
+      "skill": "Usage-based billing",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 13,
+          "quote": "Associate Product Manager, Ledgerline (2021 – 2022)"
+        },
+        {
+          "resume_line": 8,
+          "quote": "Product Manager, Ledgerline (2022 – Present)"
+        }
+      ],
+      "note": "About 5 years of PM-titled roles by job dates. The summary says 4 years. Close call."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Managed the backlog for the integrations team (QuickBooks and Xero connectors)"
+        }
+      ],
+      "note": "The invoicing product and connectors are not described as developer-facing APIs."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "Product discovery, roadmapping, PRDs, Jira, Amplitude, SQL (basic), Figma (viewing and commenting)"
+        }
+      ],
+      "note": "SQL (basic) appears only in the skills list. Amplitude dashboards are related but are not SQL work."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "Product manager with 4 years in B2B SaaS, previously 2 years as a business analyst."
+        },
+        {
+          "resume_line": 9,
+          "quote": "Own the invoicing product across 3 engineering squads; grew paid adoption from 18% to 31% of accounts"
+        }
+      ],
+      "note": "The B2B SaaS claim comes from the summary, but the job bullets show account-based SaaS work."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Own the invoicing product across 3 engineering squads; grew paid adoption from 18% to 31% of accounts"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "missing",
+      "evidence": [],
+      "note": "No pricing or packaging work is described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": "Business and commerce background. No CS degree or engineering role."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

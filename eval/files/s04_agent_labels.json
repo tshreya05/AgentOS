@@ -1,0 +1,182 @@
+{
+  "pair_id": "s04",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years applying machine learning in production",
+      "skill": "ML in production",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Experience building recommender systems",
+      "skill": "Recommender systems",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Deep learning with PyTorch",
+      "skill": "PyTorch",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Experimentation",
+      "skill": "Experimentation",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Causal inference",
+      "skill": "Causal inference",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Spark or another distributed data processing tool",
+      "skill": "Spark",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "MLOps: model deployment and monitoring",
+      "skill": "MLOps",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "CI/CD for ML",
+      "skill": "CI/CD for ML",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Experience with LLMs or embeddings",
+      "skill": "LLMs / embeddings",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Travel or marketplace domain experience",
+      "skill": "Travel / marketplace",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "PhD in a quantitative field",
+      "skill": "PhD",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Senior Data Scientist, Harbourline Grocers (2021 – Present)"
+        },
+        {
+          "resume_line": 10,
+          "quote": "Deployed models as batch jobs on Airflow and monitored drift with custom Python checks"
+        }
+      ],
+      "note": "Production ML from 2021 by job dates, about 5.5 years. Earlier roles add more."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built a content recommendation model: matrix factorisation, later a two-tower neural network in TensorFlow"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built a content recommendation model: matrix factorisation, later a two-tower neural network in TensorFlow"
+        }
+      ],
+      "note": "TensorFlow is shown, not PyTorch. The JD asks for PyTorch specifically."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Designed the experiment framework for pricing tests across 300 stores"
+        },
+        {
+          "resume_line": 15,
+          "quote": "Ran online A/B tests that raised click-through by 6%"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 23,
+          "quote": "Methods: Forecasting, recommender systems, causal inference, experimentation"
+        }
+      ],
+      "note": "Causal inference appears only in the skills list."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "Data: Spark, Airflow, BigQuery"
+        }
+      ],
+      "note": "Spark is listed in the skills list only. Airflow is related but is a scheduler, not a distributed processing tool."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Deployed models as batch jobs on Airflow and monitored drift with custom Python checks"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "missing",
+      "evidence": [],
+      "note": "No CI/CD for ML is described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": "M.Sc. only. No PhD is listed."
+    }
+  ]
+}

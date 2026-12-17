@@ -1,0 +1,161 @@
+{
+  "pair_id": "s12",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of iOS development",
+      "skill": "iOS development",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Swift",
+      "skill": "Swift",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "SwiftUI",
+      "skill": "SwiftUI",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Combine or Swift Concurrency (async/await)",
+      "skill": "Combine / Swift Concurrency",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Secure storage (Keychain)",
+      "skill": "Keychain",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Mobile app security practices",
+      "skill": "Mobile security",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "CI/CD for mobile apps",
+      "skill": "CI/CD for mobile",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Accessibility (VoiceOver, Dynamic Type)",
+      "skill": "Accessibility",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Kotlin Multiplatform",
+      "skill": "Kotlin Multiplatform",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Fintech experience",
+      "skill": "Fintech",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "iOS Developer, Spree Mobility (2023 – Present)"
+        },
+        {
+          "resume_line": 13,
+          "quote": "Junior iOS Developer, Kiezapp (2022 – 2023)"
+        }
+      ],
+      "note": "About 4 years by job dates, which matches the summary. Under the 5+ requirement."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Maintained UIKit screens in Swift and some legacy Objective-C"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built the ride-booking flow in SwiftUI for an app with 600k monthly users"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "Swift, SwiftUI, UIKit, Objective-C (reading), Core Data, Combine, XCTest, Fastlane, Git"
+        }
+      ],
+      "note": "Combine appears only in the skills list. No async/await work is described."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "missing",
+      "evidence": [],
+      "note": "Keychain is not mentioned. Core Data is storage, not secure storage."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "missing",
+      "evidence": [],
+      "note": "No security practices described. Payment SDK integration is not the same thing."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Wrote unit tests with XCTest and set up Fastlane for TestFlight releases"
+        }
+      ],
+      "note": "Fastlane release automation is mobile CI/CD. No CI system is named."
+    },
+    {
+      "requirement_id": "R8",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Integrated Apple Pay and the Stripe SDK"
+        }
+      ],
+      "note": "Payments integration is related to fintech, but it is not a fintech role."
+    }
+  ]
+}

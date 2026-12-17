@@ -1,11 +1,12 @@
 {
   "analyser": "baseline",
+  "model": null,
   "as_of": "2026-12-17",
   "pairs": 15,
   "overall": {
     "gap_recall": 0.945,
-    "gap_precision": 0.802,
-    "status_accuracy": 0.766,
+    "gap_precision": 0.812,
+    "status_accuracy": 0.78,
     "grounding": 1.0,
     "unsafe_citations": 0,
     "requirements": 141,
@@ -15,21 +16,21 @@
   "confusion": [
     {
       "gold": "met",
-      "pred_met": 51,
-      "pred_partial": 9,
+      "pred_met": 52,
+      "pred_partial": 8,
       "pred_missing": 8
     },
     {
       "gold": "partial",
       "pred_met": 3,
       "pred_partial": 13,
-      "pred_missing": 10
+      "pred_missing": 9
     },
     {
       "gold": "missing",
       "pred_met": 1,
       "pred_partial": 2,
-      "pred_missing": 44
+      "pred_missing": 45
     }
   ],
   "per_pair": [
@@ -271,7 +272,7 @@
           "id": "R1",
           "gold": "met",
           "pred": "partial",
-          "note": "9.9 dated years overall; the specific area is not identified."
+          "note": "Listed in skills only."
         },
         {
           "id": "R2",
@@ -674,7 +675,7 @@
       "read": "resume.pdf",
       "gap_recall": null,
       "gap_precision": 0.0,
-      "status_accuracy": 0.818,
+      "status_accuracy": 0.909,
       "grounding": 1.0,
       "unsafe_citations": 0,
       "requirements": 11,
@@ -684,8 +685,8 @@
         {
           "id": "R1",
           "gold": "met",
-          "pred": "partial",
-          "note": "7.9 dated years overall; the specific area is not identified."
+          "pred": "met",
+          "note": ""
         },
         {
           "id": "R2",
@@ -896,7 +897,7 @@
       "read": "resume.pdf",
       "gap_recall": 1.0,
       "gap_precision": 0.8,
-      "status_accuracy": 0.714,
+      "status_accuracy": 0.857,
       "grounding": 1.0,
       "unsafe_citations": 0,
       "requirements": 7,
@@ -917,7 +918,7 @@
         },
         {
           "id": "R3",
-          "gold": "partial",
+          "gold": "missing",
           "pred": "missing",
           "note": ""
         },

@@ -1,0 +1,167 @@
+{
+  "pair_id": "s03",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "2+ years in a data analyst role",
+      "skill": "Data analyst experience",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Strong SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Experience with a BI tool (Looker, Tableau or Power BI)",
+      "skill": "BI tools",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Experience designing A/B tests",
+      "skill": "A/B testing",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience analysing A/B tests",
+      "skill": "A/B testing",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Python or R for analysis",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "dbt or data modelling in a cloud warehouse",
+      "skill": "Data modelling",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Looker and LookML specifically",
+      "skill": "Looker",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Familiarity with marketing attribution",
+      "skill": "Marketing attribution",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Statistics coursework (regression, hypothesis testing)",
+      "skill": "Statistics",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Data Analyst, Northpeak Retail (2023 – Present)"
+        }
+      ],
+      "note": "About 3.5 years in the Northpeak role alone."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL in Snowflake to model customer cohorts and repeat-purchase rates"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built weekly sales dashboards in Tableau used by 12 regional managers"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Analysed A/B tests for checkout changes and presented results to the product team"
+        }
+      ],
+      "note": "Analysis is shown. Designing tests is not stated."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Analysed A/B tests for checkout changes and presented results to the product team"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Automated a monthly Excel report with Python (pandas), saving 6 hours per month"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL in Snowflake to model customer cohorts and repeat-purchase rates"
+        }
+      ],
+      "note": "Snowflake is a cloud warehouse, and cohort modelling is shown. dbt and formal data modelling are not named."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "SQL, Snowflake, Tableau, Excel (advanced), Python (pandas), Google Data Studio, basic statistics"
+        }
+      ],
+      "note": "Only listed as basic statistics in the skills list, with no coursework."
+    }
+  ]
+}

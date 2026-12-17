@@ -21,7 +21,7 @@ Calendar (Milestone 2) and Gmail (Milestone 3) come only after the MVP loop is m
 |---|---|
 | 1 developer, full-time (~35 focused hrs/week) | Part-time (~15 hrs/week): durations grow ~2.3x (see §6) |
 | Comfortable with Python + React; new to LangGraph/MCP | Already experienced with LangGraph: save ~1 week |
-| One LLM provider (e.g. Claude) via API | Supporting several providers adds ~1 week |
+| One local LLM via Ollama (`qwen2.5:7b`); no cloud API, resumes stay on this machine | A bigger model needs more RAM/GPU; supporting several providers adds ~1 week |
 | Personal / small-team use, not public SaaS | Public launch adds security review, billing, Google OAuth app verification |
 | A second person can review ~20 resume/JD pairs for the eval set | Without a reviewer, the "definition of done" cannot be measured |
 
@@ -29,12 +29,12 @@ Calendar (Milestone 2) and Gmail (Milestone 3) come only after the MVP loop is m
 
 1. **Definition of done is not measurable.** "Gaps match what a human reviewer would identify" needs numbers.
    Proposed MVP targets on a 20-pair test set: gap **recall ≥ 0.75**, **precision ≥ 0.80**, **grounding ≥ 95%**
-   (every gap claim cites a resume line or "not found"), **zero** unapproved actions, **p95 latency < 3 min**, **cost < $0.50/run**.
+   (every gap claim cites a resume line or "not found"), **zero** unapproved actions, **p95 latency < 3 min** on this laptop (no API cost: the model runs locally).
 2. **The roadmap skips the product layer.** FastAPI endpoints and the React UI are in the architecture but not in the 6 steps. Added as Phase 5.
 3. **The eval set is on the critical path but unplanned.** Collecting and labelling pairs takes real time; it starts in week 1.
 4. **The MVP infrastructure is heavier than needed.** Use SQLite + local disk for Phases 1–4; move to PostgreSQL + object storage in Phase 5 (LangGraph's Postgres checkpointer makes this a small switch).
 5. **Planner vs. one workflow.** With a single workflow, the Planner should produce a *task list with completion criteria*, but routing can stay mostly fixed. Real dynamic tool selection is proven in Milestone 2 when Calendar arrives.
-6. **Getting started** lacks an LLM SDK, resume parsing libraries, and a test framework. Add: `anthropic` (or chosen provider), `pypdf`/`pdfplumber`, `python-docx`, `pydantic`, `pytest`, an MCP filesystem server, and a tracing tool (Langfuse or OpenTelemetry).
+6. **Getting started** lacks an LLM SDK, resume parsing libraries, and a test framework. Add: `ollama` (local model client), `pypdf`/`pdfplumber`, `python-docx`, `pydantic`, `pytest`, an MCP filesystem server, and a tracing tool (Langfuse or OpenTelemetry).
 
 ## 4. Phased plan
 
@@ -190,7 +190,7 @@ Fastest credible path if time is tight: skip Phase 5's React UI and ship the MVP
 ## 9. Week-1 checklist (start here)
 
 - [x] Create repo and project skeleton (`agentos/`, `agentos/agents/`, `agentos/mcp/`, `eval/`, `tests/`, `web/`) — 2026-12-17
-- [ ] Choose LLM provider and model; put the API key in `.env` (copy `.env.example`)
+- [x] Choose LLM provider and model: local Ollama, `qwen2.5:7b` (`.env`) — 2026-12-17
 - [ ] Gather 20 resume/JD pairs; strip personal data
 - [x] Write the labelling guide (`eval/LABELLING_GUIDE.md`) — 2026-12-17
 - [ ] Get labels from a reviewer; second reviewer on p01–p05
@@ -218,5 +218,5 @@ pairs are probably too easy: resumes, skill list and draft labels all came from 
 so their wording lines up. Consequences:
 1. The agent's target becomes **beat the baseline**, mainly on status accuracy (0.77) and on
    partial verdicts, where the baseline is weakest (13 of 26 correct).
-2. The 5 real pairs (r01–r05) and the independent human label review matter more than planned;
+2. The 4 real pairs (r01–r04) and the independent human label review matter more than planned;
    report real and synthetic scores separately.

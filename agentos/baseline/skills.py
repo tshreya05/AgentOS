@@ -99,6 +99,14 @@ SKILLS: list[Skill] = [
     _s("ISTQB", T, r"\bistqb\b"),
     # design
     _s("Figma", T, r"\bfigma\b"),
+    # generative AI and tooling
+    _s("LangChain", T, r"\blangchain\b"),
+    _s("LangGraph", T, r"\blanggraph\b"),
+    _s("LlamaIndex", T, r"\bllama ?index\b"),
+    _s("Hugging Face", T, r"\bhugging ?face\b", r"\btransformers library\b"),
+    _s("MLflow", T, r"\bmlflow\b"),
+    _s("Azure", T, r"\bazure\b"),
+    _s("Git", T, r"\bgit\b", r"\bgithub\b", r"\bgitlab\b"),
     # concepts
     _s("REST APIs", C, r"\brest(ful)?\s+(apis?|endpoints|services)\b", r"\brestful\b"),
     _s("Automated testing", C, r"\bautomated test", r"\bunit tests?\b", r"\bcomponent tests?\b",
@@ -175,6 +183,17 @@ SKILLS: list[Skill] = [
     _s("Healthcare", C, r"\bhealthcare\b", r"\bhipaa\b"),
     _s("Insurance", C, r"\binsurance\b"),
     _s("HTML and CSS", C, r"\bhtml\b", r"\bcss\b"),
+    _s("Agent frameworks", C, r"\bagent(ic)? (frameworks?|workflows?|systems?)\b",
+       r"\blangchain\b", r"\blanggraph\b", r"\bllama ?index\b", r"\bcrewai\b",
+       r"\bautogen\b", r"\bmulti-agent\b"),
+    _s("Prompt engineering", C, r"\bprompt (engineering|design|templates?|tuning)\b"),
+    _s("NLP", C, r"\bnlp\b", r"\bnatural language processing\b", r"\btokeni[sz](ation|er)\b",
+       r"\btransformers?\b"),
+    _s("Machine learning", C, r"\bmachine learning\b", r"\bscikit-learn\b", r"\bsklearn\b",
+       r"\bxgboost\b", r"\bregression\b", r"\bclassification\b"),
+    _s("Cloud platforms", C, r"\baws\b", r"\bazure\b", r"\bgcp\b", r"\bgoogle cloud\b"),
+    _s("Certifications", C, r"\bcertifi(ed|cate|cation)\b"),
+    _s("Manufacturing", C, r"\bmanufactur(ing|er)\b", r"\bautomotive\b", r"\bplant\b"),
 ]
 
 # If a skill is not found, finding one of these counts as weaker ("partial") evidence.

@@ -1,0 +1,161 @@
+{
+  "pair_id": "s07",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years in SRE, DevOps or infrastructure engineering",
+      "skill": "SRE / DevOps",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Running Kubernetes in production",
+      "skill": "Kubernetes",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Infrastructure as code (Terraform)",
+      "skill": "Terraform",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Defining SLOs",
+      "skill": "SLOs",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Leading incident response",
+      "skill": "Incident response",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Programming in Go or Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Building CI/CD pipelines (GitHub Actions, Argo CD or similar)",
+      "skill": "CI/CD",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Healthcare compliance (HIPAA or similar)",
+      "skill": "Healthcare compliance",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Service mesh (Istio, Linkerd)",
+      "skill": "Service mesh",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Google Cloud Platform",
+      "skill": "GCP",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 13,
+          "quote": "Systems Engineer, Gulfnet Hosting (2018 – 2022)"
+        },
+        {
+          "resume_line": 5,
+          "quote": "SRE with 8 years in infrastructure and operations, 4 of them focused on the reliability of cloud platforms."
+        }
+      ],
+      "note": "Infrastructure roles from 2016 by job dates, and 2018 onward is clearly the SRE/DevOps-style work."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "missing",
+      "evidence": [],
+      "note": "Kubernetes is not mentioned anywhere in the resume."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Managed infrastructure with Terraform across 3 AWS accounts"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Defined SLOs and error budgets for 30 customer-facing services; cut paging volume by 45%"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Incident commander for 20+ major incidents; ran blameless postmortems"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 15,
+          "quote": "Wrote Bash and Python automation for backups and patching"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "AWS, Terraform, Ansible, Linux, Docker, Prometheus, Grafana, OpenSearch, Python, Bash, Jenkins"
+        }
+      ],
+      "note": "Jenkins is a similar CI tool, but it appears only in the skills list. No pipeline work is described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": "AWS only. No GCP."
+    }
+  ]
+}

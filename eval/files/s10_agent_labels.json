@@ -1,0 +1,206 @@
+{
+  "pair_id": "s10",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years in machine learning engineering",
+      "skill": "ML engineering",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Production experience with LLMs",
+      "skill": "LLMs",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Production experience with RAG",
+      "skill": "RAG",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Production experience with fine-tuning",
+      "skill": "Fine-tuning",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "PyTorch",
+      "skill": "PyTorch",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Building evaluation frameworks for ML or LLM systems",
+      "skill": "Evaluation frameworks",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Deploying models as services (Docker, Kubernetes)",
+      "skill": "Model deployment",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Strong Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Vector databases",
+      "skill": "Vector databases",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Published research",
+      "skill": "Research",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Search or ranking experience",
+      "skill": "Search / ranking",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Senior ML Engineer, Lexora (2023 – Present)"
+        },
+        {
+          "resume_line": 13,
+          "quote": "ML Engineer, Searchwell (2020 – 2023)"
+        }
+      ],
+      "note": "ML engineering from 2020 by job dates, about 6 years."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Fine-tuned open-weight language models with PyTorch and LoRA for ticket classification; macro-F1 rose from 0.71 to 0.86"
+        },
+        {
+          "resume_line": 9,
+          "quote": "Built a retrieval-augmented generation (RAG) pipeline over 2 million support articles using embeddings and pgvector"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built a retrieval-augmented generation (RAG) pipeline over 2 million support articles using embeddings and pgvector"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Fine-tuned open-weight language models with PyTorch and LoRA for ticket classification; macro-F1 rose from 0.71 to 0.86"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built a learning-to-rank model in PyTorch for an e-commerce search engine"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Built the offline evaluation harness for LLM features: golden sets, LLM-as-judge scoring and regression gates in CI"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Served models with FastAPI on Kubernetes; GPU autoscaling cut inference cost by 30%"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "Built churn models in Python and scikit-learn"
+        },
+        {
+          "resume_line": 20,
+          "quote": "Python, PyTorch, Hugging Face Transformers, LoRA, RAG, pgvector, FastAPI, Docker, Kubernetes, MLflow, SQL, AWS"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built a retrieval-augmented generation (RAG) pipeline over 2 million support articles using embeddings and pgvector"
+        }
+      ],
+      "note": "pgvector, a vector database."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 26,
+          "quote": "\"Cheap negatives for dense retrieval\", workshop paper, 2022"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built a learning-to-rank model in PyTorch for an e-commerce search engine"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

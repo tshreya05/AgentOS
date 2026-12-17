@@ -58,7 +58,7 @@ def _evidence(line: ResumeLine) -> list[Evidence]:
 
 def judge(req: Requirement, resume: ParsedResume, as_of: date) -> Gap:
     # Skip the header (name/contact) and section-heading lines when searching.
-    lines = [ln for ln in resume.lines if ln.section is not None and ln.text.lower() != ln.section]
+    lines = [ln for ln in resume.lines if ln.section is not None and not ln.is_heading]
     skills = _target_skills(req.text)
     years = _YEARS.search(req.text)
     needed = int(years.group(1)) if years else None

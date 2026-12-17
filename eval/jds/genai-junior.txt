@@ -1,0 +1,19 @@
+Junior Generative AI Engineer (Graduate) — Halden Industrial Systems (fictional)
+Location: Bengaluru or Delhi NCR (hybrid)
+
+About the role
+Join the applied AI team and help prototype LLM features with senior engineers.
+
+Requirements
+- Python
+- Machine learning fundamentals (scikit-learn or similar)
+- Deep learning with PyTorch or TensorFlow
+- NLP fundamentals: tokenisation, embeddings and transformer models
+- A hands-on project using LLMs or RAG
+- Version control with Git
+- Clear written communication of technical work
+
+Nice to have
+- LangChain or LangGraph
+- A cloud certification
+- A research paper or publication

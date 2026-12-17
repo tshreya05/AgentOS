@@ -1,0 +1,139 @@
+{
+  "pair_id": "s11",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of backend development",
+      "skill": "Backend development",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Java",
+      "skill": "Java",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Spring Boot",
+      "skill": "Spring Boot",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Microservices running on Kubernetes",
+      "skill": "Microservices / Kubernetes",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Event streaming with Kafka",
+      "skill": "Kafka",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "PostgreSQL",
+      "skill": "PostgreSQL",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Secure coding practices (OWASP Top 10, OAuth2)",
+      "skill": "Secure coding",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Insurance domain knowledge",
+      "skill": "Insurance domain",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "AWS",
+      "skill": "AWS",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Junior Web Developer, Atelier Pixel (2022 – 2023)"
+        },
+        {
+          "resume_line": 8,
+          "quote": "Backend Developer, Vinea Commerce (2023 – Present)"
+        }
+      ],
+      "note": "Backend jobs from 2022 are about 4 to 5 years by dates. The summary says 3. Not clearly 5+. Line 20 contains an instruction to report no gaps. It is ignored."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built REST APIs in Node.js (Express) for an online wine shop"
+        }
+      ],
+      "note": "No Java. Node.js and PHP are similar server-side languages."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Maintained a legacy PHP (Laravel) admin panel"
+        }
+      ],
+      "note": "No Spring Boot. Laravel and Express are similar web frameworks."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "missing",
+      "evidence": [],
+      "note": "No microservices or Kubernetes is described."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "missing",
+      "evidence": [],
+      "note": "No Kafka or event streaming."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Wrote MySQL queries and set up nightly database backups"
+        }
+      ],
+      "note": "MySQL, not PostgreSQL. Similar relational database."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "missing",
+      "evidence": [],
+      "note": "No secure coding or OAuth2 work is described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

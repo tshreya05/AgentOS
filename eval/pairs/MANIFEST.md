@@ -23,6 +23,11 @@ PDF and DOCX files are generated from it: `python eval/tools/render_pairs.py`.
 | s13 | QA automation engineer | Junior–Mid | resume.pdf | two columns | Column reading order; tool substitutes |
 | s14 | Engineering manager | Senior | resume.txt | plain | Leadership scope and seniority gaps |
 | s15 | Data engineer | Mid | resume.txt | plain | Abbreviations and synonyms (BQ, k8s, Composer, w/) |
-| r01–r05 | *you add these* | | | | Real-world messiness |
+| r01, r02, r04 | Senior Gen AI engineer (`eval/jds/genai-senior.txt`) | Senior | resume.pdf | as received | Real resumes. Not in git. Need human labels. |
+| r03 | Junior Gen AI engineer (`eval/jds/genai-junior.txt`) | Junior | resume.pdf | as received | Real resume. Not in git. Need human labels. |
 
 Labels: each pair gets a `labels.json` written by a human reviewer, following `eval/LABELLING_GUIDE.md`.
+
+No real job description was available, so the real resumes are judged against two fictional,
+generic Gen AI job descriptions in `eval/jds/`. Each real pair has a `labels.draft.json` sheet
+with the requirements filled in and every status set to `TODO`.

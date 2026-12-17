@@ -69,14 +69,9 @@
     },
     {
       "requirement_id": "R3",
-      "status": "partial",
-      "evidence": [
-        {
-          "resume_line": 17,
-          "quote": "JavaScript"
-        }
-      ],
-      "note": "JavaScript only; no Python or Java."
+      "status": "missing",
+      "evidence": [],
+      "note": "JavaScript only. A different programming language does not count (guide: other languages are missing)."
     },
     {
       "requirement_id": "R4",

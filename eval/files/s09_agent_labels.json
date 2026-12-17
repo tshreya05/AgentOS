@@ -1,0 +1,138 @@
+{
+  "pair_id": "s09",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "1+ year of experience in an analytics role, or equivalent experience",
+      "skill": "Analytics experience",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Excel",
+      "skill": "Excel",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Data visualisation (Power BI preferred)",
+      "skill": "Data visualisation",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Communicating findings to non-technical stakeholders",
+      "skill": "Stakeholder communication",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "A degree in a quantitative subject",
+      "skill": "Quantitative degree",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Python",
+      "skill": "Python",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Knowledge of the energy sector",
+      "skill": "Energy sector",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Analysed exam results by topic and year group to set the department's teaching priorities"
+        }
+      ],
+      "note": "Analysis work in a teaching role, not an analytics job. The JD allows equivalent experience, so this could be read as met. Close call."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "Bike-share case study: used SQL in BigQuery to compare member and casual riders"
+        }
+      ],
+      "note": "Project work, which counts."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Built an Excel tracker of assessment results for the department and used it to flag students for support"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 16,
+          "quote": "UK house prices: cleaned 1 million rows with Python (pandas) and visualised trends in Tableau Public"
+        }
+      ],
+      "note": "Tableau Public is a similar tool. Power BI is not named."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Presented attainment trends to the senior leadership team each term"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "B.Sc. Mathematics, University of Leeds, 2018"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 16,
+          "quote": "UK house prices: cleaned 1 million rows with Python (pandas) and visualised trends in Tableau Public"
+        }
+      ],
+      "note": "Pandas project work. The skills list rates it as beginner."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

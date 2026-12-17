@@ -1,0 +1,144 @@
+{
+  "pair_id": "s14",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of people management",
+      "skill": "People management",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Experience managing managers",
+      "skill": "Managing managers",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Hiring and growing engineering teams",
+      "skill": "Hiring / team growth",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Owning budgets",
+      "skill": "Budget ownership",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Headcount planning",
+      "skill": "Headcount planning",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Platform or infrastructure domain experience",
+      "skill": "Platform / infrastructure",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Cross-functional leadership with product and design",
+      "skill": "Cross-functional leadership",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Leading remote or distributed teams",
+      "skill": "Distributed teams",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Experience at a company scaling past 500 engineers",
+      "skill": "Scale past 500 engineers",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Engineering Manager, Payments, Zestwave (2022 – Present)"
+        },
+        {
+          "resume_line": 13,
+          "quote": "Tech Lead, Zestwave (2020 – 2022)"
+        }
+      ],
+      "note": "Leading people from 2020 by job dates gives about 6 years, but the Tech Lead role is mostly leadership rather than formal people management. Close call."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "missing",
+      "evidence": [],
+      "note": "The resume describes managing engineers, not managers."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Hired 9 engineers and designed the interview loop for backend roles"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "missing",
+      "evidence": [],
+      "note": "No budget ownership is described."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Hired 9 engineers and designed the interview loop for backend roles"
+        }
+      ],
+      "note": "Hiring is related to headcount planning, but planning itself is not described."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Cut incident count by 40% by introducing on-call reviews and SLOs"
+        }
+      ],
+      "note": "Payments and reliability work is related, but platform or infrastructure ownership is not stated."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Partner with product and design on quarterly OKRs and the roadmap"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

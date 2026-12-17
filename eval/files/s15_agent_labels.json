@@ -1,0 +1,176 @@
+{
+  "pair_id": "s15",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "3+ years in data engineering",
+      "skill": "Data engineering",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Apache Airflow",
+      "skill": "Airflow",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "BigQuery or Snowflake",
+      "skill": "BigQuery",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Stream processing (Kafka, Apache Beam or Flink)",
+      "skill": "Stream processing",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Data modelling with dbt",
+      "skill": "dbt",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Infrastructure as code (Terraform)",
+      "skill": "Terraform",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Kubernetes",
+      "skill": "Kubernetes",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "AWS",
+      "skill": "AWS",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Data Engineer, Mobipay Ghana (2023 – Present)"
+        },
+        {
+          "resume_line": 13,
+          "quote": "Junior Data Engineer, Agrilink (2022 – 2023)"
+        }
+      ],
+      "note": "About 4 years by job dates."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "ETL from MySQL to BQ w/ Python + cron"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "ETL from MySQL to BQ w/ Python + cron"
+        }
+      ],
+      "note": "MySQL is a SQL database. SQL is also listed in the skills."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Orchestrated 120 DAGs in Cloud Composer; wrote CI checks for DAG code"
+        }
+      ],
+      "note": "Cloud Composer is managed Airflow. Skills list it as Composer/Airflow."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built streaming ingestion w/ Pub/Sub + Dataflow (Apache Beam) into BQ, ~50M events/day"
+        }
+      ],
+      "note": "BQ is BigQuery."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built streaming ingestion w/ Pub/Sub + Dataflow (Apache Beam) into BQ, ~50M events/day"
+        }
+      ],
+      "note": "Apache Beam through Dataflow."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Modelled the finance mart in dbt; added tests + docs"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "Python, SQL, BQ, GCS, Pub/Sub, Dataflow, Composer/Airflow, dbt, k8s, Spark, Terraform (basic), Git"
+        }
+      ],
+      "note": "Terraform appears only in the skills list, marked basic."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Ran custom Spark workloads on GKE (k8s)"
+        }
+      ],
+      "note": "k8s is Kubernetes."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": "GCP only."
+    }
+  ]
+}

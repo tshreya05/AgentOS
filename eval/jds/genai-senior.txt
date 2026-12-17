@@ -1,0 +1,23 @@
+Senior Generative AI Engineer — Halden Industrial Systems (fictional)
+Location: Bengaluru or Delhi NCR (hybrid)
+
+About the role
+Build LLM-powered assistants and document search for engineering, quality and plant teams.
+
+Requirements
+- 4+ years of software or machine learning engineering
+- Python
+- Building applications with large language models (LLMs)
+- Retrieval-augmented generation (RAG) with a vector database
+- Prompt engineering and evaluating LLM output quality
+- Agent frameworks such as LangChain or LangGraph
+- Fine-tuning language models (LoRA or similar)
+- Deploying ML services with Docker on a cloud platform (AWS, Azure or GCP)
+- Building REST APIs with FastAPI or Flask
+- SQL
+
+Nice to have
+- Kubernetes
+- MLOps tooling (MLflow or similar)
+- Experience in manufacturing or automotive
+- Published research

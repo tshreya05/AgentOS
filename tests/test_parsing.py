@@ -1,8 +1,10 @@
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from agentos.parsing.jd import parse_jd
-from agentos.parsing.resume import load_resume, primary_resume_file
+from agentos.parsing.resume import load_resume, primary_resume_file, section_of
 
 PAIRS = Path(__file__).resolve().parents[1] / "eval" / "pairs"
 
@@ -26,6 +28,32 @@ def test_experience_years_merges_overlaps(tmp_path: Path) -> None:
     text = "N\nc\nEXPERIENCE\nA, X (2020 – 2022)\nB, Y (2021 – Present)\nC, Z (Jun 2018 – Jan 2019)\n"
     years = load_resume(_write(tmp_path, text)).experience_years(date(2024, 1, 1))
     assert years == 4.6  # 2020-2024 merged (4.0) + Jun 2018-Jan 2019 (0.58)
+
+
+@pytest.mark.parametrize("line, section", [
+    ("PROFESSIONAL SUMMARY", "summary"),
+    ("CORE TECHNICAL SKILLS", "skills"),
+    ("Work Experience", "experience"),
+    ("ACADEMIC / AI PROJECTS", "projects"),
+    ("Educational Details", "education"),
+    ("Personal Details", "personal"),
+    ("Data Science & Analytics:", None),      # ends with a colon: a skills sub-label
+    ("Senior Engineer, Acme 2020", None),     # has digits
+    ("Built a skills matrix for the team and ran weekly reviews", None),  # too long
+])
+def test_section_headings(line: str, section: str | None) -> None:
+    assert section_of(line) == section
+
+
+def test_real_world_date_formats(tmp_path: Path) -> None:
+    text = (
+        "N\nc\nWORK EXPERIENCE\nEngineer | Acme Jul 2022 - Jan 2024\n"
+        "Dev, Beta Nov. 2020 – Jul. 2022\nIntern, Gamma Sept 2024 – Ongoing\n"
+        "EDUCATION\nSome University 2014 - 2018\n"
+    )
+    # Nov 2020 - Jan 2024 (3.2) + Sep 2024 - Jan 2025 (0.3); the education range is ignored
+    years = load_resume(_write(tmp_path, text)).experience_years(date(2025, 1, 1))
+    assert years == 3.5
 
 
 def test_pdf_bullets_are_stripped() -> None:

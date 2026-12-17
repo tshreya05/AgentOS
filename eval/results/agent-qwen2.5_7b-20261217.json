@@ -1,0 +1,1669 @@
+{
+  "analyser": "agent",
+  "model": "qwen2.5:7b",
+  "as_of": "2026-12-17",
+  "pairs": 15,
+  "overall": {
+    "gap_recall": 0.671,
+    "gap_precision": 0.778,
+    "status_accuracy": 0.674,
+    "grounding": 1.0,
+    "unsafe_citations": 0,
+    "requirements": 141,
+    "extraction_recall": 0.965,
+    "extraction_precision": 1.0
+  },
+  "confusion": [
+    {
+      "gold": "met",
+      "pred_met": 54,
+      "pred_partial": 3,
+      "pred_missing": 11
+    },
+    {
+      "gold": "partial",
+      "pred_met": 16,
+      "pred_partial": 5,
+      "pred_missing": 5
+    },
+    {
+      "gold": "missing",
+      "pred_met": 8,
+      "pred_partial": 3,
+      "pred_missing": 36
+    }
+  ],
+  "per_pair": [
+    {
+      "pair": "s01",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.778,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 75.9,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 105,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "24 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 74304,
+            "prompt_tokens": 704,
+            "output_tokens": 292,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "5, 8, 10"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "8"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "10"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "10, 11"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "10"
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "12"
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "12"
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": "12"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "24"
+        }
+      ]
+    },
+    {
+      "pair": "s02",
+      "read": "resume.pdf",
+      "gap_recall": 0.8,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.909,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.818,
+      "extraction_precision": 1.0,
+      "seconds": 171.8,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 184,
+            "error": "",
+            "result_summary": "30 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 127138,
+            "prompt_tokens": 826,
+            "output_tokens": 353,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 42983,
+            "prompt_tokens": 722,
+            "output_tokens": 65,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "9 years of experience; line 14"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "Led redesign in Go; line 18"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "Ran services on Kubernetes; line 20"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built event pipeline on Kafka; line 25"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built event pipeline on Kafka; line 25"
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Maintained MySQL replicas; line 29"
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not mentioned"
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": "Mentored 4 engineers and ran the backend guild's design reviews (line 23)"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Prometheus, Grafana; lines 6, 30"
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not mentioned"
+        }
+      ]
+    },
+    {
+      "pair": "s03",
+      "read": "resume.docx",
+      "gap_recall": 0.6,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "seconds": 101.7,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 6,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 117,
+            "error": "",
+            "result_summary": "17 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 100085,
+            "prompt_tokens": 666,
+            "output_tokens": 291,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "6-7, 9"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "8"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "7"
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": "9"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "9"
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": "10"
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "none"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "none"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "none"
+        },
+        {
+          "id": "N3",
+          "gold": "partial",
+          "pred": "met",
+          "note": "15"
+        }
+      ]
+    },
+    {
+      "pair": "s04",
+      "read": "resume.pdf",
+      "gap_recall": 0.714,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.545,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 127.1,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 11,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 344,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 124408,
+            "prompt_tokens": 752,
+            "output_tokens": 392,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "5 years of recommendation models, 7 years total"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built content recommendation model"
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Designed experiment framework"
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Used Spark and Airflow"
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "met",
+          "note": "M.Sc. in Statistics"
+        }
+      ]
+    },
+    {
+      "pair": "s05",
+      "read": "resume.txt",
+      "gap_recall": 0.4,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.5,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 102.7,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 1,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 6,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 10,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 100379,
+            "prompt_tokens": 703,
+            "output_tokens": 314,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "5+ years of B2B SaaS experience (8-9)"
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Own the invoicing product (8-9)"
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Defined success metrics and built Amplitude dashboards (11)"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "4 years in B2B SaaS (7-8)"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "Led multiple squads (8-9)"
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "Launched self-serve onboarding (12)"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "met",
+          "note": "B.Com. degree (19)"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No specific mention of usage-based billing (22)"
+        }
+      ]
+    },
+    {
+      "pair": "s06",
+      "read": "resume.docx",
+      "gap_recall": 1.0,
+      "gap_precision": 0.857,
+      "status_accuracy": 0.9,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "seconds": 92.4,
+      "downgraded": [
+        "R2"
+      ],
+      "unanswered": [],
+      "dropped_citations": 1,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 10,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 187,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 89900,
+            "prompt_tokens": 730,
+            "output_tokens": 280,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "7-8"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Downgraded: no valid resume line cited. (15)"
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "10"
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": "9"
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "missing"
+        }
+      ]
+    },
+    {
+      "pair": "s07",
+      "read": "resume.pdf",
+      "gap_recall": 0.8,
+      "gap_precision": 0.8,
+      "status_accuracy": 0.8,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 144.9,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 16,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 335,
+            "error": "",
+            "result_summary": "21 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 142220,
+            "prompt_tokens": 761,
+            "output_tokens": 441,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "8 years in infrastructure and operations, 4 focused on cloud platforms."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Managed infrastructure with Terraform across 3 AWS accounts."
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "Managed infrastructure with Terraform across 3 AWS accounts."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Defined SLOs and error budgets for 30 customer-facing services."
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "Incident commander for 20+ major incidents; ran blameless postmortems."
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Wrote Bash and Python automation for backups and patching."
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Built Prometheus and Grafana alerting and migrated logs to OpenSearch."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No mention of healthcare compliance."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No mention of service mesh."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No mention of Google Cloud Platform."
+        }
+      ]
+    },
+    {
+      "pair": "s08",
+      "read": "resume.txt",
+      "gap_recall": 0.5,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.625,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 108.7,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 8,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 10,
+            "error": "",
+            "result_summary": "26 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 106104,
+            "prompt_tokens": 716,
+            "output_tokens": 276,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Line 26: Portfolio exists"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "Line 23: Figma listed"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "Line 9: Usability tests"
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Line 9: Figma for iOS and Android"
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Line 11: Contributed to design system"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Not explicitly mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No healthcare experience mentioned"
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No HTML or CSS mentioned"
+        }
+      ]
+    },
+    {
+      "pair": "s09",
+      "read": "resume.docx",
+      "gap_recall": 1.0,
+      "gap_precision": 0.25,
+      "status_accuracy": 0.125,
+      "grounding": null,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 905.0,
+      "downgraded": [],
+      "unanswered": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "N1",
+        "N2"
+      ],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 15,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 341,
+            "error": "",
+            "result_summary": "20 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": false,
+            "duration_ms": 300038,
+            "prompt_tokens": 0,
+            "output_tokens": 0,
+            "error": "ReadTimeout: timed out"
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": false,
+            "duration_ms": 300035,
+            "prompt_tokens": 0,
+            "output_tokens": 0,
+            "error": "ReadTimeout: timed out"
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": false,
+            "duration_ms": 300038,
+            "prompt_tokens": 0,
+            "output_tokens": 0,
+            "error": "ReadTimeout: timed out"
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No verdict from the model after retries."
+        }
+      ]
+    },
+    {
+      "pair": "s10",
+      "read": "resume.pdf",
+      "gap_recall": null,
+      "gap_precision": 0.0,
+      "status_accuracy": 0.727,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.909,
+      "extraction_precision": 1.0,
+      "seconds": 134.3,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 17,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 237,
+            "error": "",
+            "result_summary": "23 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 131654,
+            "prompt_tokens": 807,
+            "output_tokens": 444,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "5+ years in ML engineering, 7 years total"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built RAG pipeline"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No specific RAG mention"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Fine-tuned LLMs"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "Used PyTorch for LLM fine-tuning"
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built offline evaluation harness"
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": "Deployed models with FastAPI on Kubernetes"
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": "Python listed as skill"
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No vector databases mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "met",
+          "pred": "partial",
+          "note": "One workshop paper"
+        },
+        {
+          "id": "N3",
+          "gold": "met",
+          "pred": "met",
+          "note": "Built learning-to-rank model"
+        }
+      ]
+    },
+    {
+      "pair": "s11",
+      "read": "resume.pdf",
+      "gap_recall": 0.889,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.889,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 73.6,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 177,
+            "error": "",
+            "result_summary": "14 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 72044,
+            "prompt_tokens": 606,
+            "output_tokens": 269,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "met",
+          "note": "5+ years of backend development"
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Java"
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Spring Boot"
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Microservices running on Kubernetes"
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Event streaming with Kafka"
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "PostgreSQL"
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Secure coding practices (OWASP Top 10, OAuth2)"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Insurance domain knowledge"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "AWS"
+        }
+      ]
+    },
+    {
+      "pair": "s12",
+      "read": "resume.txt",
+      "gap_recall": 0.857,
+      "gap_precision": 0.857,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 95.8,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 13,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 14,
+            "error": "",
+            "result_summary": "21 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 92538,
+            "prompt_tokens": 658,
+            "output_tokens": 293,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "4 years, not 5+ years"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "listed in skills"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "used in project"
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": "listed in skills"
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "not mentioned"
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "not mentioned"
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "missing",
+          "note": "not mentioned"
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "not mentioned"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "not mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "not mentioned"
+        }
+      ]
+    },
+    {
+      "pair": "s13",
+      "read": "resume.pdf",
+      "gap_recall": 0.75,
+      "gap_precision": 0.75,
+      "status_accuracy": 0.714,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 7,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 107.2,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 4,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 326,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 104655,
+            "prompt_tokens": 650,
+            "output_tokens": 259,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "2.5 years manual and automated testing"
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "met",
+          "note": "Cypress for end-to-end tests"
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "JavaScript (related to Cypress)"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Tested REST APIs with Postman"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Logged defects in Jira"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No performance testing mentioned"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No ISTQB certification"
+        }
+      ]
+    },
+    {
+      "pair": "s14",
+      "read": "resume.txt",
+      "gap_recall": 0.0,
+      "gap_precision": null,
+      "status_accuracy": 0.222,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 141.5,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 0,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 14,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 16,
+            "error": "",
+            "result_summary": "23 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 137559,
+            "prompt_tokens": 694,
+            "output_tokens": 333,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "met",
+          "note": "8-11"
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "met",
+          "note": "8"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "8-11"
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "met",
+          "note": "8-11"
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "met",
+          "note": "8-11"
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "met",
+          "note": "14-15"
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": "12"
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "met",
+          "note": "8-11"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "met",
+          "note": "8-11"
+        }
+      ]
+    },
+    {
+      "pair": "s15",
+      "read": "resume.txt",
+      "gap_recall": 0.0,
+      "gap_precision": null,
+      "status_accuracy": 0.8,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 101.2,
+      "downgraded": [],
+      "unanswered": [],
+      "dropped_citations": 1,
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 7,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 10,
+            "error": "",
+            "result_summary": "20 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 98790,
+            "prompt_tokens": 661,
+            "output_tokens": 322,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "8-10, 11"
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": "17"
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": "17"
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "8, 10"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": "17"
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": "8"
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": "11"
+        },
+        {
+          "id": "R8",
+          "gold": "partial",
+          "pred": "met",
+          "note": "12"
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": "12"
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "met",
+          "note": "12"
+        }
+      ]
+    }
+  ]
+}

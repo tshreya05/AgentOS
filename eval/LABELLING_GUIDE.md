@@ -1,7 +1,7 @@
 # Labelling guide: resume / job description pairs
 
 The eval set is the ground truth. The baseline (Phase 1) and every agent version are scored against it.
-Target: **20 pairs by Wed 2026-12-23** (end of Week 1): 15 synthetic (written) + 5 real.
+Target: **20 pairs by Wed 2026-12-23** (end of Week 1): 15 synthetic (written) + 4 real (r01–r04).
 
 ## 1. Collect pairs
 
@@ -20,12 +20,14 @@ eval/pairs/
     resume.pdf|docx    generated from resume.txt for some pairs
     jd.txt
     labels.json        <- you write this
-  r01/ … r05/          real anonymised pairs (stay local, never committed)
+  r01/ … r04/          real pairs: resume.pdf copied from eval/real_resume/, resume.txt is
+                       the parser's line-numbered text. Personal data: stay local, never committed
 ```
 
 See `eval/pairs/MANIFEST.md` for what each pair is meant to test.
 
-Copy `eval/pairs/_template/labels.json` to start each pair.
+Copy `eval/pairs/_template/labels.json` to start each pair. Real pairs already have a
+`labels.draft.json` with the requirements listed: fill in each `TODO`, then save it as `labels.json`.
 
 ## 3. How to label
 
@@ -41,6 +43,11 @@ Copy `eval/pairs/_template/labels.json` to start each pair.
      dates win; cite the dated job lines as evidence.
    - **"X preferred"** in a requirement is a preference: another tool that does the same job
      counts as `met` (e.g. Tableau for "data visualisation, Power BI preferred").
+   - **Adjacent tools vs. other languages:** an adjacent tool does the same job in the same
+     ecosystem and counts as `partial` (MySQL for PostgreSQL, Cypress for Playwright,
+     TensorFlow for PyTorch, Docker for Kubernetes). A **different programming language**, or a
+     framework in a different language, is `missing` (JavaScript for Python or Java; PHP or
+     Node.js for Java; Laravel or Express for Spring Boot).
 4. **Cite evidence** for `met` and `partial`: the line number in `resume.txt` (the plain-text
    version; for PDF/DOCX, save a `resume.txt` copy and number lines from 1) and the exact quote.
 5. Add a short `note` when the call was hard.
