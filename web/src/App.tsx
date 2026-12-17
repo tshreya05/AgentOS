@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, fmtDay, type RunSummary } from "./api";
 import GradientText from "./components/reactbits/GradientText";
 import StatusMark, { type StatusMarkStatus } from "./components/reactbits/StatusMark";
+import { Footer } from "./HomeSections";
 import NewRun from "./NewRun";
 import RunView from "./RunView";
 
@@ -180,9 +181,10 @@ export default function App() {
         {runId ? (
           <RunView key={runId} id={runId} onChange={refresh} />
         ) : (
-          <NewRun onCreated={(id) => { refresh(); go(`/run/${id}`); window.scrollTo({ top: 0 }); }} />
+          <NewRun runs={runs} onCreated={(id) => { refresh(); go(`/run/${id}`); window.scrollTo({ top: 0 }); }} />
         )}
       </main>
+      <Footer />
     </div>
   );
 }

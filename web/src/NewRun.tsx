@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
-import { api, isoDate, localDate, type SampleJD } from "./api";
+import { api, isoDate, localDate, type RunSummary, type SampleJD, type SampleSummary } from "./api";
 import { scrollToSection } from "./App";
+import { ClosingCta, Features, Numbers, RecentRuns, ReportPreview, StackStrip } from "./HomeSections";
 import AgentRelay from "./components/reactbits/AgentRelay";
 import Aurora from "./components/reactbits/Aurora";
 import BlurText from "./components/reactbits/BlurText";
@@ -73,7 +74,7 @@ function HowItWorks() {
   );
 }
 
-export default function NewRun({ onCreated }: { onCreated: (id: string) => void }) {
+export default function NewRun({ onCreated, runs }: { onCreated: (id: string) => void; runs: RunSummary[] }) {
   const scheme = useColorScheme();
   const reduced = useReducedMotion();
   const today = new Date();
@@ -82,6 +83,8 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
   const [dragging, setDragging] = useState(false);
   const [jd, setJd] = useState("");
   const [samples, setSamples] = useState<SampleJD[]>([]);
+  const [pairs, setPairs] = useState<SampleSummary[]>([]);
+  const [loadingSample, setLoadingSample] = useState(false);
   const [start, setStart] = useState(isoDate(today));
   const [interview, setInterview] = useState(isoDate(addDays(today, 10)));
   const [hours, setHours] = useState(2);
@@ -94,6 +97,7 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
 
   useEffect(() => {
     api.sampleJds().then(setSamples).catch(() => setSamples([]));
+    api.samples().then(setPairs).catch(() => setPairs([]));
   }, []);
 
   // When a new step appears, bring it into view and put the cursor in it.
@@ -116,6 +120,21 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
     if (f.size > MAX_MB * 1024 * 1024) return setError(`The resume is larger than ${MAX_MB} MB.`);
     setFile(f);
     setStep((s) => Math.max(s, 2));
+  };
+
+  const loadSample = async (id: string) => {
+    if (!id) return;
+    setLoadingSample(true);
+    setError(null);
+    try {
+      const s = await api.sample(id);
+      setJd(s.jd_text);
+      pick(new File([s.resume_text], s.resume_name, { type: "text/plain" }));
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoadingSample(false);
+    }
   };
 
   const onDrop = (e: DragEvent) => {
@@ -206,6 +225,9 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
         </button>
       </section>
 
+      <StackStrip />
+      <ReportPreview />
+
       {/* ---- guided flow: one step at a time ---- */}
       <form id="start" className="flow" onSubmit={submit}>
         <div className="flow-head">
@@ -231,6 +253,7 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
           </ol>
         </div>
 
+        <div className="resume-row">
         <Panel id="step-resume" n={1} title="Upload the resume">
           <div
             className={`dropzone${dragging ? " dragging" : ""}${file ? " has-file" : ""}`}
@@ -263,6 +286,31 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
           </div>
           {error && step === 1 && <div className="banner banner-error step-error" role="alert">{error}</div>}
         </Panel>
+        <aside className="side-card" aria-label="About your file">
+          <div className="side-title">What happens to the file</div>
+          <ol className="side-steps">
+            <li><b>Stored alone</b> in its own folder on this computer.</li>
+            <li><b>Read only</b> by the local model, through a read-only file server.</li>
+            <li><b>Yours to delete</b>: removing a run removes the resume too.</li>
+          </ol>
+          {pairs.length > 0 && (
+            <div className="sample-box">
+              <div className="side-title">No resume handy?</div>
+              <select
+                className="select-sm sample-select"
+                value=""
+                disabled={loadingSample}
+                onChange={(e) => loadSample(e.target.value)}
+                aria-label="Try a made-up sample resume and job description"
+              >
+                <option value="">{loadingSample ? "Loading…" : "Try a made-up sample…"}</option>
+                {pairs.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+              </select>
+              <span className="muted side-note">Fills in a made-up resume and its job description.</span>
+            </div>
+          )}
+        </aside>
+        </div>
 
         {step >= 2 && (
           <div className="reveal">
@@ -349,6 +397,11 @@ export default function NewRun({ onCreated }: { onCreated: (id: string) => void 
           </div>
         )}
       </form>
+
+      <Features />
+      <Numbers />
+      <RecentRuns runs={runs} />
+      <ClosingCta />
     </div>
   );
 }

@@ -52,6 +52,8 @@ export interface RunDetail extends RunSummary {
 }
 
 export interface SampleJD { name: string; text: string }
+export interface SampleSummary { id: string; title: string }
+export interface Sample extends SampleSummary { resume_name: string; resume_text: string; jd_text: string }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, init);
@@ -73,6 +75,8 @@ export const api = {
   runs: () => call<RunSummary[]>("/api/runs"),
   run: (id: string) => call<RunDetail>(`/api/runs/${id}`),
   sampleJds: () => call<SampleJD[]>("/api/sample-jds"),
+  samples: () => call<SampleSummary[]>("/api/samples"),
+  sample: (id: string) => call<Sample>(`/api/samples/${id}`),
   create: (form: FormData) => call<{ id: string }>("/api/runs", { method: "POST", body: form }),
   resume: (id: string) => call<{ id: string }>(`/api/runs/${id}/resume`, { method: "POST" }),
   remove: (id: string) => call<void>(`/api/runs/${id}`, { method: "DELETE" }),

@@ -38,6 +38,8 @@ MAX_JD_CHARS = 20_000
 RUN_ID = re.compile(r"^[0-9a-f]{8}$")
 STEPS = ["plan_tasks", "extract_requirements", "analyse_resume", "build_plan", "evaluate"]
 WEB_DIST = ROOT / "web" / "dist"
+SAMPLE_DIR = ROOT / "eval" / "pairs"
+SAMPLE_ID = re.compile(r"^s\d{2}$")  # synthetic pairs only; real ones are r01, r02...
 
 
 class Runner:
@@ -193,6 +195,24 @@ def create_app(data_dir: Path | None = None, model: ChatModel | None = None) -> 
         for p in sorted((ROOT / "eval" / "jds").glob("*.txt")):
             out.append({"name": p.stem, "text": p.read_text(encoding="utf-8")})
         return out
+
+    @app.get("/api/samples")
+    def samples() -> list[dict]:
+        """Made-up resume + JD pairs to try the app without real data (never the real r* pairs)."""
+        out = []
+        for d in sorted(SAMPLE_DIR.iterdir()):
+            if SAMPLE_ID.match(d.name) and (d / "resume.txt").is_file() and (d / "jd.txt").is_file():
+                out.append({"id": d.name, "title": _jd_title((d / "jd.txt").read_text(encoding="utf-8"))})
+        return out
+
+    @app.get("/api/samples/{sample_id}")
+    def sample(sample_id: str) -> dict:
+        d = SAMPLE_DIR / sample_id
+        if not SAMPLE_ID.match(sample_id) or not (d / "resume.txt").is_file():
+            raise HTTPException(404, "sample not found")
+        jd = (d / "jd.txt").read_text(encoding="utf-8")
+        return {"id": sample_id, "title": _jd_title(jd), "resume_name": f"sample-{sample_id}.txt",
+                "resume_text": (d / "resume.txt").read_text(encoding="utf-8"), "jd_text": jd}
 
     @app.get("/api/runs")
     def list_runs() -> list[dict]:

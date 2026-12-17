@@ -122,3 +122,16 @@ def test_interrupted_run_resumes_from_the_page(tmp_path: Path) -> None:
         view = wait_done(c, run_id)
         assert view["status"] == "done"
         assert len(model.calls) - calls_before == 1   # resume analysis was not redone
+
+
+def test_samples_are_synthetic_only(client: TestClient) -> None:
+    listed = client.get("/api/samples").json()
+    ids = [x["id"] for x in listed]
+    assert ids and all(i.startswith("s") for i in ids)
+    one = client.get(f"/api/samples/{ids[0]}").json()
+    assert one["resume_text"] and one["jd_text"] and one["resume_name"].endswith(".txt")
+
+
+@pytest.mark.parametrize("sample_id", ["r01", "s99", "..", "s01%2F..%2Fr01", "S01"])
+def test_real_or_odd_sample_ids_are_refused(client: TestClient, sample_id: str) -> None:
+    assert client.get(f"/api/samples/{sample_id}").status_code == 404
