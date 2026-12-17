@@ -12,11 +12,15 @@ dependencies = [
     "ollama>=0.6",
     "langgraph>=1.3,<2",
     "langgraph-checkpoint-sqlite>=3.2,<4",
+    "fastapi>=0.168",
+    "uvicorn[standard]>=0.58",
+    "python-multipart>=0.0.35",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
+    "httpx>=0.29",
     "ruff>=0.6",
     # eval tooling: render synthetic resumes as PDF
     "reportlab>=4",

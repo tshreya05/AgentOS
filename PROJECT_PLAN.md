@@ -254,3 +254,17 @@ optimistic. The 4 real pairs (r01–r04), once a person has labelled them, are t
 - First real run (r03, 10 requirements, 10 days × 2h): goal met in 3½ minutes.
 - Known weakness: a citation can be real yet weak (e.g. "Git" met from a project title that
   mentions GitHub). Checks prove quotes exist, not that they prove the point; real labels needed.
+
+### 2026-12-17: Phase 3 — local web app
+- **API** (`agentos/api.py`, FastAPI on 127.0.0.1:8000 only): upload resume + paste JD → run
+  in a single background worker (one at a time; the local model uses the whole CPU). Each
+  resume is stored alone in `data/runs/<id>/resume/`, the only folder the agent may read.
+  Upload checks: PDF/DOCX/TXT, ≤ 5 MB, browser filename never used as a path, run ids
+  validated. Stopped runs resume from the page; Delete removes the resume, report and saved
+  progress. 16 API tests.
+- **Web page** (`web/`, React + Vite): new-run form (drag-and-drop resume, sample JDs, dates,
+  hours), live step-by-step progress, summary, requirements table with the resume line behind
+  each verdict and who decided it, day-by-day study plan, checks and activity log, report
+  download. Light and dark themes; no external fonts or calls.
+- Start: `cd web; npm run build` once, then `python -m agentos.api` → http://127.0.0.1:8000.
+- PostgreSQL deferred: SQLite checkpoints + run folders are enough for one local user.

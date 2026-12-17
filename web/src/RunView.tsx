@@ -1,0 +1,370 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { api, cap, fmtDay, fmtHours, type Gap, type RunDetail, type Verdict } from "./api";
+import { go, STATUS_LABEL } from "./App";
+
+const STEP_TEXT: Record<string, [string, string]> = {
+  plan_tasks: ["Plan the tasks", "Sets out the four tasks and how each will be checked."],
+  extract_requirements: ["Read the job description", "Splits it into must-have and nice-to-have requirements."],
+  analyse_resume: [
+    "Check the resume against each requirement",
+    "Keyword check first, then the local model on the doubtful ones. The slow step: about 2–4 minutes.",
+  ],
+  build_plan: ["Build the study plan", "Fits the gaps into your days and hours; the model suggests activities."],
+  evaluate: ["Verify the result", "Re-reads the resume to confirm every quote and checks the plan fits."],
+};
+
+const VERDICT_TEXT: Record<Verdict, string> = { met: "Met", partial: "Partial", missing: "Missing" };
+const DECIDED_TEXT: Record<string, string> = {
+  keyword: "keyword match",
+  model: "local model",
+  guard: "safety rule",
+};
+
+type Filter = "all" | "gaps" | "met";
+
+function useElapsed(since: string, active: boolean): string {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!active) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [active]);
+  const s = Math.max(0, Math.round((now - new Date(since).getTime()) / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+export default function RunView({ id, onChange }: { id: string; onChange: () => void }) {
+  const [run, setRun] = useState<RunDetail | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [acting, setActing] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      setRun(await api.run(id));
+      setError(null);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, [id]);
+
+  const active = run?.status === "running" || run?.status === "queued";
+  useEffect(() => {
+    load();
+  }, [load]);
+  useEffect(() => {
+    if (!active) return;
+    const t = setInterval(load, 2000);
+    return () => clearInterval(t);
+  }, [active, load]);
+  useEffect(() => {
+    if (run && !active) onChange();
+  }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const elapsed = useElapsed(run?.created ?? new Date().toISOString(), active);
+
+  if (error && !run) return <div className="page"><div className="banner banner-error">{error}</div></div>;
+  if (!run) return <div className="page"><p className="muted">Loading…</p></div>;
+
+  const resume = async () => {
+    setActing(true);
+    try {
+      await api.resume(id);
+      await load();
+      onChange();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setActing(false);
+    }
+  };
+
+  const remove = async () => {
+    if (!window.confirm("Delete this run? The uploaded resume, the report and the saved progress are removed from this computer.")) return;
+    try {
+      await api.remove(id);
+      onChange();
+      go("/");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+
+  const finished = run.status === "done" || run.status === "failed";
+
+  return (
+    <div className="page">
+      <header className="page-head run-head">
+        <div>
+          <div className="eyebrow">
+            <span className={`badge badge-${run.status}`}>{STATUS_LABEL[run.status]}</span>
+            {run.goal_met === true && <span className="badge badge-ok">All checks passed</span>}
+          </div>
+          <h1>{run.jd_title}</h1>
+          <p className="muted">
+            Interview {fmtDay(run.interview)} · {fmtHours(run.hours_per_day)} a day from {fmtDay(run.start)} ·{" "}
+            {run.resume_name}
+          </p>
+        </div>
+        <div className="head-actions">
+          {run.status === "interrupted" && (
+            <button className="btn btn-primary" onClick={resume} disabled={acting}>
+              {acting ? "Resuming…" : "Resume run"}
+            </button>
+          )}
+          {finished && (
+            <a className="btn" href={api.reportUrl(id)} download>
+              Download report
+            </a>
+          )}
+          {!active && (
+            <button className="btn btn-quiet" onClick={remove}>
+              Delete
+            </button>
+          )}
+        </div>
+      </header>
+
+      {error && <div className="banner banner-error" role="alert">{error}</div>}
+      {run.error && (
+        <div className="banner banner-error" role="alert">
+          The run stopped: {run.error}. Is Ollama running? You can resume it once it is.
+        </div>
+      )}
+      {run.evaluation?.escalation && (
+        <div className="banner banner-error" role="alert">{run.evaluation.escalation}</div>
+      )}
+
+      {!finished && <Progress run={run} elapsed={elapsed} />}
+      {run.gap_analysis && <Summary run={run} />}
+      {run.gap_analysis && <GapTable run={run} filter={filter} setFilter={setFilter} />}
+      {run.study_plan && run.gap_analysis && <PlanView run={run} />}
+      {finished && <Details run={run} />}
+    </div>
+  );
+}
+
+function Progress({ run, elapsed }: { run: RunDetail; elapsed: string }) {
+  return (
+    <section className="card">
+      <div className="card-title-row">
+        <h2 className="card-title">
+          {run.status === "queued" ? "Waiting for the previous run to finish" : run.status === "interrupted" ? "Stopped partway" : "Working on it"}
+        </h2>
+        {run.status === "running" && <span className="muted mono">{elapsed}</span>}
+      </div>
+      {run.status === "interrupted" && (
+        <p className="muted">Finished steps are saved. Resume to continue from the next step.</p>
+      )}
+      <ol className="steps">
+        {run.steps.map((s) => (
+          <li key={s.name} className={`step step-${s.state}`}>
+            <span className="step-icon" aria-hidden>
+              {s.state === "done" ? "✓" : s.state === "running" ? <span className="spinner" /> : ""}
+            </span>
+            <div>
+              <div className="step-title">{STEP_TEXT[s.name]?.[0] ?? s.name}</div>
+              <div className="step-desc">{STEP_TEXT[s.name]?.[1]}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Summary({ run }: { run: RunDetail }) {
+  const gaps = run.gap_analysis!.gaps;
+  const count = (v: Verdict) => gaps.filter((g) => g.status === v).length;
+  const planned = run.study_plan?.items.reduce((a, i) => a + i.hours, 0) ?? null;
+  return (
+    <div className="stats">
+      <Stat label="Met" value={count("met")} of={gaps.length} tone="met" />
+      <Stat label="Partial" value={count("partial")} of={gaps.length} tone="partial" />
+      <Stat label="Missing" value={count("missing")} of={gaps.length} tone="missing" />
+      <div className="stat">
+        <div className="stat-label">Study time planned</div>
+        <div className="stat-value">{planned === null ? "—" : fmtHours(planned)}</div>
+        <div className="stat-sub">until {fmtDay(run.interview)}</div>
+      </div>
+    </div>
+  );
+}
+
+function Stat({ label, value, of, tone }: { label: string; value: number; of: number; tone: Verdict }) {
+  return (
+    <div className="stat">
+      <div className="stat-label"><span className={`dot dot-v-${tone}`} aria-hidden />{label}</div>
+      <div className="stat-value">{value}</div>
+      <div className="stat-sub">of {of} requirements</div>
+      <div className="bar"><span className={`bar-fill bar-${tone}`} style={{ width: `${of ? (value / of) * 100 : 0}%` }} /></div>
+    </div>
+  );
+}
+
+function GapTable({ run, filter, setFilter }: { run: RunDetail; filter: Filter; setFilter: (f: Filter) => void }) {
+  const ga = run.gap_analysis!;
+  const req = useMemo(() => Object.fromEntries(ga.requirements.map((r) => [r.id, r])), [ga]);
+  const decided = run.plan_notes?.decided_by ?? {};
+  const shown = ga.gaps.filter((g: Gap) =>
+    filter === "all" ? true : filter === "met" ? g.status === "met" : g.status !== "met",
+  );
+  return (
+    <section className="card">
+      <div className="card-title-row">
+        <h2 className="card-title">Requirements</h2>
+        <div className="segmented" role="tablist" aria-label="Filter requirements">
+          {(["all", "gaps", "met"] as Filter[]).map((f) => (
+            <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>
+              {f === "all" ? "All" : f === "gaps" ? "Gaps" : "Met"}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="table-wrap">
+        <table className="gaps">
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Verdict</th>
+              <th>Evidence from the resume</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((g) => {
+              const r = req[g.requirement_id];
+              return (
+                <tr key={g.requirement_id}>
+                  <td className="req-cell">
+                    <div className="req-text">{cap(r?.text)}</div>
+                    <div className="req-meta">
+                      <span className="mono">{g.requirement_id}</span>
+                      <span className={`tag tag-${r?.priority}`}>{r?.priority === "must" ? "Must-have" : "Nice-to-have"}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span className={`verdict verdict-${g.status}`}>{VERDICT_TEXT[g.status]}</span>
+                    {decided[g.requirement_id] && (
+                      <div className="decided">by {DECIDED_TEXT[decided[g.requirement_id]] ?? decided[g.requirement_id]}</div>
+                    )}
+                  </td>
+                  <td className="evidence-cell">
+                    {g.evidence.length === 0 ? (
+                      <span className="muted">No supporting line found</span>
+                    ) : (
+                      g.evidence.map((e) => (
+                        <blockquote key={e.resume_line} className="quote">
+                          <span className="quote-line">Line {e.resume_line}</span>
+                          {e.quote}
+                        </blockquote>
+                      ))
+                    )}
+                    {g.note && <div className="note">{g.note}</div>}
+                  </td>
+                </tr>
+              );
+            })}
+            {shown.length === 0 && (
+              <tr><td colSpan={3} className="muted">Nothing in this view.</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function PlanView({ run }: { run: RunDetail }) {
+  const plan = run.study_plan!;
+  const req = Object.fromEntries(run.gap_analysis!.requirements.map((r) => [r.id, r]));
+  const days = new Map<string, typeof plan.items>();
+  for (const it of plan.items) days.set(it.day, [...(days.get(it.day) ?? []), it]);
+  const warnings = run.plan_notes?.warnings ?? [];
+  return (
+    <section className="card">
+      <div className="card-title-row">
+        <h2 className="card-title">Study plan</h2>
+        <span className="muted">
+          {days.size} {days.size === 1 ? "day" : "days"} · {fmtHours(plan.items.reduce((a, i) => a + i.hours, 0))}
+        </span>
+      </div>
+      {warnings.map((w) => (
+        <div key={w} className="banner banner-warn">{w}</div>
+      ))}
+      {plan.items.length === 1 && (
+        <p className="muted">No gaps to study: only a final review is planned.</p>
+      )}
+      <ol className="days">
+        {[...days.entries()].map(([day, items]) => (
+          <li key={day} className="day">
+            <div className="day-date">{fmtDay(day)}</div>
+            <ul className="day-items">
+              {items.map((it, i) => {
+                const review = it.requirement_id === "REVIEW";
+                return (
+                  <li key={i} className={`item${review ? " item-review" : ""}`}>
+                    <span className="hours">{fmtHours(it.hours)}</span>
+                    <div>
+                      <div className="item-title">{review ? "Review and mock interview" : cap(req[it.requirement_id]?.text)}</div>
+                      <div className="item-activity">{it.activity}</div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Details({ run }: { run: RunDetail }) {
+  const ev = run.evaluation;
+  const checks: [string, string][] = [
+    ["T1", "Requirements extracted"],
+    ["T2", "Every quote is a real resume line"],
+    ["T3", "Every must-have gap fits before the interview"],
+  ];
+  return (
+    <section className="card">
+      <details>
+        <summary className="card-title">Checks and activity log</summary>
+        {ev && !ev.escalation && (
+          <ul className="checks">
+            {checks.map(([k, label]) => {
+              const c = ev[k as "T1" | "T2" | "T3"];
+              return c ? (
+                <li key={k} className={c.ok ? "ok" : "fail"}>
+                  <span aria-hidden>{c.ok ? "✓" : "✕"}</span> {label} <span className="muted">— {c.detail}</span>
+                </li>
+              ) : null;
+            })}
+          </ul>
+        )}
+        <table className="log">
+          <thead><tr><th>Step</th><th>Try</th><th>Time</th><th>Result</th></tr></thead>
+          <tbody>
+            {run.log.map((e, i) => (
+              <tr key={i}>
+                <td>{STEP_TEXT[e.step]?.[0] ?? e.step}</td>
+                <td>{e.attempt}</td>
+                <td className="mono">{e.seconds.toFixed(1)}s</td>
+                <td>{e.ok ? "OK" : <span className="fail">{e.error}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {(run.plan_notes?.rejected_claims?.length ?? 0) > 0 && (
+          <p className="muted">
+            Model claims rejected for lack of a real quote: {run.plan_notes.rejected_claims!.join(", ")}.
+          </p>
+        )}
+      </details>
+      <details>
+        <summary className="card-title">Job description</summary>
+        <pre className="jd-text">{run.jd_text}</pre>
+      </details>
+    </section>
+  );
+}
