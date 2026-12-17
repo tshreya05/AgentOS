@@ -1,0 +1,28 @@
+SAM OKAFOR
+Senior Backend Engineer | sam.okafor@example.com | +234 555 0102 | Remote (UTC+1)
+
+SUMMARY
+Backend engineer with 9 years of experience, the last 5 building high-throughput services in Go.
+
+EXPERIENCE
+Staff Engineer, Corvid Streaming (2022 – Present)
+- Led the redesign of the playback-session service in Go, handling 120k requests/second at p99 under 40ms
+- Ran services on Kubernetes (EKS); wrote Helm charts and autoscaling policies
+- Introduced gRPC between 14 internal services, replacing JSON over HTTP
+- Mentored 4 engineers and ran the backend guild's design reviews
+Senior Software Engineer, Tallyhaus (2019 – 2022)
+- Built an event pipeline on Kafka processing 2 billion events per day
+- Migrated the billing module of a monolith from Java to Go
+- On-call lead for the payments platform; wrote runbooks and postmortems
+Software Engineer, Nordline Telecom (2016 – 2019)
+- Built Java (Spring) services for SMS routing
+- Maintained MySQL replicas and wrote data migration tooling
+
+SKILLS
+Go, Java, gRPC, Kafka, Kubernetes, Helm, AWS (EKS, S3, RDS), MySQL, Redis, Prometheus, Grafana
+
+EDUCATION
+B.Eng. Electrical Engineering, University of Lagos, 2016
+
+CERTIFICATIONS
+Certified Kubernetes Application Developer (CKAD), 2023

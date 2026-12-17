@@ -1,0 +1,21 @@
+HANNAH SCHULZ
+iOS Developer | hannah.schulz@example.com | +49 155 5501 0112 | Berlin, Germany
+
+SUMMARY
+iOS developer with 4 years of Swift experience on consumer apps.
+
+EXPERIENCE
+iOS Developer, Spree Mobility (2023 – Present)
+- Built the ride-booking flow in SwiftUI for an app with 600k monthly users
+- Integrated Apple Pay and the Stripe SDK
+- Wrote unit tests with XCTest and set up Fastlane for TestFlight releases
+- Reduced the crash rate from 1.2% to 0.3% using Crashlytics reports
+Junior iOS Developer, Kiezapp (2022 – 2023)
+- Maintained UIKit screens in Swift and some legacy Objective-C
+- Implemented offline caching with Core Data
+
+EDUCATION
+B.Sc. Media Informatics, HTW Berlin, 2022
+
+SKILLS
+Swift, SwiftUI, UIKit, Objective-C (reading), Core Data, Combine, XCTest, Fastlane, Git

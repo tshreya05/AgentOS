@@ -1,0 +1,26 @@
+JORDAN ELLIS
+Senior Data Scientist | jordan.ellis@example.com | +44 20 5550 0104 | London, UK
+
+SUMMARY
+Data scientist with 7 years of experience building forecasting and recommendation models in production.
+
+EXPERIENCE
+Senior Data Scientist, Harbourline Grocers (2021 – Present)
+- Built a demand-forecasting system (LightGBM with hierarchical reconciliation) for 8,000 products; cut waste by 11%
+- Deployed models as batch jobs on Airflow and monitored drift with custom Python checks
+- Designed the experiment framework for pricing tests across 300 stores
+- Led a team of 3 data scientists
+Data Scientist, Fable Media (2018 – 2021)
+- Built a content recommendation model: matrix factorisation, later a two-tower neural network in TensorFlow
+- Ran online A/B tests that raised click-through by 6%
+Analyst, Ostrander Insurance (2017 – 2018)
+- Built claims-risk GLMs in R
+
+SKILLS
+Languages: Python, SQL, R
+Machine learning: scikit-learn, LightGBM, XGBoost, TensorFlow
+Data: Spark, Airflow, BigQuery
+Methods: Forecasting, recommender systems, causal inference, experimentation
+
+EDUCATION
+M.Sc. Statistics, University College London, 2017

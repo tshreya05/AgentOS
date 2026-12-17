@@ -1,0 +1,18 @@
+Senior ML Engineer, LLM Applications — Tessellate AI
+Location: Remote (Europe)
+
+About the role
+Build and evaluate the LLM features inside our customer-support product.
+
+Requirements
+- 5+ years in machine learning engineering
+- Production experience with LLMs, including RAG and fine-tuning
+- PyTorch
+- Building evaluation frameworks for ML or LLM systems
+- Deploying models as services (Docker, Kubernetes)
+- Strong Python
+
+Nice to have
+- Vector databases
+- Published research
+- Search or ranking experience

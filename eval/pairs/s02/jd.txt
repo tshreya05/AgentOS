@@ -1,0 +1,18 @@
+Senior Backend Engineer, Platform — Quillstack
+Location: Remote (EMEA)
+
+About the role
+Join the platform team that runs the event backbone and core data services for 3,000 business customers.
+
+What you bring
+- 6+ years of backend engineering, including 3+ years with Go
+- Running services on Kubernetes in production
+- Distributed systems design, including event streaming (Kafka or Pulsar)
+- PostgreSQL at scale: query tuning, partitioning, replication
+- Infrastructure as code with Terraform
+- A track record of mentoring engineers
+
+Bonus points
+- Rust
+- Observability tooling (OpenTelemetry, Prometheus)
+- Experience with multi-region deployments

@@ -1,0 +1,16 @@
+QA Automation Engineer — Meridian Freight
+Location: Porto, Portugal or remote
+
+About the role
+Build the automated test suites for our shipment tracking web app and partner APIs.
+
+Requirements
+- 2+ years in software testing
+- Test automation with Playwright or Selenium
+- Programming in Python or Java
+- API testing
+- Running test suites in CI (GitHub Actions, Jenkins or similar)
+
+Nice to have
+- Performance testing (k6, JMeter)
+- ISTQB certification

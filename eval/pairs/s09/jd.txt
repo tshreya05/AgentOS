@@ -1,0 +1,17 @@
+Junior Data Analyst — Rowan Energy
+Location: Manchester, UK
+
+About the role
+Support our customer operations team with reporting on billing, complaints and smart-meter installs.
+
+Requirements
+- 1+ year of experience in an analytics role, or equivalent experience
+- SQL
+- Excel
+- Data visualisation (Power BI preferred)
+- Communicating findings to non-technical stakeholders
+- A degree in a quantitative subject
+
+Nice to have
+- Python
+- Knowledge of the energy sector

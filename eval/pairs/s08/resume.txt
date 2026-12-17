@@ -1,0 +1,26 @@
+AISHA BELLO
+Junior Product Designer | aisha.bello@example.com | +1 555 0108 | Chicago, IL
+
+SUMMARY
+Designer who moved from graphic design into UX; 2 years of product design experience after a UX bootcamp.
+
+EXPERIENCE
+Junior Product Designer, Swiftcart (Jan 2025 – Present)
+- Redesigned the order-history screens in Figma for the iOS and Android apps
+- Ran 8 usability tests with customers and summarised the findings for the team
+- Contributed 15 components to the company design system
+Product Design Intern, Swiftcart (Jun 2024 – Dec 2024)
+- Created wireframes and clickable prototypes for a new returns flow
+Graphic Designer, Lakeview Print Studio (2021 – 2024)
+- Created brand identities, posters and packaging for 30+ local clients
+- Worked daily in Adobe Illustrator, Photoshop and InDesign
+
+EDUCATION
+UX Design Certificate, Northlight Bootcamp, 2024
+B.F.A. Graphic Design, Columbia College Chicago, 2021
+
+SKILLS
+Figma, wireframing, prototyping, usability testing, design systems, Adobe Creative Suite, typography
+
+PORTFOLIO
+aishabello.example.com — 3 case studies

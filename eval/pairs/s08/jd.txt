@@ -1,0 +1,17 @@
+Product Designer (Junior) — Holloway Health
+Location: Chicago, IL (hybrid)
+
+About the role
+Design the appointment booking and messaging experiences in our patient app and web portal.
+
+What we are looking for
+- A portfolio showing end-to-end product design work
+- Proficiency in Figma
+- Experience conducting user research and usability testing
+- Interaction design for both web and mobile
+- Experience handing off designs to engineers and supporting implementation
+
+Nice to have
+- Knowledge of accessibility standards
+- Healthcare product experience
+- Basic HTML and CSS

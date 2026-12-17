@@ -1,0 +1,22 @@
+CASEY NAKAMURA
+Product Manager | casey.nakamura@example.com | +1 555 0105 | Seattle, WA
+
+SUMMARY
+Product manager with 4 years in B2B SaaS, previously 2 years as a business analyst.
+
+EXPERIENCE
+Product Manager, Ledgerline (2022 – Present)
+- Own the invoicing product across 3 engineering squads; grew paid adoption from 18% to 31% of accounts
+- Run 25+ customer discovery interviews per quarter; write PRDs and maintain the roadmap
+- Defined success metrics and built Amplitude dashboards with the data team
+- Launched self-serve onboarding that cut time to first invoice from 5 days to 1
+Associate Product Manager, Ledgerline (2021 – 2022)
+- Managed the backlog for the integrations team (QuickBooks and Xero connectors)
+Business Analyst, Corbel Consulting (2019 – 2021)
+- Gathered requirements for ERP rollouts at mid-size manufacturers
+
+EDUCATION
+B.Com., University of Washington, 2019
+
+SKILLS
+Product discovery, roadmapping, PRDs, Jira, Amplitude, SQL (basic), Figma (viewing and commenting)

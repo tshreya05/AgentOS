@@ -1,0 +1,23 @@
+TOMAS SILVA
+QA Engineer | tomas.silva@example.com | +351 955 500 113 | Porto, Portugal
+
+SUMMARY
+QA engineer with 2.5 years of manual and automated testing of web and mobile applications.
+
+EXPERIENCE
+QA Engineer, Ondaverde Software (2024 – Present)
+- Wrote 300+ end-to-end tests in Cypress for a hotel booking web app
+- Tested REST APIs with Postman collections run in the CI pipeline
+- Logged and triaged defects in Jira and took part in sprint planning
+QA Tester, Brisa Games (2023 – 2024)
+- Manual regression testing of mobile games on Android and iOS
+- Wrote and maintained test cases in TestRail
+
+SKILLS
+Cypress, JavaScript, Postman, Jira, TestRail, SQL (basic), Git
+
+EDUCATION
+Licenciatura in Informatics Engineering, Universidade do Porto, 2023
+
+LANGUAGES
+Portuguese (native), English (fluent)

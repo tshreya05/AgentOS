@@ -7,6 +7,6 @@ __pycache__/
 .env
 node_modules/
 # Real resumes and job descriptions contain personal data: keep them out of git.
-eval/pairs/*/
-!eval/pairs/_template/
+# Real pairs are named r01, r02...; synthetic pairs (s01...) are committed.
+eval/pairs/r*/
 data/

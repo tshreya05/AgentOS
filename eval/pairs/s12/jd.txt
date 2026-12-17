@@ -1,0 +1,17 @@
+Senior iOS Engineer — Fjord Banking
+Location: Berlin, Germany
+
+About the role
+Own key flows in our banking app: onboarding, cards and payments.
+
+Requirements
+- 5+ years of iOS development
+- Swift and SwiftUI
+- Combine or Swift Concurrency (async/await)
+- Secure storage (Keychain) and mobile app security practices
+- CI/CD for mobile apps
+- Accessibility (VoiceOver, Dynamic Type)
+
+Nice to have
+- Kotlin Multiplatform
+- Fintech experience

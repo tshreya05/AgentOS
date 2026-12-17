@@ -1,0 +1,17 @@
+Senior Product Manager, Platform APIs — Brindle Cloud
+Location: Seattle, WA or remote (US)
+
+The role
+Own the public APIs and SDKs that 4,000 developers use to build on Brindle.
+
+You have
+- 5+ years of product management experience
+- Experience owning developer-facing products or APIs
+- Strong data skills, including writing your own SQL
+- B2B SaaS experience
+- Experience leading work across multiple engineering teams
+- Pricing and packaging experience
+
+Even better
+- A technical background (computer science degree or former engineer)
+- Experience with usage-based billing

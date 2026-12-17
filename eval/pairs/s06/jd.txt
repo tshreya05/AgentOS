@@ -1,0 +1,18 @@
+Frontend Engineer (Mid-level) — Atlas Learning
+Location: Remote (Europe)
+
+About the role
+Build the course player and teacher dashboard used by 1,200 schools.
+
+Requirements
+- 3+ years of experience with React
+- TypeScript
+- Web accessibility (WCAG 2.1 AA)
+- Automated testing, both unit and end-to-end (for example Playwright or Cypress)
+- Performance optimisation for web applications
+- Next.js or other server-side rendering experience
+
+Nice to have
+- Experience building or maintaining a design system
+- GraphQL
+- Experience in education technology

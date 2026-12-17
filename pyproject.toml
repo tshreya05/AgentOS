@@ -12,6 +12,10 @@ dependencies = [
 dev = [
     "pytest>=8",
     "ruff>=0.6",
+    # eval tooling: render synthetic resumes and check text extraction
+    "reportlab>=4",
+    "python-docx>=1.1",
+    "pypdf>=5",
 ]
 # Added in later phases (kept here so the plan is visible):
 # phase1 = ["pypdf", "pdfplumber", "python-docx"]

@@ -1,0 +1,18 @@
+Data Analyst, Growth — Pebble & Co
+Location: Toronto, ON
+
+The role
+Help our growth team understand acquisition, activation and retention across web and mobile.
+
+Must have
+- 2+ years in a data analyst role
+- Strong SQL
+- Experience with a BI tool (Looker, Tableau or Power BI)
+- Experience designing and analysing A/B tests
+- Python or R for analysis
+- Experience with dbt or data modelling in a cloud warehouse
+
+Nice to have
+- Looker and LookML specifically
+- Familiarity with marketing attribution
+- Statistics coursework (regression, hypothesis testing)

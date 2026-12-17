@@ -1,0 +1,17 @@
+Senior Backend Engineer (Java) — Cobalt Insurance
+Location: Lyon, France (hybrid)
+
+About the role
+Modernise our policy and claims systems as we move from a monolith to services.
+
+Requirements
+- 5+ years of backend development
+- Java and Spring Boot
+- Microservices running on Kubernetes
+- Event streaming with Kafka
+- PostgreSQL
+- Secure coding practices (OWASP Top 10, OAuth2)
+
+Nice to have
+- Insurance domain knowledge
+- AWS

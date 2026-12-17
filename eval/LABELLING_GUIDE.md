@@ -1,7 +1,7 @@
 # Labelling guide: resume / job description pairs
 
 The eval set is the ground truth. The baseline (Phase 1) and every agent version are scored against it.
-Target: **20 pairs by Wed 2026-12-23** (end of Week 1).
+Target: **20 pairs by Wed 2026-12-23** (end of Week 1): 15 synthetic (written) + 5 real.
 
 ## 1. Collect pairs
 
@@ -15,12 +15,15 @@ Target: **20 pairs by Wed 2026-12-23** (end of Week 1).
 
 ```
 eval/pairs/
-  p01/
-    resume.pdf | resume.docx | resume.txt
+  s01/ … s15/          synthetic pairs (already written; committed to git)
+    resume.txt         source text: cite line numbers from this file
+    resume.pdf|docx    generated from resume.txt for some pairs
     jd.txt
     labels.json        <- you write this
-  p02/ ...
+  r01/ … r05/          real anonymised pairs (stay local, never committed)
 ```
+
+See `eval/pairs/MANIFEST.md` for what each pair is meant to test.
 
 Copy `eval/pairs/_template/labels.json` to start each pair.
 
@@ -41,6 +44,6 @@ Rule of thumb: label what a careful hiring manager would conclude from the resum
 
 ## 4. Quality check
 
-- A second reviewer labels pairs p01–p05 on their own.
+- A second reviewer labels pairs s01–s05 on their own.
 - Compare statuses: agreement below 80% means the guide is unclear. Fix the guide, then relabel.
 - Validate every file: `pytest tests/test_eval_labels.py` (checks each `labels.json` against the schema).

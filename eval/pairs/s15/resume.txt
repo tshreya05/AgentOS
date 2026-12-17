@@ -1,0 +1,20 @@
+KWAME ASANTE
+Data Engineer | kwame.asante@example.com | +233 55 500 0115 | Accra, Ghana
+
+SUMMARY
+DE w/ 4 yrs exp building batch + streaming pipelines on GCP.
+
+EXPERIENCE
+Data Engineer, Mobipay Ghana (2023 – Present)
+- Built streaming ingestion w/ Pub/Sub + Dataflow (Apache Beam) into BQ, ~50M events/day
+- Orchestrated 120 DAGs in Cloud Composer; wrote CI checks for DAG code
+- Modelled the finance mart in dbt; added tests + docs
+- Ran custom Spark workloads on GKE (k8s)
+Junior Data Engineer, Agrilink (2022 – 2023)
+- ETL from MySQL to BQ w/ Python + cron
+
+SKILLS
+Python, SQL, BQ, GCS, Pub/Sub, Dataflow, Composer/Airflow, dbt, k8s, Spark, Terraform (basic), Git
+
+EDUCATION
+B.Sc. Computer Science, KNUST, 2022

@@ -1,0 +1,26 @@
+NINA KOVAC
+Machine Learning Engineer | nina.kovac@example.com | +385 55 500 0110 | Zagreb, Croatia
+
+SUMMARY
+ML engineer with 7 years of experience shipping NLP and search systems, 3 of them on LLM-based products.
+
+EXPERIENCE
+Senior ML Engineer, Lexora (2023 – Present)
+- Built a retrieval-augmented generation (RAG) pipeline over 2 million support articles using embeddings and pgvector
+- Fine-tuned open-weight language models with PyTorch and LoRA for ticket classification; macro-F1 rose from 0.71 to 0.86
+- Built the offline evaluation harness for LLM features: golden sets, LLM-as-judge scoring and regression gates in CI
+- Served models with FastAPI on Kubernetes; GPU autoscaling cut inference cost by 30%
+ML Engineer, Searchwell (2020 – 2023)
+- Built a learning-to-rank model in PyTorch for an e-commerce search engine
+- Deployed models with MLflow and Docker and set up data-drift monitoring
+Data Scientist, Kroatel (2019 – 2020)
+- Built churn models in Python and scikit-learn
+
+SKILLS
+Python, PyTorch, Hugging Face Transformers, LoRA, RAG, pgvector, FastAPI, Docker, Kubernetes, MLflow, SQL, AWS
+
+EDUCATION
+M.Sc. Computer Science (Machine Learning), University of Zagreb, 2019
+
+PUBLICATIONS
+- "Cheap negatives for dense retrieval", workshop paper, 2022

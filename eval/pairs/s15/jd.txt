@@ -1,0 +1,18 @@
+Data Engineer — Seabright Analytics
+Location: Remote (Africa / Europe time zones)
+
+About the role
+Build the pipelines that feed our customer-facing analytics product.
+
+Requirements
+- 3+ years in data engineering
+- Python and SQL
+- Apache Airflow
+- BigQuery or Snowflake
+- Stream processing (Kafka, Apache Beam or Flink)
+- Data modelling with dbt
+- Infrastructure as code (Terraform)
+
+Nice to have
+- Kubernetes
+- AWS

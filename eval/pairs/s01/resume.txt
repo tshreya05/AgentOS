@@ -1,0 +1,24 @@
+ALEX MORGAN
+Junior Software Engineer | alex.morgan@example.com | +1 555 0101 | Austin, TX
+
+SUMMARY
+Backend-leaning developer with 1.5 years of professional Python experience building internal tools and REST APIs.
+
+EXPERIENCE
+Software Engineer I, Brightline Logistics (Jun 2025 – Present)
+- Built REST endpoints in Flask for a shipment-tracking service used by 40 internal staff
+- Wrote SQL queries and migrations against PostgreSQL; cut a slow report from 40s to 3s by adding an index
+- Added unit tests with pytest, raising coverage of the billing module from 35% to 70%
+- Containerised two services with Docker for local development
+Software Engineering Intern, Lumen Health (Jun 2024 – Aug 2024)
+- Wrote Python scripts to clean CSV exports from a scheduling system
+- Fixed bugs in a Django admin panel
+
+EDUCATION
+B.S. Computer Science, University of Texas at Austin, 2025
+
+SKILLS
+Python, Flask, Django (basic), SQL, PostgreSQL, Git, Docker, pytest, Linux
+
+PROJECTS
+- Habit tracker API: FastAPI and SQLite side project with JWT authentication

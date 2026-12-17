@@ -1,0 +1,23 @@
+PRIYA DESAI
+Engineering Manager | priya.desai@example.com | +91 55500 10114 | Bengaluru, India
+
+SUMMARY
+Engineering manager with 11 years in software, the last 4 managing teams of 6 to 14 engineers.
+
+EXPERIENCE
+Engineering Manager, Payments, Zestwave (2022 – Present)
+- Manage 2 teams (14 engineers) building UPI and card payment flows
+- Hired 9 engineers and designed the interview loop for backend roles
+- Cut incident count by 40% by introducing on-call reviews and SLOs
+- Partner with product and design on quarterly OKRs and the roadmap
+Tech Lead, Zestwave (2020 – 2022)
+- Led 6 engineers rebuilding the refunds service in Java and Spring
+- Ran architecture reviews for the payments domain
+Senior Software Engineer, Infopath Systems (2015 – 2020)
+- Built Java backend services for banking clients
+
+EDUCATION
+B.Tech. Computer Science, NIT Surathkal, 2015
+
+SKILLS
+People management, hiring, performance reviews, OKRs, Java, Spring, AWS, system design

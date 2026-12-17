@@ -1,0 +1,25 @@
+BEN ADEYEMI
+Aspiring Data Analyst | ben.adeyemi@example.com | +44 7700 900109 | Manchester, UK
+
+SUMMARY
+Secondary-school maths teacher for 6 years, now moving into data analysis. Completed the Google Data Analytics certificate and two portfolio projects.
+
+EXPERIENCE
+Mathematics Teacher, Ashworth Academy (2019 – Present)
+- Taught GCSE and A-level maths to 150 students a year
+- Built an Excel tracker of assessment results for the department and used it to flag students for support
+- Analysed exam results by topic and year group to set the department's teaching priorities
+- Presented attainment trends to the senior leadership team each term
+- Led the school's timetabling working group
+
+PROJECTS
+- UK house prices: cleaned 1 million rows with Python (pandas) and visualised trends in Tableau Public
+- Bike-share case study: used SQL in BigQuery to compare member and casual riders
+
+EDUCATION
+Google Data Analytics Professional Certificate, 2025
+PGCE Secondary Mathematics, University of Manchester, 2019
+B.Sc. Mathematics, University of Leeds, 2018
+
+SKILLS
+Excel (advanced: pivot tables, XLOOKUP), SQL (BigQuery), Python (pandas, beginner), Tableau Public, statistics

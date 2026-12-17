@@ -1,0 +1,18 @@
+Senior Site Reliability Engineer — Vantage Health
+Location: Dubai or remote (GMT+4 ±3h)
+
+About the role
+Keep our patient-facing platform fast and available as we expand to three new countries.
+
+Requirements
+- 5+ years in SRE, DevOps or infrastructure engineering
+- Running Kubernetes in production
+- Infrastructure as code (Terraform)
+- Defining SLOs and leading incident response
+- Programming in Go or Python
+- Building CI/CD pipelines (GitHub Actions, Argo CD or similar)
+
+Nice to have
+- Healthcare compliance (HIPAA or similar)
+- Service mesh (Istio, Linkerd)
+- Google Cloud Platform

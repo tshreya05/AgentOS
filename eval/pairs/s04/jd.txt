@@ -1,0 +1,18 @@
+Senior Data Scientist, Personalisation — Kestrel Travel
+Location: London (hybrid)
+
+About the team
+We personalise search results and offers for 20 million travellers a month.
+
+Requirements
+- 5+ years applying machine learning in production
+- Experience building recommender systems
+- Deep learning with PyTorch
+- Experimentation and causal inference
+- Spark or another distributed data processing tool
+- MLOps: model deployment, monitoring and CI/CD for ML
+
+Nice to have
+- Experience with LLMs or embeddings
+- Travel or marketplace domain experience
+- PhD in a quantitative field

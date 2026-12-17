@@ -1,0 +1,27 @@
+LUCIA FERNANDEZ
+Frontend Engineer | lucia.fernandez@example.com | +34 555 010 600 | Madrid, Spain
+
+SUMMARY
+Frontend engineer with 4 years of experience building React applications for e-commerce and media.
+
+EXPERIENCE
+Frontend Engineer, Mercadito Online (2022 – Present)
+- Built the product listing and checkout pages in React and TypeScript
+- Migrated state management from Redux to React Query, removing 4,000 lines of code
+- Improved Largest Contentful Paint from 4.1s to 2.2s with code splitting and image optimisation
+- Wrote component tests with Jest and React Testing Library
+Web Developer, Estudio Lumbre (2020 – 2022)
+- Built marketing sites with Vue.js and SCSS
+- Implemented responsive layouts from Figma designs
+
+SKILLS
+Languages: JavaScript, TypeScript, HTML, CSS/SCSS
+Frameworks: React, Vue.js, React Query, Redux
+Testing: Jest, React Testing Library
+Tools: Webpack, Vite, Figma, Git
+
+EDUCATION
+Técnico Superior en Desarrollo de Aplicaciones Web, IES Madrid, 2020
+
+LANGUAGES
+Spanish (native), English (C1)

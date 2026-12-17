@@ -1,0 +1,27 @@
+OMAR HADDAD
+Site Reliability Engineer | omar.haddad@example.com | +971 55 500 0107 | Dubai, UAE
+
+SUMMARY
+SRE with 8 years in infrastructure and operations, 4 of them focused on the reliability of cloud platforms.
+
+EXPERIENCE
+Senior SRE, Saltmarsh Bank (2022 – Present)
+- Defined SLOs and error budgets for 30 customer-facing services; cut paging volume by 45%
+- Managed infrastructure with Terraform across 3 AWS accounts
+- Incident commander for 20+ major incidents; ran blameless postmortems
+- Built Prometheus and Grafana alerting and migrated logs to OpenSearch
+Systems Engineer, Gulfnet Hosting (2018 – 2022)
+- Administered 400 Linux servers with Ansible
+- Wrote Bash and Python automation for backups and patching
+- Moved customer virtual machines from VMware to AWS EC2
+IT Support Engineer, Desert Point Schools (2016 – 2018)
+- Managed Windows and network infrastructure for 5 campuses
+
+SKILLS
+AWS, Terraform, Ansible, Linux, Docker, Prometheus, Grafana, OpenSearch, Python, Bash, Jenkins
+
+CERTIFICATIONS
+AWS Certified Solutions Architect – Associate, 2021
+
+EDUCATION
+B.Sc. Information Technology, American University of Sharjah, 2016

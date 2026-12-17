@@ -1,0 +1,21 @@
+MEI LIN CHEN
+Data Analyst | mei.chen@example.com | +1 555 0103 | Toronto, ON
+
+SUMMARY
+Data analyst with 3 years of experience in retail and e-commerce analytics.
+
+EXPERIENCE
+Data Analyst, Northpeak Retail (2023 – Present)
+- Built weekly sales dashboards in Tableau used by 12 regional managers
+- Wrote SQL in Snowflake to model customer cohorts and repeat-purchase rates
+- Analysed A/B tests for checkout changes and presented results to the product team
+- Automated a monthly Excel report with Python (pandas), saving 6 hours per month
+Junior Analyst, Clearview Marketing (2022 – 2023)
+- Cleaned survey data in Excel and produced pivot-table summaries
+- Built Google Data Studio reports for client campaigns
+
+EDUCATION
+B.A. Economics, McGill University, 2022
+
+SKILLS
+SQL, Snowflake, Tableau, Excel (advanced), Python (pandas), Google Data Studio, basic statistics
