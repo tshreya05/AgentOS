@@ -1,0 +1,2356 @@
+{
+  "analyser": "hybrid",
+  "model": "qwen2.5:7b",
+  "as_of": "2026-12-17",
+  "pairs": 15,
+  "overall": {
+    "gap_recall": 0.945,
+    "gap_precision": 0.852,
+    "status_accuracy": 0.809,
+    "grounding": 1.0,
+    "unsafe_citations": 0,
+    "requirements": 141,
+    "extraction_recall": 0.965,
+    "extraction_precision": 1.0
+  },
+  "confusion": [
+    {
+      "gold": "met",
+      "pred_met": 56,
+      "pred_partial": 5,
+      "pred_missing": 7
+    },
+    {
+      "gold": "partial",
+      "pred_met": 3,
+      "pred_partial": 13,
+      "pred_missing": 9
+    },
+    {
+      "gold": "missing",
+      "pred_met": 1,
+      "pred_partial": 2,
+      "pred_missing": 45
+    }
+  ],
+  "per_pair": [
+    {
+      "pair": "s01",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 1.0,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 54.1,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "model",
+        "R7": "model",
+        "N1": "keyword",
+        "N2": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 87,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 6,
+            "error": "",
+            "result_summary": "24 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 26842,
+            "prompt_tokens": 573,
+            "output_tokens": 47,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 14085,
+            "prompt_tokens": 572,
+            "output_tokens": 48,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11663,
+            "prompt_tokens": 567,
+            "output_tokens": 39,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or projects related to message queues such as RabbitMQ or Kafka."
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience with AWS services such as EC2, S3, or Lambda."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or projects related to payments or fintech."
+        }
+      ]
+    },
+    {
+      "pair": "s02",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.909,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.818,
+      "extraction_precision": 1.0,
+      "seconds": 98.5,
+      "decided_by": {
+        "R1": "model",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "model",
+        "R5": "keyword",
+        "R6": "guard",
+        "R7": "model",
+        "R8": "keyword",
+        "N1": "model",
+        "N2": "guard",
+        "N3": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 5,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 169,
+            "error": "",
+            "result_summary": "30 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 16559,
+            "prompt_tokens": 688,
+            "output_tokens": 58,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 18857,
+            "prompt_tokens": 667,
+            "output_tokens": 69,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 14828,
+            "prompt_tokens": 681,
+            "output_tokens": 49,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11815,
+            "prompt_tokens": 670,
+            "output_tokens": 42,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10545,
+            "prompt_tokens": 665,
+            "output_tokens": 38,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 13375,
+            "prompt_tokens": 681,
+            "output_tokens": 45,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11019,
+            "prompt_tokens": 669,
+            "output_tokens": 39,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "Model: The resume clearly states 10.9 years of backend engineering experience, which meets the requirement of 6+ years."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not explicitly mention distributed systems design, even though the candidate has experience with Kafka and Kubernetes, which are related to distributed systems. However, there is no cl"
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention Terraform or any form of infrastructure as code."
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention Rust or any related experience."
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not explicitly mention experience with multi-region deployments."
+        }
+      ]
+    },
+    {
+      "pair": "s03",
+      "read": "resume.docx",
+      "gap_recall": 0.8,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "seconds": 68.6,
+      "decided_by": {
+        "R1": "model",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "keyword",
+        "R7": "model",
+        "N1": "guard",
+        "N2": "model",
+        "N3": "guard"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 5,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 105,
+            "error": "",
+            "result_summary": "17 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 17325,
+            "prompt_tokens": 532,
+            "output_tokens": 64,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11397,
+            "prompt_tokens": 517,
+            "output_tokens": 43,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 14792,
+            "prompt_tokens": 519,
+            "output_tokens": 58,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10837,
+            "prompt_tokens": 514,
+            "output_tokens": 41,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12809,
+            "prompt_tokens": 524,
+            "output_tokens": 48,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "Model: The resume clearly states 4.9 years of experience in a data analyst role, which meets the requirement of 2+ years."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume does not mention dbt or any data modelling in a cloud warehouse."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to marketing attribution."
+        },
+        {
+          "id": "N3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        }
+      ]
+    },
+    {
+      "pair": "s04",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.875,
+      "status_accuracy": 0.909,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 97.7,
+      "decided_by": {
+        "R1": "guard",
+        "R2": "keyword",
+        "R3": "guard",
+        "R4": "keyword",
+        "R5": "guard",
+        "R6": "guard",
+        "R7": "keyword",
+        "R8": "model",
+        "N1": "model",
+        "N2": "model",
+        "N3": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 169,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12012,
+            "prompt_tokens": 615,
+            "output_tokens": 44,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 16158,
+            "prompt_tokens": 610,
+            "output_tokens": 63,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10882,
+            "prompt_tokens": 609,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12673,
+            "prompt_tokens": 613,
+            "output_tokens": 46,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11885,
+            "prompt_tokens": 603,
+            "output_tokens": 46,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11117,
+            "prompt_tokens": 605,
+            "output_tokens": 41,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10883,
+            "prompt_tokens": 603,
+            "output_tokens": 41,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10565,
+            "prompt_tokens": 603,
+            "output_tokens": 39,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention CI/CD or any related tools or practices for machine learning models."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience with LLMs or embeddings."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience in the travel or marketplace domain."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention a PhD in a quantitative field."
+        }
+      ]
+    },
+    {
+      "pair": "s05",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 0.714,
+      "status_accuracy": 0.625,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 109.9,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "model",
+        "R3": "guard",
+        "R4": "model",
+        "R5": "model",
+        "R6": "model",
+        "N1": "model",
+        "N2": "model"
+      },
+      "rejected_claims": [
+        "R1"
+      ],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 21757,
+            "prompt_tokens": 590,
+            "output_tokens": 84,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9859,
+            "prompt_tokens": 574,
+            "output_tokens": 36,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 13910,
+            "prompt_tokens": 584,
+            "output_tokens": 52,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 16170,
+            "prompt_tokens": 573,
+            "output_tokens": 64,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 15315,
+            "prompt_tokens": 574,
+            "output_tokens": 60,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10671,
+            "prompt_tokens": 571,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11248,
+            "prompt_tokens": 577,
+            "output_tokens": 41,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9591,
+            "prompt_tokens": 572,
+            "output_tokens": 35,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Model claim not grounded; kept keyword verdict. 7.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume does not mention owning any developer-facing products or APIs."
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": "Model: The resume lists 4 years of B2B SaaS experience under the Product Manager role at Ledgerline, which directly meets the requirement."
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not explicitly mention leading work across multiple engineering teams. It only states owning the invoicing product across 3 engineering squads, which is not the same as leading those t"
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience related to pricing and packaging."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any computer science degree or former engineering experience."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience with usage-based billing."
+        }
+      ]
+    },
+    {
+      "pair": "s06",
+      "read": "resume.docx",
+      "gap_recall": 0.833,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "seconds": 74.4,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "keyword",
+        "R3": "model",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "model",
+        "R7": "guard",
+        "N1": "model",
+        "N2": "model",
+        "N3": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 98,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12975,
+            "prompt_tokens": 592,
+            "output_tokens": 48,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 15482,
+            "prompt_tokens": 588,
+            "output_tokens": 59,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12617,
+            "prompt_tokens": 595,
+            "output_tokens": 45,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11289,
+            "prompt_tokens": 589,
+            "output_tokens": 41,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9439,
+            "prompt_tokens": 583,
+            "output_tokens": 35,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11065,
+            "prompt_tokens": 586,
+            "output_tokens": 38,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any work related to web accessibility (WCAG 2.1 AA)."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not explicitly mention performance optimization for web applications, even though there is a mention of improving Largest Contentful Paint. However, this is not explicitly stated as pe"
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience building or maintaining a design system."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: No mention of GraphQL in the resume."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience in education technology."
+        }
+      ]
+    },
+    {
+      "pair": "s07",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.9,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 92.1,
+      "decided_by": {
+        "R1": "guard",
+        "R2": "guard",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "keyword",
+        "R7": "guard",
+        "N1": "model",
+        "N2": "model",
+        "N3": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 6,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 241,
+            "error": "",
+            "result_summary": "21 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 24361,
+            "prompt_tokens": 632,
+            "output_tokens": 86,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 13747,
+            "prompt_tokens": 613,
+            "output_tokens": 51,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 15011,
+            "prompt_tokens": 625,
+            "output_tokens": 53,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12913,
+            "prompt_tokens": 610,
+            "output_tokens": 48,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12570,
+            "prompt_tokens": 612,
+            "output_tokens": 46,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11418,
+            "prompt_tokens": 606,
+            "output_tokens": 42,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. 10.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to healthcare compliance, HIPAA, or similar regulations."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience with service meshes or tools like Istio or Linkerd."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to Google Cloud Platform."
+        }
+      ]
+    },
+    {
+      "pair": "s08",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.625,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 69.2,
+      "decided_by": {
+        "R1": "model",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "model",
+        "R5": "model",
+        "N1": "model",
+        "N2": "model",
+        "N3": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 5,
+            "error": "",
+            "result_summary": "26 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10878,
+            "prompt_tokens": 598,
+            "output_tokens": 39,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11040,
+            "prompt_tokens": 595,
+            "output_tokens": 39,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12016,
+            "prompt_tokens": 598,
+            "output_tokens": 43,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11409,
+            "prompt_tokens": 593,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11033,
+            "prompt_tokens": 592,
+            "output_tokens": 39,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11373,
+            "prompt_tokens": 593,
+            "output_tokens": 42,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any portfolio that shows end-to-end product design work."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any specific experience with interaction design for web and mobile."
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience handing off designs to engineers or supporting implementation."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any knowledge or experience with accessibility standards."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience related to healthcare products."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to HTML and CSS."
+        }
+      ]
+    },
+    {
+      "pair": "s09",
+      "read": "resume.docx",
+      "gap_recall": 1.0,
+      "gap_precision": 0.5,
+      "status_accuracy": 0.75,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 57.9,
+      "decided_by": {
+        "R1": "guard",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "model",
+        "R6": "model",
+        "N1": "keyword",
+        "N2": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 6,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.docx"
+            },
+            "ok": true,
+            "duration_ms": 118,
+            "error": "",
+            "result_summary": "20 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 16646,
+            "prompt_tokens": 611,
+            "output_tokens": 59,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 13111,
+            "prompt_tokens": 590,
+            "output_tokens": 48,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12053,
+            "prompt_tokens": 588,
+            "output_tokens": 35,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 14337,
+            "prompt_tokens": 587,
+            "output_tokens": 42,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. 7.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not provide any specific examples or descriptions of the candidate communicating findings to non-technical stakeholders."
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not mention a degree in a quantitative subject."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or projects related to the energy sector."
+        }
+      ]
+    },
+    {
+      "pair": "s10",
+      "read": "resume.pdf",
+      "gap_recall": null,
+      "gap_precision": 0.0,
+      "status_accuracy": 0.909,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.909,
+      "extraction_precision": 1.0,
+      "seconds": 14.0,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "keyword",
+        "R7": "keyword",
+        "R8": "keyword",
+        "N1": "keyword",
+        "N2": "model",
+        "N3": "keyword"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 10,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 362,
+            "error": "",
+            "result_summary": "23 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11142,
+            "prompt_tokens": 660,
+            "output_tokens": 38,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any published research or papers."
+        },
+        {
+          "id": "N3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s11",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.889,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 134.5,
+      "decided_by": {
+        "R1": "model",
+        "R2": "model",
+        "R3": "model",
+        "R4": "model",
+        "R5": "model",
+        "R6": "guard",
+        "R7": "model",
+        "N1": "model",
+        "N2": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 9,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 351,
+            "error": "",
+            "result_summary": "14 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 15216,
+            "prompt_tokens": 492,
+            "output_tokens": 50,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11602,
+            "prompt_tokens": 486,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 13820,
+            "prompt_tokens": 487,
+            "output_tokens": 45,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11318,
+            "prompt_tokens": 490,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12086,
+            "prompt_tokens": 489,
+            "output_tokens": 43,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11894,
+            "prompt_tokens": 491,
+            "output_tokens": 37,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 17136,
+            "prompt_tokens": 498,
+            "output_tokens": 53,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 21221,
+            "prompt_tokens": 488,
+            "output_tokens": 42,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 17398,
+            "prompt_tokens": 486,
+            "output_tokens": 38,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The candidate has 4.9 years of backend development experience, which is less than the required 5 years."
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to Java."
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention Spring Boot or any related technologies in the experience or skills sections."
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience with microservices or Kubernetes."
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to event streaming with Kafka."
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to secure coding practices, OWASP Top 10, or OAuth2."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience or skills related to the insurance domain."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention AWS or any related experience."
+        }
+      ]
+    },
+    {
+      "pair": "s12",
+      "read": "resume.txt",
+      "gap_recall": 0.857,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 84.2,
+      "decided_by": {
+        "R1": "model",
+        "R2": "keyword",
+        "R3": "keyword",
+        "R4": "keyword",
+        "R5": "model",
+        "R6": "model",
+        "R7": "keyword",
+        "R8": "model",
+        "N1": "model",
+        "N2": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 9,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 9,
+            "error": "",
+            "result_summary": "21 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 19871,
+            "prompt_tokens": 530,
+            "output_tokens": 46,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 16481,
+            "prompt_tokens": 528,
+            "output_tokens": 47,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11400,
+            "prompt_tokens": 527,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12354,
+            "prompt_tokens": 530,
+            "output_tokens": 45,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11637,
+            "prompt_tokens": 526,
+            "output_tokens": 42,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9475,
+            "prompt_tokens": 527,
+            "output_tokens": 33,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: The resume shows 4 years of iOS development experience, which does not meet the requirement of 5+ years."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention Keychain or any form of secure storage in the experience or skills sections."
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any specific experience or skills related to mobile app security practices."
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any work related to accessibility, specifically VoiceOver or Dynamic Type."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention Kotlin Multiplatform or any related tools or projects."
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: No specific fintech experience mentioned in the resume."
+        }
+      ]
+    },
+    {
+      "pair": "s13",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 1.0,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 7,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 66.1,
+      "decided_by": {
+        "R1": "model",
+        "R2": "guard",
+        "R3": "model",
+        "R4": "keyword",
+        "R5": "keyword",
+        "N1": "model",
+        "N2": "model"
+      },
+      "rejected_claims": [],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "3 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.pdf"
+            },
+            "ok": true,
+            "duration_ms": 188,
+            "error": "",
+            "result_summary": "22 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 18050,
+            "prompt_tokens": 553,
+            "output_tokens": 65,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12308,
+            "prompt_tokens": 543,
+            "output_tokens": 44,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11006,
+            "prompt_tokens": 535,
+            "output_tokens": 40,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12753,
+            "prompt_tokens": 538,
+            "output_tokens": 46,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10222,
+            "prompt_tokens": 533,
+            "output_tokens": 37,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": "Model: The resume clearly states 3.9 years of experience in software testing, which meets the requirement of 2+ years."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Related tool only."
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any programming experience in Python or Java."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: No mention of performance testing or relevant tools (k6, JMeter) in the resume."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: ISTQB certification is not mentioned in the resume."
+        }
+      ]
+    },
+    {
+      "pair": "s14",
+      "read": "resume.txt",
+      "gap_recall": 0.857,
+      "gap_precision": 0.857,
+      "status_accuracy": 0.667,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 77.4,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "model",
+        "R3": "keyword",
+        "R4": "model",
+        "R5": "model",
+        "R6": "model",
+        "R7": "keyword",
+        "N1": "model",
+        "N2": "model"
+      },
+      "rejected_claims": [
+        "R7"
+      ],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "23 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9738,
+            "prompt_tokens": 564,
+            "output_tokens": 35,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10451,
+            "prompt_tokens": 564,
+            "output_tokens": 38,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9369,
+            "prompt_tokens": 564,
+            "output_tokens": 33,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9905,
+            "prompt_tokens": 566,
+            "output_tokens": 35,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 15040,
+            "prompt_tokens": 568,
+            "output_tokens": 57,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 9514,
+            "prompt_tokens": 566,
+            "output_tokens": 34,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 11896,
+            "prompt_tokens": 572,
+            "output_tokens": 43,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any experience in managing managers."
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention owning budgets in any section."
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention headcount planning explicitly."
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "Model: No specific platform or infrastructure domain experience mentioned in the resume."
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "missing",
+          "note": "Model claim not grounded; kept keyword verdict."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention leading remote or distributed teams."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention any company with more than 500 engineers."
+        }
+      ]
+    },
+    {
+      "pair": "s15",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 0.5,
+      "status_accuracy": 0.8,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "seconds": 53.5,
+      "decided_by": {
+        "R1": "keyword",
+        "R2": "keyword",
+        "R3": "guard",
+        "R4": "keyword",
+        "R5": "keyword",
+        "R6": "keyword",
+        "R7": "keyword",
+        "R8": "guard",
+        "N1": "keyword",
+        "N2": "model"
+      },
+      "rejected_claims": [
+        "R1"
+      ],
+      "failed_calls": [],
+      "audit": {
+        "tool_calls": [
+          {
+            "tool": "list_files",
+            "arguments": {},
+            "ok": true,
+            "duration_ms": 4,
+            "error": "",
+            "result_summary": "2 files"
+          },
+          {
+            "tool": "read_resume",
+            "arguments": {
+              "path": "resume.txt"
+            },
+            "ok": true,
+            "duration_ms": 5,
+            "error": "",
+            "result_summary": "20 lines"
+          }
+        ],
+        "llm_calls": [
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 19331,
+            "prompt_tokens": 553,
+            "output_tokens": 73,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10326,
+            "prompt_tokens": 540,
+            "output_tokens": 38,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 12244,
+            "prompt_tokens": 546,
+            "output_tokens": 44,
+            "error": ""
+          },
+          {
+            "model": "qwen2.5:7b",
+            "ok": true,
+            "duration_ms": 10193,
+            "prompt_tokens": 532,
+            "output_tokens": 38,
+            "error": ""
+          }
+        ]
+      },
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Model claim not grounded; kept keyword verdict. 4.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Model said missing; kept keyword partial. Listed in skills only."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "Model: The resume does not mention AWS or any related experience."
+        }
+      ]
+    }
+  ]
+}

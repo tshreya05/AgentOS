@@ -4,6 +4,7 @@
     python -m agentos.evaluation.run --pairs s01 s02    # a subset
     python -m agentos.evaluation.run --save             # also write eval/results/<name>-<date>.json
     python -m agentos.evaluation.run --analyser agent   # the Profile agent on local Ollama (.env)
+    python -m agentos.evaluation.run --analyser hybrid  # keyword baseline + model for doubtful cases
 
 The agent judges the gold requirement list. Requirement extraction is still the deterministic
 JD parser for both analysers, so extraction scores are identical until an agent does it.
@@ -22,6 +23,7 @@ from pathlib import Path
 
 import anyio
 
+from agentos.agents.hybrid import analyze_pair_hybrid
 from agentos.agents.profile import analyze_pair
 from agentos.baseline.analyzer import analyze
 from agentos.config import load_settings
@@ -40,7 +42,7 @@ from agentos.schemas import GapAnalysis
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = ROOT / "eval" / "pairs"
 RESULTS = ROOT / "eval" / "results"
-ANALYSERS = ("baseline", "agent")
+ANALYSERS = ("baseline", "agent", "hybrid")
 
 
 def labelled_pairs(only: list[str] | None) -> list[Path]:
@@ -51,7 +53,7 @@ def labelled_pairs(only: list[str] | None) -> list[Path]:
 def run(analyser: str, pairs: list[Path], as_of: date, model: ChatModel | None = None) -> dict:
     if analyser not in ANALYSERS:
         raise ValueError(f"unknown analyser {analyser}")
-    if analyser == "agent" and model is None:
+    if analyser != "baseline" and model is None:
         raise ValueError("the agent needs a model")
     total_v, total_e, per_pair = VerdictCounts(), ExtractionCounts(), []
     for d in pairs:
@@ -63,6 +65,21 @@ def run(analyser: str, pairs: list[Path], as_of: date, model: ChatModel | None =
         extra: dict = {}
         if analyser == "baseline":
             judged = analyze(resume, jd, d.name, as_of, requirements=gold.requirements)
+        elif analyser == "hybrid":
+            hyb = anyio.run(analyze_pair_hybrid, d, gold.requirements, model, as_of, d.name)
+            judged = hyb.analysis
+            extra = {
+                "seconds": hyb.seconds,
+                "decided_by": hyb.decided_by,
+                "rejected_claims": hyb.rejected_claims,
+                "failed_calls": hyb.failed_calls,
+                "audit": {
+                    "tool_calls": [vars(c) for c in hyb.tool_calls],
+                    "llm_calls": [vars(c) for c in hyb.llm_calls],
+                },
+            }
+            print(f"  {d.name}: {hyb.seconds}s, {len(hyb.llm_calls)} model calls",
+                  file=sys.stderr, flush=True)
         else:
             agent_run = anyio.run(analyze_pair, d, gold.requirements, model, as_of, d.name)
             judged = agent_run.analysis
@@ -134,7 +151,7 @@ def main() -> None:
     args = ap.parse_args()
 
     model = None
-    if args.analyser == "agent":
+    if args.analyser != "baseline":
         cfg = load_settings()
         model = OllamaModel(args.model or cfg.llm_model, cfg.ollama_host, cfg.llm_timeout)
     report = run(args.analyser, labelled_pairs(args.pairs), args.as_of, model)

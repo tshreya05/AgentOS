@@ -220,3 +220,37 @@ so their wording lines up. Consequences:
    partial verdicts, where the baseline is weakest (13 of 26 correct).
 2. The 4 real pairs (r01–r04) and the independent human label review matter more than planned;
    report real and synthetic scores separately.
+
+### 2026-12-17: Phase 2 on local Ollama (qwen2.5:7b)
+- Read-only Filesystem MCP server and client (`agentos/mcp/`), audit log of every tool call.
+- **Agent v1** (`agentos/agents/profile.py`, all requirements in one model call): below the
+  baseline. Recall 0.67, precision 0.78, accuracy 0.67; said "met" too easily; `s09` hung.
+- **Agent v2, combined** (`agentos/agents/hybrid.py`): keyword baseline first; the model judges
+  only requirements the baseline did not mark met, one at a time, and must quote a phrase from
+  the line it cites. Reply length capped (fixes the hang). Guards: years cap, keyword partial
+  cannot be erased, injected lines never citable, failed calls keep the keyword verdict.
+
+| Analyser (15 synthetic pairs) | Gap recall | Gap precision | Accuracy | Unsafe | Time |
+|---|---|---|---|---|---|
+| Baseline (no AI) | 0.95 | 0.81 | 0.78 | 0 | < 1 s |
+| Agent v1 | 0.67 | 0.78 | 0.67 | 0 | 41 min |
+| Combined, first run | 0.95 | 0.85 | 0.73 | 0 | 28 min |
+| Combined + keep-partial rule (confirmed by a full re-run) | 0.94 | 0.85 | 0.81 | 0 | 19 min |
+
+Caveat: the keep-partial rule came from looking at errors on this same set, so the 0.81 is
+optimistic. The 4 real pairs (r01–r04), once a person has labelled them, are the honest test.
+
+### 2026-12-17: Phase 3 started — workflow and study plan
+- **Study-plan agent** (`agentos/agents/planning.py`): scheduling is deterministic (must-have
+  missing → must-have partial → nice-to-have), always within the deadline and daily hours;
+  short time scales hours down, drops nice-to-haves first, and reports any must-have gap that
+  cannot fit. The model only writes one activity per gap (one call, template fallback).
+- **LangGraph workflow** (`agentos/workflow.py`): plan tasks → extract requirements → analyse
+  resume (MCP + combined agent) → build plan → evaluate. SQLite checkpoint after each step, so a
+  killed run resumes without redoing finished steps; 2 attempts per step then escalate; step
+  limit 25; audit log per attempt. Evaluation re-reads the resume to verify every citation.
+- **Command** (`python -m agentos.cli run|resume|show`): writes a Markdown report to
+  `data/outputs/` (git-ignored).
+- First real run (r03, 10 requirements, 10 days × 2h): goal met in 3½ minutes.
+- Known weakness: a citation can be real yet weak (e.g. "Git" met from a project title that
+  mentions GitHub). Checks prove quotes exist, not that they prove the point; real labels needed.
