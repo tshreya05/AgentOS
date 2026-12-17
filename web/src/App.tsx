@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, fmtDay, type RunSummary } from "./api";
 import GradientText from "./components/reactbits/GradientText";
 import StatusMark, { type StatusMarkStatus } from "./components/reactbits/StatusMark";
@@ -19,6 +19,15 @@ export const go = (path: string) => {
   window.location.hash = path;
 };
 
+/** Scroll to a section of the home page, going home first if needed. */
+export function scrollToSection(id: string) {
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = () => document.getElementById(id)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  if (document.getElementById(id)) return run();
+  go("/");
+  window.setTimeout(run, 80);
+}
+
 const MARK: Record<RunSummary["status"], StatusMarkStatus> = {
   queued: "pending",
   running: "running",
@@ -27,13 +36,90 @@ const MARK: Record<RunSummary["status"], StatusMarkStatus> = {
   interrupted: "cancelled",
 };
 
-const STATUS_LABEL: Record<RunSummary["status"], string> = {
+export const STATUS_LABEL: Record<RunSummary["status"], string> = {
   queued: "Waiting",
   running: "Running",
   done: "Ready",
   failed: "Needs attention",
   interrupted: "Stopped",
 };
+
+function RunMark({ status, size = 14 }: { status: RunSummary["status"]; size?: number }) {
+  return (
+    <StatusMark
+      status={MARK[status]}
+      size={size}
+      strokeWidth={2}
+      doneColor="var(--met)"
+      errorColor="var(--missing)"
+      className="run-mark"
+    />
+  );
+}
+
+function RunsMenu({ runs, activeId }: { runs: RunSummary[]; activeId: string | null }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const busy = runs.filter((r) => r.status === "running" || r.status === "queued").length;
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => setOpen(false), [activeId]);
+
+  return (
+    <div className="runs-menu" ref={box}>
+      <button
+        className="btn btn-ghost"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {busy > 0 && <RunMark status="running" size={13} />}
+        Runs
+        {runs.length > 0 && <span className="count">{runs.length}</span>}
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className={`chev${open ? " up" : ""}`}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <div className="runs-pop" role="menu" aria-label="Past runs">
+          {runs.length === 0 ? (
+            <p className="muted runs-empty">No runs yet. Upload a resume to start one.</p>
+          ) : (
+            runs.map((r) => (
+              <a
+                key={r.id}
+                role="menuitem"
+                href={`#/run/${r.id}`}
+                className={`run-link${r.id === activeId ? " active" : ""}`}
+              >
+                <RunMark status={r.status} />
+                <span className="run-link-text">
+                  <span className="run-link-title">{r.jd_title}</span>
+                  <span className="run-link-meta">
+                    Interview {fmtDay(r.interview)} · {STATUS_LABEL[r.status]}
+                  </span>
+                </span>
+              </a>
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function App() {
   const hash = useHashRoute();
@@ -62,47 +148,30 @@ export default function App() {
 
   return (
     <div className="shell">
-      <aside className="sidebar">
-        <a className="brand" href="#/">
-          <span className="brand-mark" aria-hidden>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M4 19 12 5l8 14M7.5 13.5h9" />
-            </svg>
-          </span>
-          <GradientText colors={["#8b9bff", "#c084fc", "#5eead4", "#8b9bff"]} animationSpeed={10} className="brand-text">
-            AgentOS
-          </GradientText>
-        </a>
-        <button className="btn btn-new btn-block" onClick={() => go("/")}>
-          <span aria-hidden>+</span> New analysis
-        </button>
-        <nav className="run-list" aria-label="Past runs">
-          {runs.length > 0 && <div className="nav-label">Runs</div>}
-          {runs.map((r) => (
-            <a key={r.id} href={`#/run/${r.id}`} className={`run-link${r.id === runId ? " active" : ""}`}>
-              <StatusMark
-                status={MARK[r.status]}
-                size={14}
-                strokeWidth={2}
-                doneColor="var(--met)"
-                errorColor="var(--missing)"
-                className="run-mark"
-              />
-              <span className="run-link-text">
-                <span className="run-link-title">{r.jd_title}</span>
-                <span className="run-link-meta">
-                  Interview {fmtDay(r.interview)} · {STATUS_LABEL[r.status]}
-                </span>
-              </span>
-            </a>
-          ))}
-        </nav>
-        <div className="sidebar-foot">
-          <span className="local-pill"><span className="local-dot" aria-hidden />Local model</span>
-          <p>Runs on this computer only. Resumes are read by the local model and never uploaded.</p>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="brand" href="#/" onClick={() => window.scrollTo({ top: 0 })}>
+            <span className="brand-mark" aria-hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M4 19 12 5l8 14M7.5 13.5h9" />
+              </svg>
+            </span>
+            <GradientText colors={["#8b9bff", "#c084fc", "#5eead4", "#8b9bff"]} animationSpeed={10} className="brand-text">
+              AgentOS
+            </GradientText>
+          </a>
+          <nav className="topbar-actions" aria-label="Main">
+            <span className="local-pill" title="Runs on this computer only. Resumes are read by the local model and never uploaded.">
+              <span className="local-dot" aria-hidden />Local model
+            </span>
+            <RunsMenu runs={runs} activeId={runId} />
+            <button className="btn btn-primary" onClick={() => scrollToSection("start")}>
+              <span aria-hidden>+</span> New<span className="hide-sm"> analysis</span>
+            </button>
+          </nav>
         </div>
-      </aside>
-      <main className="main">
+      </header>
+      <main className={runId ? "main main-run" : "main"}>
         {offline && (
           <div className="banner banner-warn" role="status">
             Can’t reach the AgentOS server. Start it with <code>python -m agentos.api</code>.
@@ -111,11 +180,9 @@ export default function App() {
         {runId ? (
           <RunView key={runId} id={runId} onChange={refresh} />
         ) : (
-          <NewRun onCreated={(id) => { refresh(); go(`/run/${id}`); }} />
+          <NewRun onCreated={(id) => { refresh(); go(`/run/${id}`); window.scrollTo({ top: 0 }); }} />
         )}
       </main>
     </div>
   );
 }
-
-export { STATUS_LABEL };
