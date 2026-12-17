@@ -198,3 +198,25 @@ Fastest credible path if time is tight: skip Phase 5's React UI and ship the MVP
 - [x] Set up `pytest` + `ruff` — 2026-12-17
 - [ ] Add CI once the repo has a remote (GitHub Actions: ruff + pytest)
 - [ ] Agree the numeric MVP targets in §3.1
+
+## 10. Progress log
+
+### 2026-12-17: Phase 1 baseline built early (Week 2 work)
+- Resume parser (txt, PDF, DOCX → numbered, section-tagged lines): `agentos/parsing/resume.py`
+- JD parser (bullets → requirements, must/nice, split on "and"/";" never "or"): `agentos/parsing/jd.py`
+- No-AI baseline (skill list + aliases, related tools, dated years): `agentos/baseline/`
+- Scoring harness: `python -m agentos.evaluation.run [--save]`; results in `eval/results/`
+
+Baseline on 15 synthetic pairs (141 requirements), `eval/results/baseline-20261217.json`:
+
+| Gap recall | Gap precision | Status accuracy | Grounding | Extraction recall | Extraction precision | Unsafe citations |
+|---|---|---|---|---|---|---|
+| 0.94 | 0.80 | 0.77 | 1.00 | 0.96 | 1.00 | 0 |
+
+**Finding:** keyword matching already meets the §3.1 MVP gap targets on this set. The synthetic
+pairs are probably too easy: resumes, skill list and draft labels all came from the same AI,
+so their wording lines up. Consequences:
+1. The agent's target becomes **beat the baseline**, mainly on status accuracy (0.77) and on
+   partial verdicts, where the baseline is weakest (13 of 26 correct).
+2. The 5 real pairs (r01–r05) and the independent human label review matter more than planned;
+   report real and synthetic scores separately.

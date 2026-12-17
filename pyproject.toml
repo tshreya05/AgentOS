@@ -6,19 +6,18 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.9",
+    "pypdf>=5",
+    "python-docx>=1.1",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
     "ruff>=0.6",
-    # eval tooling: render synthetic resumes and check text extraction
+    # eval tooling: render synthetic resumes as PDF
     "reportlab>=4",
-    "python-docx>=1.1",
-    "pypdf>=5",
 ]
 # Added in later phases (kept here so the plan is visible):
-# phase1 = ["pypdf", "pdfplumber", "python-docx"]
 # phase2 = ["mcp", "anthropic"]
 # phase3 = ["langgraph", "langchain-mcp-adapters"]
 # phase5 = ["fastapi", "uvicorn", "psycopg[binary]"]
@@ -35,3 +34,5 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+# make_labels.py is a one-off script from a chat session, kept as a record.
+extend-exclude = ["make_labels.py"]

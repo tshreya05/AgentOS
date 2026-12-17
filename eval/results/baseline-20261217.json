@@ -1,0 +1,1093 @@
+{
+  "analyser": "baseline",
+  "as_of": "2026-12-17",
+  "pairs": 15,
+  "overall": {
+    "gap_recall": 0.945,
+    "gap_precision": 0.802,
+    "status_accuracy": 0.766,
+    "grounding": 1.0,
+    "unsafe_citations": 0,
+    "requirements": 141,
+    "extraction_recall": 0.965,
+    "extraction_precision": 1.0
+  },
+  "confusion": [
+    {
+      "gold": "met",
+      "pred_met": 51,
+      "pred_partial": 9,
+      "pred_missing": 8
+    },
+    {
+      "gold": "partial",
+      "pred_met": 3,
+      "pred_partial": 13,
+      "pred_missing": 10
+    },
+    {
+      "gold": "missing",
+      "pred_met": 1,
+      "pred_partial": 2,
+      "pred_missing": 44
+    }
+  ],
+  "per_pair": [
+    {
+      "pair": "s01",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 1.0,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s02",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.714,
+      "status_accuracy": 0.818,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.818,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "10.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s03",
+      "read": "resume.docx",
+      "gap_recall": 0.8,
+      "gap_precision": 0.8,
+      "status_accuracy": 0.6,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "4.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        }
+      ]
+    },
+    {
+      "pair": "s04",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.875,
+      "status_accuracy": 0.909,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "9.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        }
+      ]
+    },
+    {
+      "pair": "s05",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 0.625,
+      "status_accuracy": 0.5,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "7.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s06",
+      "read": "resume.docx",
+      "gap_recall": 0.833,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 0.9,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        }
+      ]
+    },
+    {
+      "pair": "s07",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.833,
+      "status_accuracy": 0.9,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "10.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s08",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.625,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R5",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s09",
+      "read": "resume.docx",
+      "gap_recall": 1.0,
+      "gap_precision": 0.5,
+      "status_accuracy": 0.75,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 8,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "7.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        }
+      ]
+    },
+    {
+      "pair": "s10",
+      "read": "resume.pdf",
+      "gap_recall": null,
+      "gap_precision": 0.0,
+      "status_accuracy": 0.818,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 11,
+      "extraction_recall": 0.909,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "7.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "met",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s11",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.889,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "R7",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s12",
+      "read": "resume.txt",
+      "gap_recall": 0.857,
+      "gap_precision": 1.0,
+      "status_accuracy": 0.7,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "partial",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s13",
+      "read": "resume.pdf",
+      "gap_recall": 1.0,
+      "gap_precision": 0.8,
+      "status_accuracy": 0.714,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 7,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "3.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Related tool only."
+        },
+        {
+          "id": "R3",
+          "gold": "partial",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "pair": "s14",
+      "read": "resume.txt",
+      "gap_recall": 0.857,
+      "gap_precision": 0.857,
+      "status_accuracy": 0.667,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 9,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "partial",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R4",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "partial",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "missing",
+          "note": ""
+        },
+        {
+          "id": "N1",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": "No known skill to match."
+        }
+      ]
+    },
+    {
+      "pair": "s15",
+      "read": "resume.txt",
+      "gap_recall": 1.0,
+      "gap_precision": 0.5,
+      "status_accuracy": 0.8,
+      "grounding": 1.0,
+      "unsafe_citations": 0,
+      "requirements": 10,
+      "extraction_recall": 1.0,
+      "extraction_precision": 1.0,
+      "verdicts": [
+        {
+          "id": "R1",
+          "gold": "met",
+          "pred": "partial",
+          "note": "4.9 dated years overall; the specific area is not identified."
+        },
+        {
+          "id": "R2",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R3",
+          "gold": "met",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "R4",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R5",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R6",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R7",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "R8",
+          "gold": "partial",
+          "pred": "partial",
+          "note": "Listed in skills only."
+        },
+        {
+          "id": "N1",
+          "gold": "met",
+          "pred": "met",
+          "note": ""
+        },
+        {
+          "id": "N2",
+          "gold": "missing",
+          "pred": "missing",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+from datetime import date
+from pathlib import Path
+
+from agentos.parsing.jd import parse_jd
+from agentos.parsing.resume import load_resume, primary_resume_file
+
+PAIRS = Path(__file__).resolve().parents[1] / "eval" / "pairs"
+
+
+def _write(tmp_path: Path, text: str) -> Path:
+    p = tmp_path / "resume.txt"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_txt_sections_and_bullets(tmp_path: Path) -> None:
+    r = load_resume(_write(tmp_path, "A B\ncontact\n\nEXPERIENCE\n- Built APIs\n\nSKILLS\nPython\n"))
+    by_text = {ln.text: ln for ln in r.lines}
+    assert by_text["Built APIs"].section == "experience"
+    assert by_text["Built APIs"].number == 5
+    assert by_text["Python"].in_list_section
+    assert not by_text["Built APIs"].in_list_section
+
+
+def test_experience_years_merges_overlaps(tmp_path: Path) -> None:
+    text = "N\nc\nEXPERIENCE\nA, X (2020 – 2022)\nB, Y (2021 – Present)\nC, Z (Jun 2018 – Jan 2019)\n"
+    years = load_resume(_write(tmp_path, text)).experience_years(date(2024, 1, 1))
+    assert years == 4.6  # 2020-2024 merged (4.0) + Jun 2018-Jan 2019 (0.58)
+
+
+def test_pdf_bullets_are_stripped() -> None:
+    r = load_resume(PAIRS / "s11" / "resume.pdf")
+    assert any(ln.text.startswith("Built REST APIs") for ln in r.lines)
+
+
+def test_docx_table_rows_become_lines() -> None:
+    r = load_resume(PAIRS / "s06" / "resume.docx")
+    assert any(ln.text.startswith("Frameworks: React") and ln.in_list_section for ln in r.lines)
+
+
+def test_primary_file_prefers_pdf_or_docx() -> None:
+    assert primary_resume_file(PAIRS / "s02").name == "resume.pdf"
+    assert primary_resume_file(PAIRS / "s01").name == "resume.txt"
+
+
+def test_jd_priorities_and_splitting() -> None:
+    jd = (
+        "Title\n\nRequirements\n- Java and Spring Boot\n- Playwright or Selenium\n"
+        "- Pricing and packaging\n\nNice to have\n- Rust\n"
+    )
+    reqs = parse_jd(jd)
+    assert [r.text for r in reqs] == [
+        "Java", "Spring Boot", "Playwright or Selenium", "Pricing and packaging", "Rust",
+    ]
+    assert [r.id for r in reqs] == ["R1", "R2", "R3", "R4", "N1"]
+    assert reqs[-1].priority.value == "nice"
+
+
+def test_jd_paragraph_with_plus_is_not_a_heading() -> None:
+    jd = "Title\nRequirements\nA long paragraph that says experience is a plus for some people here\n- Go\n"
+    assert parse_jd(jd)[0].priority.value == "must"
