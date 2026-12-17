@@ -1,0 +1,172 @@
+{
+  "pair_id": "s15",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "3+ years in data engineering",
+      "skill": "Data engineering",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Apache Airflow",
+      "skill": "Airflow",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "BigQuery or Snowflake",
+      "skill": "BigQuery",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Stream processing (Kafka, Apache Beam or Flink)",
+      "skill": "Stream processing",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Data modelling with dbt",
+      "skill": "dbt",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Infrastructure as code (Terraform)",
+      "skill": "Terraform",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Kubernetes",
+      "skill": "Kubernetes",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "AWS",
+      "skill": "AWS",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "DE w/ 4 yrs exp building batch + streaming pipelines"
+        }
+      ],
+      "note": "Abbreviations: DE, yrs, exp."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "ETL from MySQL to BQ w/ Python + cron"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "ETL from MySQL to BQ"
+        }
+      ],
+      "note": "Skills line lists SQL. Use shown indirectly through MySQL ETL and dbt modelling."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Orchestrated 120 DAGs in Cloud Composer"
+        }
+      ],
+      "note": "Composer is managed Airflow; skills line says Composer/Airflow."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "into BQ"
+        }
+      ],
+      "note": "BQ = BigQuery."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Pub/Sub + Dataflow (Apache Beam)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Modelled the finance mart in dbt"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "Terraform (basic)"
+        }
+      ],
+      "note": "Listed as basic; no Terraform project described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Ran custom Spark workloads on GKE (k8s)"
+        }
+      ],
+      "note": "k8s = Kubernetes."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

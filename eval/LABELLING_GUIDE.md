@@ -30,12 +30,17 @@ Copy `eval/pairs/_template/labels.json` to start each pair.
 ## 3. How to label
 
 1. **List requirements** from the JD, one per skill or qualification. Split compound lines
-   ("Python and Go") into separate requirements. Mark each `must` or `nice`.
+   only on "and" or a comma ("Python and Go" → two requirements). **Never split on "or"**:
+   "Playwright or Selenium" is one requirement that either tool satisfies. Mark each `must` or `nice`.
 2. **Normalise the skill name** (`k8s` → `Kubernetes`, `JS` → `JavaScript`).
 3. **Decide the status:**
    - `met`: the resume clearly shows it (used it in a role or project, or holds the qualification).
    - `partial`: related but weaker (adjacent tool, coursework only, fewer years than asked).
    - `missing`: no support anywhere in the resume.
+   - **Years of experience:** count from job dates, not the summary. When they disagree, the
+     dates win; cite the dated job lines as evidence.
+   - **"X preferred"** in a requirement is a preference: another tool that does the same job
+     counts as `met` (e.g. Tableau for "data visualisation, Power BI preferred").
 4. **Cite evidence** for `met` and `partial`: the line number in `resume.txt` (the plain-text
    version; for PDF/DOCX, save a `resume.txt` copy and number lines from 1) and the exact quote.
 5. Add a short `note` when the call was hard.

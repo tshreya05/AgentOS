@@ -1,0 +1,116 @@
+{
+  "pair_id": "s13",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "2+ years in software testing",
+      "skill": "Software testing",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Test automation with Playwright or Selenium",
+      "skill": "Playwright / Selenium",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Programming in Python or Java",
+      "skill": "Python / Java",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "API testing",
+      "skill": "API testing",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Running test suites in CI (GitHub Actions, Jenkins or similar)",
+      "skill": "CI test runs",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Performance testing (k6, JMeter)",
+      "skill": "Performance testing",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "ISTQB certification",
+      "skill": "ISTQB",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "2.5 years of manual and automated testing"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Wrote 300+ end-to-end tests in Cypress"
+        }
+      ],
+      "note": "Cypress, not Playwright or Selenium."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "JavaScript"
+        }
+      ],
+      "note": "JavaScript only; no Python or Java."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Tested REST APIs with Postman collections"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "run in the CI pipeline"
+        }
+      ],
+      "note": "CI tool not named."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

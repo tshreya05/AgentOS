@@ -1,0 +1,138 @@
+{
+  "pair_id": "s09",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "1+ year of experience in an analytics role, or equivalent experience",
+      "skill": "Analytics experience",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Excel",
+      "skill": "Excel",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Data visualisation (Power BI preferred)",
+      "skill": "Data visualisation",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Communicating findings to non-technical stakeholders",
+      "skill": "Stakeholder communication",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "A degree in a quantitative subject",
+      "skill": "Quantitative degree",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Python",
+      "skill": "Python",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Knowledge of the energy sector",
+      "skill": "Energy sector",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Built an Excel tracker of assessment results"
+        }
+      ],
+      "note": "Hard call. No analytics job; teaching-based analysis and projects are the equivalent experience. Judged partial."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "used SQL in BigQuery to compare member and casual riders"
+        }
+      ],
+      "note": "Project work only."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 25,
+          "quote": "Excel (advanced: pivot tables, XLOOKUP)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 16,
+          "quote": "visualised trends in Tableau Public"
+        }
+      ],
+      "note": "Tableau shows data visualisation; Power BI is only preferred."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Presented attainment trends to the senior leadership team"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "B.Sc. Mathematics, University of Leeds, 2018"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 16,
+          "quote": "cleaned 1 million rows with Python (pandas)"
+        }
+      ],
+      "note": "Skills line says beginner."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

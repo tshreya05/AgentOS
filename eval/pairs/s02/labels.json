@@ -1,0 +1,179 @@
+{
+  "pair_id": "s02",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "6+ years of backend engineering",
+      "skill": "Backend engineering",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "3+ years with Go",
+      "skill": "Go",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Running services on Kubernetes in production",
+      "skill": "Kubernetes",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Distributed systems design",
+      "skill": "Distributed systems",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Event streaming (Kafka or Pulsar)",
+      "skill": "Kafka",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "PostgreSQL at scale: query tuning, partitioning, replication",
+      "skill": "PostgreSQL",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Infrastructure as code with Terraform",
+      "skill": "Terraform",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "A track record of mentoring engineers",
+      "skill": "Mentoring",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Rust",
+      "skill": "Rust",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Observability tooling (OpenTelemetry, Prometheus)",
+      "skill": "Observability",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Experience with multi-region deployments",
+      "skill": "Multi-region",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "Backend engineer with 9 years of experience"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "the last 5 building high-throughput services in Go"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Ran services on Kubernetes (EKS)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Introduced gRPC between 14 internal services"
+        }
+      ],
+      "note": "Inferred from multi-service design work; no distributed-systems design title."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built an event pipeline on Kafka"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 19,
+          "quote": "Maintained MySQL replicas"
+        }
+      ],
+      "note": "MySQL, not PostgreSQL. Replication is adjacent; no tuning or partitioning shown."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "missing",
+      "evidence": [],
+      "note": "No infrastructure-as-code tool named. Helm is Kubernetes packaging, not IaC."
+    },
+    {
+      "requirement_id": "R8",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Mentored 4 engineers"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "Prometheus, Grafana"
+        }
+      ],
+      "note": "Listed in skills only; no observability work described."
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

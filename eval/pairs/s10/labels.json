@@ -1,0 +1,198 @@
+{
+  "pair_id": "s10",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years in machine learning engineering",
+      "skill": "ML engineering",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Production experience with LLMs",
+      "skill": "LLMs",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Production experience with RAG",
+      "skill": "RAG",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Production experience with fine-tuning",
+      "skill": "Fine-tuning",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "PyTorch",
+      "skill": "PyTorch",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Building evaluation frameworks for ML or LLM systems",
+      "skill": "Evaluation frameworks",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Deploying models as services (Docker, Kubernetes)",
+      "skill": "Model deployment",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Strong Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Vector databases",
+      "skill": "Vector databases",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Published research",
+      "skill": "Research",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Search or ranking experience",
+      "skill": "Search / ranking",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "7 years of experience shipping NLP and search systems, 3 of them on LLM-based products"
+        }
+      ],
+      "note": "Dated roles total about 6 years in ML engineering; summary says 7."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built a retrieval-augmented generation (RAG) pipeline over 2 million support articles"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "retrieval-augmented generation (RAG) pipeline"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Fine-tuned open-weight language models with PyTorch and LoRA"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Built a learning-to-rank model in PyTorch"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Built the offline evaluation harness for LLM features"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Served models with FastAPI on Kubernetes"
+        },
+        {
+          "resume_line": 15,
+          "quote": "Deployed models with MLflow and Docker"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 17,
+          "quote": "Built churn models in Python and scikit-learn"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "pgvector"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 26,
+          "quote": "Cheap negatives for dense retrieval"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "learning-to-rank model"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}

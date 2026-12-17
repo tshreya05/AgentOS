@@ -1,0 +1,147 @@
+{
+  "pair_id": "s06",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "3+ years of experience with React",
+      "skill": "React",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "TypeScript",
+      "skill": "TypeScript",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Web accessibility (WCAG 2.1 AA)",
+      "skill": "Accessibility (WCAG 2.1 AA)",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Automated unit testing",
+      "skill": "Unit testing",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Automated end-to-end testing (for example Playwright or Cypress)",
+      "skill": "End-to-end testing",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Performance optimisation for web applications",
+      "skill": "Performance optimisation",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Next.js or other server-side rendering experience",
+      "skill": "Next.js / SSR",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Experience building or maintaining a design system",
+      "skill": "Design systems",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "GraphQL",
+      "skill": "GraphQL",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Experience in education technology",
+      "skill": "Edtech",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "4 years of experience building React applications"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built the product listing and checkout pages in React and TypeScript"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "missing",
+      "evidence": [],
+      "note": "No accessibility work listed."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Wrote component tests with Jest and React Testing Library"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "missing",
+      "evidence": [],
+      "note": "Jest and React Testing Library are unit and component tests. No Playwright or Cypress."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Improved Largest Contentful Paint from 4.1s to 2.2s"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "missing",
+      "evidence": [],
+      "note": "React client work and Vue.js marketing sites only."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": "Figma layouts are not design-system work."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

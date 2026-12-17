@@ -1,0 +1,167 @@
+{
+  "pair_id": "s03",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "2+ years in a data analyst role",
+      "skill": "Data analyst experience",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Strong SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Experience with a BI tool (Looker, Tableau or Power BI)",
+      "skill": "BI tools",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Experience designing A/B tests",
+      "skill": "A/B testing",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience analysing A/B tests",
+      "skill": "A/B testing",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Python or R for analysis",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "dbt or data modelling in a cloud warehouse",
+      "skill": "Data modelling",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Looker and LookML specifically",
+      "skill": "Looker",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Familiarity with marketing attribution",
+      "skill": "Marketing attribution",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Statistics coursework (regression, hypothesis testing)",
+      "skill": "Statistics",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "Data analyst with 3 years of experience"
+        }
+      ],
+      "note": "About 3 years, with an earlier junior analyst role."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL in Snowflake to model customer cohorts"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built weekly sales dashboards in Tableau"
+        }
+      ],
+      "note": "Tableau is on the list."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Analysed A/B tests for checkout changes"
+        }
+      ],
+      "note": "Analysis is shown; test design is not described."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Analysed A/B tests for checkout changes"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Automated a monthly Excel report with Python (pandas)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL in Snowflake to model customer cohorts"
+        }
+      ],
+      "note": "Cohort modelling in Snowflake is analysis, not warehouse data modelling; dbt not named."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "basic statistics"
+        }
+      ],
+      "note": "Listed as basic statistics only; no regression or hypothesis testing."
+    }
+  ]
+}

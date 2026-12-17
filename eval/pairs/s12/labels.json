@@ -1,0 +1,157 @@
+{
+  "pair_id": "s12",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of iOS development",
+      "skill": "iOS development",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Swift",
+      "skill": "Swift",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "SwiftUI",
+      "skill": "SwiftUI",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Combine or Swift Concurrency (async/await)",
+      "skill": "Combine / Swift Concurrency",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Secure storage (Keychain)",
+      "skill": "Keychain",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Mobile app security practices",
+      "skill": "Mobile security",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "CI/CD for mobile apps",
+      "skill": "CI/CD for mobile",
+      "priority": "must"
+    },
+    {
+      "id": "R8",
+      "text": "Accessibility (VoiceOver, Dynamic Type)",
+      "skill": "Accessibility",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Kotlin Multiplatform",
+      "skill": "Kotlin Multiplatform",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Fintech experience",
+      "skill": "Fintech",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "4 years of Swift experience"
+        }
+      ],
+      "note": "4 years against 5+."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "4 years of Swift experience"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built the ride-booking flow in SwiftUI"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "Combine"
+        }
+      ],
+      "note": "Listed in skills only. No Combine or async/await work described."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "missing",
+      "evidence": [],
+      "note": "Core Data is persistence, not Keychain."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "set up Fastlane for TestFlight releases"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R8",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Integrated Apple Pay and the Stripe SDK"
+        }
+      ],
+      "note": "Payments integration in a ride-booking app, not fintech."
+    }
+  ]
+}

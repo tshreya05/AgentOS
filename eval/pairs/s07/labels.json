@@ -1,0 +1,162 @@
+{
+  "pair_id": "s07",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years in SRE, DevOps or infrastructure engineering",
+      "skill": "SRE / DevOps",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Running Kubernetes in production",
+      "skill": "Kubernetes",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Infrastructure as code (Terraform)",
+      "skill": "Terraform",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Defining SLOs",
+      "skill": "SLOs",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Leading incident response",
+      "skill": "Incident response",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Programming in Go or Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Building CI/CD pipelines (GitHub Actions, Argo CD or similar)",
+      "skill": "CI/CD",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Healthcare compliance (HIPAA or similar)",
+      "skill": "Healthcare compliance",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Service mesh (Istio, Linkerd)",
+      "skill": "Service mesh",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Google Cloud Platform",
+      "skill": "GCP",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "SRE with 8 years in infrastructure and operations"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "Docker"
+        }
+      ],
+      "note": "Docker is listed in skills. No Kubernetes or orchestration."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Managed infrastructure with Terraform"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Defined SLOs and error budgets"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Incident commander for 20+ major incidents"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 15,
+          "quote": "Wrote Bash and Python automation"
+        }
+      ],
+      "note": "Python scripting; no Go."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 21,
+          "quote": "Jenkins"
+        }
+      ],
+      "note": "Jenkins is listed in skills. No GitHub Actions or Argo CD."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": "AWS only."
+    }
+  ]
+}

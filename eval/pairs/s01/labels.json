@@ -1,0 +1,145 @@
+{
+  "pair_id": "s01",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "1+ years of professional experience with Python",
+      "skill": "Python",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Experience building REST APIs (FastAPI or Flask preferred)",
+      "skill": "REST APIs",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Solid SQL skills",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Experience with PostgreSQL",
+      "skill": "PostgreSQL",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience writing automated tests",
+      "skill": "Automated testing",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Familiarity with message queues such as RabbitMQ or Kafka",
+      "skill": "Message queues",
+      "priority": "must"
+    },
+    {
+      "id": "R7",
+      "text": "Exposure to AWS (EC2, S3, Lambda)",
+      "skill": "AWS",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Docker",
+      "skill": "Docker",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Interest in payments or fintech",
+      "skill": "Payments / fintech",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "1.5 years of professional Python experience"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Built REST endpoints in Flask"
+        }
+      ],
+      "note": "Flask, not FastAPI; the JD accepts either."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL queries and migrations against PostgreSQL"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Wrote SQL queries and migrations against PostgreSQL"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Added unit tests with pytest"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "R7",
+      "status": "missing",
+      "evidence": [],
+      "note": "Linux and Docker are listed, but no AWS service is named."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 12,
+          "quote": "Containerised two services with Docker"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

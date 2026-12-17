@@ -1,0 +1,132 @@
+{
+  "pair_id": "s05",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "5+ years of product management experience",
+      "skill": "Product management",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Experience owning developer-facing products or APIs",
+      "skill": "Developer-facing products / APIs",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Strong data skills, including writing your own SQL",
+      "skill": "SQL",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "B2B SaaS experience",
+      "skill": "B2B SaaS",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience leading work across multiple engineering teams",
+      "skill": "Cross-team leadership",
+      "priority": "must"
+    },
+    {
+      "id": "R6",
+      "text": "Pricing and packaging experience",
+      "skill": "Pricing / packaging",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "A technical background (computer science degree or former engineer)",
+      "skill": "Technical background",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Experience with usage-based billing",
+      "skill": "Usage-based billing",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 8,
+          "quote": "Product Manager, Ledgerline (2022 – Present)"
+        },
+        {
+          "resume_line": 13,
+          "quote": "Associate Product Manager, Ledgerline (2021 – 2022)"
+        }
+      ],
+      "note": "Job dates (2021 to present, about 5 years) win over the summary's '4 years'."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 14,
+          "quote": "Managed the backlog for the integrations team"
+        }
+      ],
+      "note": "Owned connectors for end users, not developer-facing APIs or SDKs."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 22,
+          "quote": "SQL (basic)"
+        }
+      ],
+      "note": "Stated as basic. Amplitude dashboards are not SQL work."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 5,
+          "quote": "4 years in B2B SaaS"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R5",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Own the invoicing product across 3 engineering squads"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R6",
+      "status": "missing",
+      "evidence": [],
+      "note": "No pricing or packaging work described."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": "B.Com.; no engineering role."
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    }
+  ]
+}

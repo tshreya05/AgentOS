@@ -1,0 +1,128 @@
+{
+  "pair_id": "s08",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "A portfolio showing end-to-end product design work",
+      "skill": "Portfolio",
+      "priority": "must"
+    },
+    {
+      "id": "R2",
+      "text": "Proficiency in Figma",
+      "skill": "Figma",
+      "priority": "must"
+    },
+    {
+      "id": "R3",
+      "text": "Experience conducting user research and usability testing",
+      "skill": "User research / usability testing",
+      "priority": "must"
+    },
+    {
+      "id": "R4",
+      "text": "Interaction design for web and mobile",
+      "skill": "Interaction design",
+      "priority": "must"
+    },
+    {
+      "id": "R5",
+      "text": "Experience handing off designs to engineers and supporting implementation",
+      "skill": "Design handoff",
+      "priority": "must"
+    },
+    {
+      "id": "N1",
+      "text": "Knowledge of accessibility standards",
+      "skill": "Accessibility",
+      "priority": "nice"
+    },
+    {
+      "id": "N2",
+      "text": "Healthcare product experience",
+      "skill": "Healthcare",
+      "priority": "nice"
+    },
+    {
+      "id": "N3",
+      "text": "Basic HTML and CSS",
+      "skill": "HTML / CSS",
+      "priority": "nice"
+    }
+  ],
+  "gaps": [
+    {
+      "requirement_id": "R1",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 26,
+          "quote": "3 case studies"
+        }
+      ],
+      "note": "Portfolio listed with 3 case studies. End-to-end scope not shown on the resume."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "Redesigned the order-history screens in Figma"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "requirement_id": "R3",
+      "status": "met",
+      "evidence": [
+        {
+          "resume_line": 10,
+          "quote": "Ran 8 usability tests with customers"
+        }
+      ],
+      "note": "Usability testing shown; separate user research not described."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 9,
+          "quote": "for the iOS and Android apps"
+        }
+      ],
+      "note": "Mobile only; no web work shown."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "partial",
+      "evidence": [
+        {
+          "resume_line": 11,
+          "quote": "Contributed 15 components to the company design system"
+        }
+      ],
+      "note": "Implementation work shown; handoff not described directly."
+    },
+    {
+      "requirement_id": "N1",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N2",
+      "status": "missing",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "requirement_id": "N3",
+      "status": "missing",
+      "evidence": [],
+      "note": "HTML and CSS not listed."
+    }
+  ]
+}
