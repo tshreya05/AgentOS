@@ -5,6 +5,7 @@ import { ClosingCta, Features, Numbers, RecentRuns, ReportPreview, StackStrip } 
 import AgentRelay from "./components/reactbits/AgentRelay";
 import Aurora from "./components/reactbits/Aurora";
 import BlurText from "./components/reactbits/BlurText";
+import RotatingText from "./components/reactbits/RotatingText";
 import ShinyText from "./components/reactbits/ShinyText";
 import SpotlightCard from "./components/reactbits/SpotlightCard";
 import StarBorder from "./components/reactbits/StarBorder";
@@ -170,9 +171,8 @@ export default function NewRun({ onCreated, runs }: { onCreated: (id: string) =>
 
   return (
     <div className="home">
-      {/* ---- opening screen: what AgentOS is ---- */}
-      <section className="opening" aria-label="About AgentOS">
-        <div className="hero-bg" aria-hidden>
+      {/* Fixed to the window, so the gradient keeps falling from the top as the page scrolls. */}
+      <div className="hero-bg" aria-hidden>
           <Aurora
             colorStops={scheme === "dark" ? ["#3b3fd8", "#8b5cf6", "#2dd4bf"] : ["#a5b4fc", "#c4b5fd", "#99f6e4"]}
             amplitude={1.1}
@@ -185,7 +185,10 @@ export default function NewRun({ onCreated, runs }: { onCreated: (id: string) =>
             mouseInteraction={false}
             dpr={1}
           />
-        </div>
+      </div>
+
+      {/* ---- opening screen: what AgentOS is ---- */}
+      <section className="opening" aria-label="About AgentOS">
         <div className="opening-grid">
           <header className="hero">
             <span className="hero-eyebrow">
@@ -205,9 +208,21 @@ export default function NewRun({ onCreated, runs }: { onCreated: (id: string) =>
               stepDuration={0.28}
               trigger="load"
             />
+            <p className="hero-role">
+              See exactly where you stand for a{" "}
+              <RotatingText
+                texts={["Data Analyst", "ML Engineer", "Platform Lead", "Product Analyst"]}
+                mainClassName="rotating-role"
+                effect="slide"
+                rotationInterval={2600}
+                staggerDuration={0.008}
+                transition={{ type: "tween", duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              />{" "}
+              role
+            </p>
             <p className="hero-lede">
-              AgentOS reads your resume against a job description, shows every gap with the resume line behind it, and
-              builds a day-by-day study plan that fits before the interview.
+              AgentOS reads your resume against a job description, gives every requirement a verdict with the resume line
+              behind it, and turns the gaps into a day-by-day study plan that fits before the interview.
             </p>
             <ul className="promises">
               <li><span aria-hidden>●</span>Local model only: nothing is uploaded</li>

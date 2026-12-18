@@ -20,7 +20,6 @@ import Counter from "./components/reactbits/Counter";
 import GlareHover from "./components/reactbits/GlareHover";
 import LogoLoop, { type LogoItem } from "./components/reactbits/LogoLoop";
 import MagicBento, { type MagicBentoItem } from "./components/reactbits/MagicBento";
-import RotatingText from "./components/reactbits/RotatingText";
 import StarBorder from "./components/reactbits/StarBorder";
 import StatusMark from "./components/reactbits/StatusMark";
 import { useColorScheme } from "./theme";
@@ -116,24 +115,12 @@ const PREVIEW_PLAN = [
 export function ReportPreview() {
   const scheme = useColorScheme();
   return (
-    <section className="section" id="preview">
+    <section className="section section-tight" id="preview" aria-label="Example report">
       <Reveal>
         <SectionHead
-          eyebrow="What you get"
-          title={
-            <>
-              See exactly where you stand for a{" "}
-              <RotatingText
-                texts={["Data Analyst", "ML Engineer", "Platform Lead", "Product Analyst"]}
-                mainClassName="rotating-role"
-                effect="blur"
-                rotationInterval={2600}
-                staggerDuration={0.02}
-              />{" "}
-              role
-            </>
-          }
-          lede="Every requirement gets a verdict and the resume line behind it, then the gaps become a plan you can actually finish."
+          eyebrow="Example report"
+          title="This is what you get back"
+          lede="A real AgentOS run on a made-up resume for a Junior Data Analyst job. On the left, every requirement from the job description is checked against the resume. On the right, the gaps become a study plan."
         />
       </Reveal>
       <Reveal>
@@ -153,6 +140,7 @@ export function ReportPreview() {
             </div>
             <div className="preview-body">
               <div className="preview-main">
+                <div className="preview-plan-title">Requirement check</div>
                 <div className="preview-stats">
                   <span className="pstat"><b className="tone-met">4</b> met</span>
                   <span className="pstat"><b className="tone-partial">1</b> partial</span>
@@ -191,6 +179,12 @@ export function ReportPreview() {
             </div>
           </div>
         </GlareHover>
+        <dl className="preview-legend">
+          <div><dt><span className="verdict verdict-met">Met</span><span className="verdict verdict-partial">Partial</span><span className="verdict verdict-missing">Missing</span></dt><dd>How well the resume covers the requirement.</dd></div>
+          <div><dt className="legend-quote">Line 14</dt><dd>The exact resume line the verdict rests on. Claims without one are rejected.</dd></div>
+          <div><dt className="legend-by">by …</dt><dd>What decided it: a keyword match, the local model, or a safety rule.</dd></div>
+          <div><dt><span className="hours">2h</span></dt><dd>Study time for that day, inside your daily limit, ending with a review.</dd></div>
+        </dl>
       </Reveal>
     </section>
   );

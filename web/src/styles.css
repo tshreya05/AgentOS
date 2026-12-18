@@ -21,8 +21,9 @@
   --error-border: #f0b5ae;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(20, 20, 15, 0.04), 0 1px 1px rgba(20, 20, 15, 0.03);
-  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  --font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
   color-scheme: light;
 }
 
@@ -69,7 +70,7 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
 .muted { color: var(--muted); }
 
 /* ---- layout ---- */
-.shell { min-height: 100%; --topbar-h: 60px; }
+.shell { min-height: 100%; --topbar-h: 64px; }
 html { scroll-padding-top: 76px; }
 /* One layout grid: every page edge lines up with the top bar's content. */
 :root { --gutter: 28px; --content: 1144px; }
@@ -105,14 +106,14 @@ html { scroll-padding-top: 76px; }
 .runs-empty { margin: 0; padding: 10px; font-size: 13px; }
 .brand {
   display: flex; align-items: center; gap: 10px;
-  color: var(--text); font-weight: 650; font-size: 15px; text-decoration: none;
+  color: var(--text); font-weight: 650; font-size: 15px; text-decoration: none; gap: 12px;
 }
 .brand-mark {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
   background: linear-gradient(135deg, #6366f1, #a855f7 55%, #2dd4bf);
   color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
 }
-.brand-text { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.brand-text { font-size: 22px; font-weight: 780; letter-spacing: -0.03em; line-height: 1; }
 .run-link {
   display: flex; gap: 10px; align-items: flex-start;
   padding: 8px; border-radius: 8px; color: var(--text); text-decoration: none;
@@ -336,7 +337,7 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
 .scroll-cue svg { animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
 .hero-bg {
-  position: absolute; inset: 0 0 auto 0; height: 100vh; z-index: -1; pointer-events: none;
+  position: fixed; inset: 0 0 auto 0; height: 100vh; z-index: -1; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
   mask-image: linear-gradient(to bottom, #000 35%, transparent);
 }
@@ -350,6 +351,9 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
 .hero-title {
   margin: 0; font-size: clamp(38px, 5.4vw, 66px); line-height: 1.05; font-weight: 750; letter-spacing: -0.035em;
   max-width: 16ch;
+}
+.hero-role {
+  margin: 0; font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.35;
 }
 .hero-lede { margin: 0; max-width: 54ch; font-size: 17px; line-height: 1.6; color: var(--muted); }
 .flow { margin: 0 auto; padding-top: 88px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: -64px; /* skip the 88px top padding, land the heading just under the top bar */ }
@@ -410,6 +414,7 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
 
 /* ---- marketing sections ---- */
 .section { padding: 88px 0 0; }
+.section-tight { padding-top: 56px; }
 .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin: 0 auto 32px; max-width: 720px; }
 .section-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 730; letter-spacing: -0.03em; line-height: 1.15; }
 .section-lede { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 58ch; }
@@ -454,6 +459,12 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
 .preview-plan ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .preview-plan li { display: grid; grid-template-columns: 82px 40px 1fr; gap: 10px; align-items: start; font-size: 13px; }
 .pday { font-weight: 600; padding-top: 2px; }
+.preview-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 20px 0 0; }
+.preview-legend > div { display: flex; flex-direction: column; gap: 8px; }
+.preview-legend dt { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 24px; }
+.preview-legend dd { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.legend-quote { align-self: flex-start; font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 2px 8px; border-left: 2px solid var(--border-strong); background: var(--surface-2); }
+.legend-by { font-size: 12px; color: var(--muted); }
 .pwhat { display: flex; flex-direction: column; }
 .pwhat span { color: var(--muted); font-size: 12.5px; }
 
@@ -558,6 +569,7 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
   .footer-inner { grid-template-columns: 1fr; padding-block: 24px; }
   .section { padding-top: 64px; }
   .window-tag { display: none; }
+  .preview-legend { grid-template-columns: 1fr 1fr; }
   .preview-plan li { grid-template-columns: 70px 36px 1fr; }
   .topbar-actions .btn { white-space: nowrap; }
   .how { padding: 18px 16px; }
@@ -579,3 +591,22 @@ table.log th:first-child, table.log td:first-child { padding-left: 0; }
 .resume-row > .step-section { display: flex; }
 .resume-row > .step-section > .spotlight-card.panel { flex: 1; display: flex; flex-direction: column; }
 .resume-row .dropzone { flex: 1; }
+.preview-legend .hours { width: 40px; display: inline-block; text-align: center; }
+
+/* ---- type: display face for headings and big numbers ---- */
+h1, .hero-title, .hero-role, .flow-title, .section-title, .cta-title, .brand-text,
+.stat-value, .number-value, .magic-bento__title, .recent-title, .window-title {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+}
+.hero-title { font-weight: 740; letter-spacing: -0.03em; word-spacing: 0.04em; line-height: 0.98; max-width: none; }
+.hero-role { font-weight: 620; letter-spacing: -0.025em; }
+.section-title, .flow-title { font-weight: 700; letter-spacing: -0.03em; }
+.cta-title { letter-spacing: -0.03em; }
+.brand-text { font-weight: 740; letter-spacing: -0.03em; }
+.eyebrow-text, .stack-label, .preview-plan-title { letter-spacing: 0.14em; }
+body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+/* Headline always breaks as "Know your gaps. / Plan the prep." — an empty full-width flex item sits between word 3 and word 4
+   (child 1 is the screen-reader copy of the sentence). */
+.hero-title::after { content: ""; flex-basis: 100%; height: 0; order: 1; }
+.hero-title > :nth-child(n + 5) { order: 2; }
