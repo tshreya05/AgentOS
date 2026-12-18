@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type DragEvent, type FormEvent, type ReactNode } from "react";
 import { api, isoDate, localDate, type RunSummary, type SampleJD, type SampleSummary } from "./api";
 import { scrollToSection } from "./App";
+import AgentBuddy from "./AgentBuddy";
 import { ClosingCta, Features, Numbers, RecentRuns, ReportPreview, StackStrip } from "./HomeSections";
-import AgentRelay from "./components/reactbits/AgentRelay";
 import Aurora from "./components/reactbits/Aurora";
 import BlurText from "./components/reactbits/BlurText";
 import RotatingText from "./components/reactbits/RotatingText";
@@ -10,7 +10,7 @@ import ShinyText from "./components/reactbits/ShinyText";
 import SpotlightCard from "./components/reactbits/SpotlightCard";
 import StarBorder from "./components/reactbits/StarBorder";
 import StatusMark from "./components/reactbits/StatusMark";
-import { AGENT_DETAIL, AGENTS, useColorScheme, useReducedMotion, useViewportWidth } from "./theme";
+import { useColorScheme, useReducedMotion } from "./theme";
 
 const ACCEPT = [".pdf", ".docx", ".txt"];
 const MAX_MB = 5;
@@ -41,37 +41,6 @@ function Panel({ id, n, title, aside, children }: { id: string; n: number; title
         {children}
       </SpotlightCard>
     </section>
-  );
-}
-
-function HowItWorks() {
-  const reduced = useReducedMotion();
-  const vw = useViewportWidth();
-  const live = AGENTS.filter((a) => !a.disabled).map((a) => a.id);
-  const [agent, setAgent] = useState(live[0]);
-  const [touched, setTouched] = useState(false);
-
-  // Walk through the agents until the user picks one themself.
-  useEffect(() => {
-    if (reduced || touched) return;
-    const t = setInterval(() => setAgent((a) => live[(live.indexOf(a) + 1) % live.length]), 3200);
-    return () => clearInterval(t);
-  }, [reduced, touched]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return (
-    <aside className="how" aria-label="How it works">
-      <div className="eyebrow-text">How it works</div>
-      <h2 className="how-title">A planner hands the work to three specialists</h2>
-      <AgentRelay
-        agents={AGENTS}
-        value={agent}
-        onChange={(id) => { setTouched(true); setAgent(id); }}
-        label="Planner"
-        width={Math.max(260, Math.min(330, vw - 76))}
-        className="relay"
-      />
-      <p className="how-detail" aria-live="polite">{AGENT_DETAIL[agent]}</p>
-    </aside>
   );
 }
 
@@ -230,7 +199,7 @@ export default function NewRun({ onCreated, runs }: { onCreated: (id: string) =>
               <li><span aria-hidden>●</span>Progress is saved after each step</li>
             </ul>
           </header>
-          <HowItWorks />
+          <AgentBuddy />
         </div>
         <button className="scroll-cue" onClick={() => scrollToSection("start")}>
           Start with your resume
