@@ -150,12 +150,17 @@ def _norm(s: str) -> str:
 
 
 def _grounded(reply: dict[str, Any], citable: dict[int, str]) -> Evidence | None:
-    line, phrase = reply.get("line"), str(reply.get("phrase", ""))
-    if not isinstance(line, int) or line not in citable or len(_norm(phrase)) < 3:
+    line, phrase = reply.get("line"), _norm(str(reply.get("phrase", "")))
+    if len(phrase) < 3:
         return None
-    if _norm(phrase) not in _norm(citable[line]):
-        return None
-    return Evidence(resume_line=line, quote=citable[line])
+    if isinstance(line, int) and line in citable and phrase in _norm(citable[line]):
+        return Evidence(resume_line=line, quote=citable[line])
+    # A real quote with a miscounted line number: cite the one line that holds it.
+    # Short phrases ("Python") are not unique enough to move.
+    holders = [n for n, text in citable.items() if phrase in _norm(text)]
+    if len(phrase) >= 20 and len(holders) == 1:
+        return Evidence(resume_line=holders[0], quote=citable[holders[0]])
+    return None
 
 
 def _years_cap(req: Requirement, have: float, status: Status) -> Status:

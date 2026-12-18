@@ -4,6 +4,10 @@
   "Even better" are `nice`; all others are `must`.
 - A bullet is split on " and " only when both halves name a known skill. It is never split
   on "or", and commas inside brackets are examples, not separate requirements.
+- Numbered headings ("2. Key Responsibilities") are headings, not requirements. Sections
+  that are not about the candidate ("Example projects", "Interview process", "Benefits")
+  are skipped. Rows of a pasted table ("Backend<TAB>FastAPI, REST APIs") under a skills
+  heading give one requirement per listed skill. Repeated requirements are kept once.
 - Text copied from job sites often loses its bullets. When a JD has no bullets at all, each
   line under a qualifications heading ("Requirements", "What you bring", "Nice to have"...)
   is one requirement; other sections ("About the role", "What we offer") are skipped.
@@ -16,7 +20,7 @@ import re
 from agentos.baseline.skills import skills_in
 from agentos.schemas import Priority, Requirement
 
-_NICE_HEADING = re.compile(r"nice|bonus|even better|plus|preferred|desirable", re.IGNORECASE)
+_NICE_HEADING = re.compile(r"nice|bonus|even better|plus|preferred|desirable|good[- ]to[- ]have", re.IGNORECASE)
 _BULLET = re.compile(r"^\s*(?:[-–—•·●○◦▪■*✓✔>]|\(?\d{1,2}[.)]|\(?[a-z][.)])\s+(.*)$")
 
 # Headings that introduce qualifications, matched against the whole (short) line.
@@ -28,6 +32,20 @@ _QUALIFICATION_HEADING = re.compile(
     r"|nice[- ]to[- ]haves?|bonus(?:\s+points)?|even\s+better|good\s+to\s+have|desirable|pluses|preferred)",
     re.IGNORECASE,
 )
+# Sections whose bullets are not requirements of the candidate.
+_SKIP_HEADING = re.compile(
+    r"example\s+projects?|projects?\s+you|interview|hiring\s+process|selection\s+process"
+    r"|how\s+to\s+apply|what\s+we\s+offer|benefits|perks|compensation|salary|about\s+(?:us|the\s+company)"
+    r"|why\s+join|role\s+overview|overview|summary|job\s+summary",
+    re.IGNORECASE,
+)
+# Words that mark a short numbered line as a section heading ("3. Required Technical Skills").
+_SECTION_WORD = re.compile(
+    r"overview|responsibilit|requirement|qualification|skills|profile|nice|good[- ]to[- ]have|bonus"
+    r"|preferred|desirable|projects?|interview|evaluation|benefits|perks|offer|about|apply|experience",
+    re.IGNORECASE,
+)
+_NUMBERED = re.compile(r"^\s*\(?\d{1,2}[.)]\s+(.*)$")
 _MAX_HEADING_WORDS = 6
 _MAX_REQUIREMENT_WORDS = 45  # longer lines are prose, not a requirement
 
@@ -52,16 +70,46 @@ def _skill_label(text: str) -> str:
     return " / ".join(names[:3]) if names else text[:40]
 
 
+def _section_heading(line: str) -> str | None:
+    """The heading text if this line is a section heading, numbered or not."""
+    m = _NUMBERED.match(line)
+    if not m and _BULLET.match(line):
+        return None
+    bare = (m.group(1) if m else line).strip().rstrip(":").strip()
+    limit = _MAX_HEADING_WORDS + (3 if m else 0)  # "5. Example Projects You Should Be Able to Build"
+    if not bare or len(bare.split()) > limit or "\t" in line:
+        return None
+    if m:  # "1. Python" is a list item; "1. Role Overview" is a heading
+        return bare if _SECTION_WORD.search(bare) and not re.search(r"[.:]", bare) else None
+    return bare
+
+
+def _table_items(line: str) -> list[str]:
+    """Skills from a pasted table row: 'Backend<TAB>FastAPI, REST APIs' -> ['FastAPI', 'REST APIs']."""
+    cells = [c.strip() for c in line.split("\t") if c.strip()]
+    if len(cells) != 2 or re.fullmatch(r"(?:skill\s+)?(?:category|area)", cells[0], re.IGNORECASE):
+        return []
+    return [x.strip(" .") for x in re.split(r",(?![^()]*\))", cells[1]) if x.strip(" .")]
+
+
 def _bulleted_items(text: str) -> list[tuple[str, Priority]]:
     items: list[tuple[str, Priority]] = []
     priority = Priority.MUST
+    skip = False
     for line in text.splitlines():
-        m = _BULLET.match(line)
-        if not m:
-            if line.strip() and len(line.split()) <= _MAX_HEADING_WORDS:  # a heading, not a paragraph
-                priority = Priority.NICE if _NICE_HEADING.search(line) else Priority.MUST
+        heading = _section_heading(line)
+        if heading is not None:
+            priority = Priority.NICE if _NICE_HEADING.search(heading) else Priority.MUST
+            skip = bool(_SKIP_HEADING.search(heading)) and not _QUALIFICATION_HEADING.search(heading)
             continue
-        items.append((m.group(1).strip(), priority))
+        if skip:
+            continue
+        if "\t" in line:
+            items.extend((x, priority) for x in _table_items(line))
+            continue
+        m = _BULLET.match(line)
+        if m:
+            items.append((m.group(1).strip(), priority))
     return items
 
 
@@ -102,8 +150,13 @@ def parse_jd(text: str) -> list[Requirement]:
     items = _bulleted_items(text) or _plain_items(text)
     reqs: list[Requirement] = []
     counters = {Priority.MUST: 0, Priority.NICE: 0}
+    seen: set[str] = set()
     for item, priority in items:
         for part in _split_on_and(item):
+            key = re.sub(r"[^a-z0-9+#]+", " ", part.lower()).strip()
+            if not key or key in seen:
+                continue
+            seen.add(key)
             counters[priority] += 1
             prefix = "R" if priority is Priority.MUST else "N"
             reqs.append(Requirement(

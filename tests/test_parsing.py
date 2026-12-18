@@ -116,3 +116,38 @@ def test_jd_plain_text_without_qualification_heading_gives_nothing() -> None:
 def test_jd_other_bullet_styles(bullet: str) -> None:
     reqs = parse_jd(f"Title\nRequirements\n{bullet} Go\n\nNice to have\n{bullet} Rust\n")
     assert [(r.id, r.text) for r in reqs] == [("R1", "Go"), ("N1", "Rust")]
+
+
+NUMBERED_JD = """Job Title: AI Engineer
+1. Role Overview
+- We are a fast-growing team.
+2. Key Responsibilities
+- Build AI agents that use tools.
+3. Required Technical Skills
+Category\tRequired Skills
+Backend\tFastAPI, REST APIs
+Databases\tSQL, PostgreSQL
+4. Good-to-Have Skills
+- Redis and Celery.
+5. Example Projects You Should Be Able to Build
+1. Resume Analyzer: compare resumes with job descriptions.
+6. Interview Evaluation Areas
+- System design.
+7. Expected Candidate Profile
+- Strong SQL.
+- Bachelor's degree in Computer Science.
+"""
+
+
+def test_numbered_headings_sections_and_tables() -> None:
+    reqs = parse_jd(NUMBERED_JD)
+    texts = [r.text for r in reqs]
+    assert texts == ["Build AI agents that use tools.", "FastAPI", "REST APIs", "SQL", "PostgreSQL",
+                     "Redis and Celery.", "Strong SQL.", "Bachelor's degree in Computer Science."]
+    assert [r.priority.value for r in reqs].count("nice") == 1
+    assert not any("Overview" in t or "Example" in t or "design" in t for t in texts)
+
+
+def test_numbered_list_items_stay_requirements() -> None:
+    reqs = parse_jd("Requirements\n1. Python\n2. Experience with Docker.\n3. Python\n")
+    assert [r.text for r in reqs] == ["Python", "Experience with Docker."]
