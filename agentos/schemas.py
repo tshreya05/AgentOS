@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -87,6 +88,14 @@ class SessionStep(BaseModel):
     text: str
 
 
+class StudyLink(BaseModel):
+    """A page to study from. Only hand-checked links, or a plainly labelled web search."""
+
+    title: str
+    url: str = Field(pattern=r"^https://")
+    kind: Literal["docs", "course", "search"] = "docs"
+
+
 class StudyItem(BaseModel):
     day: date
     requirement_id: str
@@ -99,6 +108,7 @@ class StudyItem(BaseModel):
     done_when: str = ""
     questions: list[str] = Field(default_factory=list)
     resource: str = ""
+    links: list[StudyLink] = Field(default_factory=list)
 
 
 class StudyPlan(BaseModel):

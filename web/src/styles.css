@@ -333,6 +333,24 @@ details.session-questions + details { border: 0; }
 .session-questions[open] summary { margin-bottom: 6px !important; }
 .session-questions ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
 .session-resource { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.session-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.study-link {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface, transparent); color: var(--text); font-size: 13px; font-weight: 500;
+  text-decoration: none; transition: border-color .15s, background .15s, transform .15s;
+}
+.study-link:hover { border-color: var(--accent); transform: translateY(-1px); }
+.study-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.study-link-kind {
+  flex: none; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+}
+.study-link.course .study-link-kind { background: color-mix(in srgb, #10b981 16%, transparent); color: #0f9f6e; }
+.study-link.search { border-style: dashed; color: var(--muted); }
+.study-link.search .study-link-kind { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+.study-link-arrow { color: var(--muted); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .study-link { transition: none; } .study-link:hover { transform: none; } }
 @media (max-width: 700px) {
   .day { grid-template-columns: 1fr; gap: 8px; }
   .day-total { display: inline; margin: 0 0 0 8px; }

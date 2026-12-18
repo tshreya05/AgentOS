@@ -469,10 +469,23 @@ function Session({ it, k, reqText, ticks, toggle }: {
           <ul>{it.questions!.map((q) => <li key={q}>{q}</li>)}</ul>
         </details>
       )}
-      {it.resource && <div className="session-resource">Resource: {it.resource}</div>}
+      {it.links?.length ? (
+        <div className="session-links" aria-label="Study from">
+          {it.links.map((lk) => (
+            <a key={lk.url} className={`study-link ${lk.kind}`} href={lk.url} target="_blank" rel="noopener noreferrer"
+               title={lk.kind === "search" ? "No reviewed page for this skill yet: opens a web search" : lk.url}>
+              <span className="study-link-kind">{LINK_KIND[lk.kind]}</span>
+              {lk.title.replace(/^Search the web: /, "")}
+              <span aria-hidden="true" className="study-link-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      ) : it.resource ? <div className="session-resource">Resource: {it.resource}</div> : null}
     </li>
   );
 }
+
+const LINK_KIND = { docs: "Docs", course: "Start here", search: "Search" } as const;
 
 /** A plan item from before sessions had steps. */
 function OldItem({ it, reqText }: { it: StudyItem; reqText?: string }) {

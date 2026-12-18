@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Any
 
+from agentos.agents.links import search_link, start_here, topic_links
 from agentos.agents.syllabus import Course, Topic, course_for
 from agentos.baseline.skills import skills_in
 from agentos.llm import ChatModel, LLMError
@@ -41,6 +42,7 @@ from agentos.schemas import (
     SessionStep,
     Status,
     StudyItem,
+    StudyLink,
     StudyPlan,
 )
 
@@ -96,6 +98,7 @@ class Session:
     done_when: str = ""
     questions: list[str] = field(default_factory=list)
     resource: str = ""
+    links: list[tuple[str, str, str]] = field(default_factory=list)  # (title, url, kind)
     group: str = ""          # sessions in the same group keep their order across days
     essential: bool = False  # the one session that covers a must-have requirement
     drop_rank: float = 0.0   # higher is dropped first when time is short
@@ -110,6 +113,7 @@ class Session:
             steps=[SessionStep(label=label, minutes=m, text=text)
                    for (label, _, text), m in zip(self.steps, split, strict=True)],
             done_when=self.done_when, questions=self.questions, resource=self.resource,
+            links=[StudyLink(title=t, url=u, kind=k) for t, u, k in _dedupe(self.links)],
         )
 
 
@@ -118,6 +122,19 @@ _VERB = {
     SessionKind.STORY: "Prepare your story", SessionKind.QUIZ: "Quiz", SessionKind.PROJECT: "Build",
     SessionKind.REVIEW: "Mock interview",
 }
+
+
+def _dedupe(links: list[tuple[str, str, str]]) -> list[tuple[str, str, str]]:
+    seen: set[str] = set()
+    return [lk for lk in links if not (lk[1] in seen or seen.add(lk[1]))]
+
+
+def _skill_links(course: Course | None, skill: str) -> list[tuple[str, str, str]]:
+    """Where to start on a skill: a checked course, or for unknown skills a web search."""
+    if course:
+        first = start_here(course.skill)
+        return [(*first, "course")] if first else []
+    return [(*search_link(skill), "search")]
 
 
 def _split_minutes(total: int, shares: list[float]) -> list[int]:
@@ -131,12 +148,14 @@ def _split_minutes(total: int, shares: list[float]) -> list[int]:
 
 
 def _topic_session(req: Requirement, kind: SessionKind, skill: str, topic: Topic, hours: float,
-                   group: str, essential: bool, drop_rank: float) -> Session:
+                   group: str, essential: bool, drop_rank: float,
+                   links: list[tuple[str, str, str]] | None = None) -> Session:
     return Session(
         requirement_id=req.id, kind=kind, hours=hours, topic=f"{skill} · {topic.name}",
         steps=[("Learn", 0.4, topic.learn), ("Practise", 0.4, topic.practice),
                ("Check", 0.2, f"Without notes, answer the questions below and check: {topic.done_when}")],
         done_when=topic.done_when, questions=list(topic.questions), resource=topic.resource,
+        links=[(t, u, "docs") for t, u in topic_links(skill, topic.name)] + (links or []),
         group=group, essential=essential, drop_rank=drop_rank,
     )
 
@@ -201,7 +220,8 @@ def _revise_session(req: Requirement, gap: Gap, course: Course | None, skill: st
         steps=[("Recap", 1, recap), ("Answer aloud", 1.5, "Answer the questions below out loud, as in the interview."),
                ("Link to your resume", 0.5, link)],
         done_when="You can answer each question in under two minutes.", questions=questions,
-        resource=topics[0].resource if topics else "", group=req.id, drop_rank=6,
+        resource=topics[0].resource if topics else "", links=_skill_links(course, skill),
+        group=req.id, drop_rank=6,
     )
 
 
@@ -359,7 +379,8 @@ def _sessions(analysis: GapAnalysis, topic_hours: float, model: ChatModel | None
             drop = 0 if essential else (4 + i * 0.1 if must else 7 + i * 0.1 + (1 if i else 0))
             if not must and g.status is Status.PARTIAL:
                 drop += 0.5
-            sessions.append(_topic_session(req, kind, skill, t, topic_hours, req.id, essential, drop))
+            sessions.append(_topic_session(req, kind, skill, t, topic_hours, req.id, essential, drop,
+                                           _skill_links(course, skill) if i == 0 else None))
     sources = [name for name, on in (("syllabus", used_syllabus), ("model", used_model),
                                      ("template", used_template)) if on]
     return sessions, "+".join(sources) or "syllabus"
@@ -440,7 +461,8 @@ def _projects(placed: list[Session], courses: dict[str, Course], days: list[date
                    ("Explain", 0.2, "Write 3 sentences you could say about this project in the interview.")],
             done_when="You can show the project and explain one decision you made.",
             questions=[f"Walk me through something you built with {course.skill}.",
-                       "What would you do differently next time?"], day=target))
+                       "What would you do differently next time?"],
+            links=_skill_links(course, course.skill), day=target))
         left[target] -= hours
     return out
 
@@ -573,6 +595,9 @@ def plan_markdown(result: PlanResult, analysis: GapAnalysis) -> str:
             lines.append(f"- Done when: {it.done_when}")
         if it.questions:
             lines.append("- Interview questions: " + " · ".join(it.questions))
-        if it.resource:
+        if it.links:
+            lines.append("- Study from: " + " · ".join(
+                f"[{lk.title}]({lk.url})" for lk in it.links))
+        elif it.resource:
             lines.append(f"- Resource: {it.resource}")
     return "\n".join(lines) + "\n"
