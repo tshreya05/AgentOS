@@ -1,3 +1,4 @@
+import re
 from datetime import date
 from pathlib import Path
 
@@ -6,9 +7,10 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 import agentos.workflow as wf
 from agentos import cli
-from agentos.agents.planning import REVIEW_ID, build_study_plan
+from agentos.agents.planning import REVIEW_ID, PlanResult, build_study_plan, plan_markdown
+from agentos.agents.syllabus import COURSES
 from agentos.llm import LLMCall, LLMError
-from agentos.schemas import GapAnalysis
+from agentos.schemas import GapAnalysis, StudyPlan
 
 PAIRS = Path(__file__).resolve().parents[1] / "eval" / "pairs"
 AS_OF = date(2026, 12, 18)
@@ -30,14 +32,17 @@ class RuleModel:
 
     def complete_json(self, system, user, schema, max_tokens=1024):
         self.calls.append(LLMCall(self.name, ok=True, duration_ms=0))
-        if "activities" in schema["properties"]:
+        if "skills" in schema["properties"]:   # the planning agent's topics request
             if self.crash_on_activities:
                 raise SimulatedCrash
             if self.fail_activities:
                 raise LLMError("model down")
-            ids = schema["properties"]["activities"]["items"]["properties"]["id"]["enum"]
-            return {"activities": [{"id": i, "activity": f"Practise {i} with a small project"}
-                                   for i in ids]}
+            ids = schema["properties"]["skills"]["items"]["properties"]["id"]["enum"]
+            topic = {"name": "Basics", "learn": "Read the official getting-started guide for 3 hours",
+                     "practice": "Build a tiny example and explain it to a friend",
+                     "done_when": "You can explain it", "questions": ["What is it and why use it?"]}
+            return {"skills": [{"id": i, "topics": [dict(topic, name=n) for n in ("Basics", "Depth")]}
+                               for i in ids]}
         return {"reason": "not shown", "line": 0, "phrase": "", "status": "missing"}
 
 
@@ -153,7 +158,103 @@ def test_short_time_reports_what_did_not_fit() -> None:
 
 
 def test_activities_fall_back_to_templates_when_model_fails() -> None:
-    r = build_study_plan(_gold("s01"), AS_OF, date(2026, 12, 28), 2,
+    # s02 has skills outside the built-in syllabus (Terraform, Rust, ...)
+    r = build_study_plan(_gold("s02"), AS_OF, date(2026, 12, 28), 2,
                          model=RuleModel(fail_activities=True))
-    assert r.activity_source == "template"
-    assert all(i.activity for i in r.plan.items)
+    assert "template" in r.activity_source and "model" not in r.activity_source
+    assert all(i.activity and i.steps for i in r.plan.items)
+
+
+# ---- study plan content ----
+
+def _plan(pair: str, days: int = 14, hours: float = 2.0, model=None):
+    return build_study_plan(_gold(pair), AS_OF, date.fromordinal(AS_OF.toordinal() + days), hours,
+                            model=model)
+
+
+def _status(pair: str) -> dict[str, tuple[str, str]]:
+    g = _gold(pair)
+    pri = {r.id: r.priority.value for r in g.requirements}
+    return {x.requirement_id: (pri[x.requirement_id], x.status.value) for x in g.gaps}
+
+
+def test_every_session_has_timed_steps_that_add_up() -> None:
+    for pair in ("s01", "s04", "s10", "s14"):
+        for it in _plan(pair).plan.items:
+            assert it.id and it.topic and it.steps and it.done_when, (pair, it)
+            assert sum(st.minutes for st in it.steps) == round(it.hours * 60), (pair, it.topic)
+
+
+def test_session_kind_follows_the_verdict() -> None:
+    status = _status("s01")
+    for it in _plan("s01", days=21, hours=3).plan.items:
+        if it.kind.value == "learn":
+            assert status[it.requirement_id][1] == "missing"
+        elif it.kind.value == "strengthen":
+            assert status[it.requirement_id][1] == "partial"
+        elif it.kind.value == "revise":
+            assert status[it.requirement_id] == ("must", "met")
+
+
+def test_met_must_haves_are_revised_when_time_allows() -> None:
+    status = _status("s10")
+    r = _plan("s10", days=21, hours=3)
+    revised = {i.requirement_id for i in r.plan.items if i.kind.value == "revise"}
+    met_skills = {rid for rid, (p, st) in status.items() if p == "must" and st == "met"}
+    assert revised and revised <= met_skills
+
+
+def test_topics_come_from_the_syllabus_in_order() -> None:
+    r = _plan("s01", days=21, hours=3)
+    sql = [i.topic for i in r.plan.items if i.topic.startswith("SQL ·") and i.kind.value in ("learn", "strengthen")]
+    names = [t.name for t in COURSES["SQL"].topics]
+    order = [names.index(t.split(" · ", 1)[1]) for t in sql]
+    assert order == sorted(order)
+
+
+def test_experience_requirements_become_stories_from_the_resume() -> None:
+    r = _plan("s14")
+    stories = [i for i in r.plan.items if i.kind.value == "story"]
+    assert {"R1", "R2"} <= {i.requirement_id for i in stories}   # years of management, managing managers
+    assert all(i.questions for i in stories)
+    gold = _gold("s14")
+    cited = {g.requirement_id: g.evidence for g in gold.gaps}
+    for i in stories:
+        if cited[i.requirement_id]:
+            assert f"line {cited[i.requirement_id][0].resume_line}" in i.steps[0].text
+
+
+def test_quizzes_come_after_the_topics_they_cover() -> None:
+    r = _plan("s01", days=21, hours=3)
+    first_day = {}
+    for i in r.plan.items:
+        if i.kind.value in ("learn", "strengthen"):
+            first_day.setdefault(i.topic, i.day)
+    quizzes = [i for i in r.plan.items if i.kind.value == "quiz"]
+    assert quizzes
+    for q in quizzes:
+        for topic, day in first_day.items():
+            if topic in q.topic:
+                assert q.day > day
+
+
+def test_mock_interview_collects_questions() -> None:
+    last = _plan("s01").plan.items[-1]
+    assert last.kind.value == "review" and len(last.questions) >= 4
+
+
+def test_model_text_cannot_set_durations() -> None:
+    r = _plan("s02", model=RuleModel())
+    assert "model" in r.activity_source
+    for i in r.plan.items:
+        for st in i.steps if i.kind.value in ("learn", "strengthen") else []:
+            assert not re.search(r"\d+\s*(hours?|hrs?|minutes?|mins?)\b", st.text), st.text
+
+
+def test_old_plans_without_steps_still_load_and_render() -> None:
+    old = {"goal": "g", "deadline": "2026-12-27", "hours_per_day": 2,
+           "items": [{"day": "2026-12-27", "requirement_id": "REVIEW", "activity": "Review", "hours": 1}]}
+    plan = StudyPlan.model_validate(old)
+    assert plan.items[0].steps == [] and plan.items[0].kind.value == "learn"
+    md = plan_markdown(PlanResult(plan), _gold("s01"))
+    assert "Review" in md

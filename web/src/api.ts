@@ -21,7 +21,22 @@ export interface Requirement { id: string; text: string; skill: string; priority
 export interface Evidence { resume_line: number; quote: string }
 export interface Gap { requirement_id: string; status: Verdict; evidence: Evidence[]; note: string }
 export interface GapAnalysis { pair_id: string; requirements: Requirement[]; gaps: Gap[] }
-export interface StudyItem { day: string; requirement_id: string; activity: string; hours: number }
+export type SessionKind = "learn" | "strengthen" | "revise" | "story" | "quiz" | "project" | "review";
+export interface SessionStep { label: string; minutes: number; text: string }
+export interface StudyItem {
+  day: string;
+  requirement_id: string;
+  activity: string;
+  hours: number;
+  // Added with the study-session planner; older runs leave these out.
+  id?: string;
+  kind?: SessionKind;
+  topic?: string;
+  steps?: SessionStep[];
+  done_when?: string;
+  questions?: string[];
+  resource?: string;
+}
 export interface StudyPlan { goal: string; deadline: string; hours_per_day: number; items: StudyItem[] }
 export interface Check { ok: boolean; detail: string }
 export interface Evaluation {

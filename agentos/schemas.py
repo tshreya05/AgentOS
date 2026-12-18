@@ -71,11 +71,34 @@ class GapAnalysis(BaseModel):
         return self
 
 
+class SessionKind(str, Enum):
+    LEARN = "learn"            # a missing skill: learn a topic from scratch
+    STRENGTHEN = "strengthen"  # a partial skill: the topics the resume does not show yet
+    REVISE = "revise"          # a skill the resume already shows: recap and likely questions
+    STORY = "story"            # experience, years, domain or behaviour: prepare what to say
+    QUIZ = "quiz"              # spaced recall of topics from earlier days
+    PROJECT = "project"        # spare time: a small build that ties a skill's topics together
+    REVIEW = "review"          # the final mock interview
+
+
+class SessionStep(BaseModel):
+    label: str                 # "Learn", "Practise", "Check", ...
+    minutes: int = Field(ge=0, le=720)
+    text: str
+
+
 class StudyItem(BaseModel):
     day: date
     requirement_id: str
-    activity: str
+    activity: str              # one-line headline (kept for plain-text reports and older runs)
     hours: float = Field(gt=0, le=12)
+    id: str = ""
+    kind: SessionKind = SessionKind.LEARN
+    topic: str = ""            # e.g. "SQL · Window functions"
+    steps: list[SessionStep] = Field(default_factory=list)
+    done_when: str = ""
+    questions: list[str] = Field(default_factory=list)
+    resource: str = ""
 
 
 class StudyPlan(BaseModel):

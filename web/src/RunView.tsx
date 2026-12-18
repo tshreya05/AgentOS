@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api, cap, fmtDay, fmtHours, type Gap, type RunDetail, type Verdict } from "./api";
+import {
+  api, cap, fmtDay, fmtHours, type Gap, type RunDetail, type SessionKind, type StudyItem, type Verdict,
+} from "./api";
 import { go, STATUS_LABEL } from "./App";
 import AgentRelay from "./components/reactbits/AgentRelay";
 import CountUp from "./components/reactbits/CountUp";
@@ -338,12 +340,47 @@ function GapTable({ run, filter, setFilter }: { run: RunDetail; filter: Filter; 
   );
 }
 
+const KIND_TEXT: Record<SessionKind, string> = {
+  learn: "Learn", strengthen: "Strengthen", revise: "Revise", story: "Your story",
+  quiz: "Quiz", project: "Project", review: "Mock interview",
+};
+
+/** Ticked steps for one run, kept in this browser only. */
+function usePlanTicks(runId: string): [Set<string>, (key: string) => void] {
+  const storageKey = `agentos:plan:${runId}`;
+  const [ticks, setTicks] = useState<Set<string>>(() => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(storageKey) ?? "[]") as string[]);
+    } catch {
+      return new Set();
+    }
+  });
+  const toggle = useCallback((key: string) => {
+    setTicks((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...next]));
+      } catch {
+        /* storage full or blocked: ticks just won't persist */
+      }
+      return next;
+    });
+  }, [storageKey]);
+  return [ticks, toggle];
+}
+
 function PlanView({ run }: { run: RunDetail }) {
   const plan = run.study_plan!;
   const req = Object.fromEntries(run.gap_analysis!.requirements.map((r) => [r.id, r]));
-  const days = new Map<string, typeof plan.items>();
+  const days = new Map<string, StudyItem[]>();
   for (const it of plan.items) days.set(it.day, [...(days.get(it.day) ?? []), it]);
   const warnings = run.plan_notes?.warnings ?? [];
+  const [ticks, toggle] = usePlanTicks(run.id);
+  const keyed = plan.items.map((it, i) => ({ it, key: it.id || `${it.day}-${i}` }));
+  const stepKeys = keyed.flatMap(({ it, key }) => (it.steps ?? []).map((_, j) => `${key}:${j}`));
+  const done = stepKeys.filter((k) => ticks.has(k)).length;
   return (
     <section className="card">
       <div className="card-title-row">
@@ -352,6 +389,19 @@ function PlanView({ run }: { run: RunDetail }) {
           {days.size} {days.size === 1 ? "day" : "days"} · {fmtHours(plan.items.reduce((a, i) => a + i.hours, 0))}
         </span>
       </div>
+      {stepKeys.length > 0 && (
+        <div className="plan-progress" aria-live="polite">
+          <div className="plan-progress-bar"><span style={{ width: `${(done / stepKeys.length) * 100}%` }} /></div>
+          <span className="plan-progress-text">{done} of {stepKeys.length} steps done</span>
+        </div>
+      )}
+      {stepKeys.length > 0 && (
+        <p className="muted plan-intro">
+          Each session is a block of focused time: learn the topic, practise it, then check yourself
+          without notes. Topics come back as short quizzes a few days later, and the last day is a mock
+          interview. Tick steps as you go; ticks are saved in this browser.
+        </p>
+      )}
       {warnings.map((w) => (
         <div key={w} className="banner banner-warn">{w}</div>
       ))}
@@ -361,25 +411,80 @@ function PlanView({ run }: { run: RunDetail }) {
       <ol className="days">
         {[...days.entries()].map(([day, items]) => (
           <li key={day} className="day">
-            <div className="day-date">{fmtDay(day)}</div>
+            <div className="day-date">
+              {fmtDay(day)}
+              <span className="day-total">{fmtHours(items.reduce((a, i) => a + i.hours, 0))}</span>
+            </div>
             <ul className="day-items">
-              {items.map((it, i) => {
-                const review = it.requirement_id === "REVIEW";
-                return (
-                  <li key={i} className={`item${review ? " item-review" : ""}`}>
-                    <span className="hours">{fmtHours(it.hours)}</span>
-                    <div>
-                      <div className="item-title">{review ? "Review and mock interview" : cap(req[it.requirement_id]?.text)}</div>
-                      <div className="item-activity">{it.activity}</div>
-                    </div>
-                  </li>
-                );
+              {items.map((it) => {
+                const key = keyed.find((k) => k.it === it)!.key;
+                return it.steps?.length
+                  ? <Session key={key} it={it} k={key} reqText={req[it.requirement_id]?.text} ticks={ticks} toggle={toggle} />
+                  : <OldItem key={key} it={it} reqText={req[it.requirement_id]?.text} />;
               })}
             </ul>
           </li>
         ))}
       </ol>
     </section>
+  );
+}
+
+function Session({ it, k, reqText, ticks, toggle }: {
+  it: StudyItem; k: string; reqText?: string; ticks: Set<string>; toggle: (key: string) => void;
+}) {
+  const kind = it.kind ?? "learn";
+  const steps = it.steps ?? [];
+  const allDone = steps.every((_, j) => ticks.has(`${k}:${j}`));
+  return (
+    <li className={`session session-${kind}${allDone ? " session-done" : ""}`}>
+      <div className="session-head">
+        <span className={`kind kind-${kind}`}>{KIND_TEXT[kind]}</span>
+        <span className="hours">{fmtHours(it.hours)}</span>
+      </div>
+      <div className="session-topic">{it.topic || it.activity}</div>
+      {reqText && kind !== "review" && (
+        <div className="session-req">For {it.requirement_id}: {cap(reqText)}</div>
+      )}
+      <ol className="psteps">
+        {steps.map((st, j) => {
+          const id = `${k}:${j}`;
+          return (
+            <li key={j} className={ticks.has(id) ? "pstep pstep-done" : "pstep"}>
+              <label>
+                <input type="checkbox" checked={ticks.has(id)} onChange={() => toggle(id)} />
+                <span className="step-body">
+                  <span className="step-label">{st.label}<span className="step-min">{st.minutes} min</span></span>
+                  <span className="step-text">{st.text}</span>
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ol>
+      {it.done_when && <div className="session-done-when"><strong>Done when:</strong> {it.done_when}</div>}
+      {(it.questions?.length ?? 0) > 0 && (
+        <details className="session-questions" open={kind === "review"}>
+          <summary>{kind === "review" ? "Mock interview questions" : "Likely interview questions"} ({it.questions!.length})</summary>
+          <ul>{it.questions!.map((q) => <li key={q}>{q}</li>)}</ul>
+        </details>
+      )}
+      {it.resource && <div className="session-resource">Resource: {it.resource}</div>}
+    </li>
+  );
+}
+
+/** A plan item from before sessions had steps. */
+function OldItem({ it, reqText }: { it: StudyItem; reqText?: string }) {
+  const review = it.requirement_id === "REVIEW";
+  return (
+    <li className={`item${review ? " item-review" : ""}`}>
+      <span className="hours">{fmtHours(it.hours)}</span>
+      <div>
+        <div className="item-title">{review ? "Review and mock interview" : cap(reqText)}</div>
+        <div className="item-activity">{it.activity}</div>
+      </div>
+    </li>
   );
 }
 

@@ -113,7 +113,8 @@ def test_sample_jds_are_offered(client: TestClient) -> None:
 def test_interrupted_run_resumes_from_the_page(tmp_path: Path) -> None:
     model = RuleModel(crash_on_activities=True)   # dies while writing the study plan
     with TestClient(create_app(tmp_path, model)) as c:
-        run_id = c.post("/api/runs", data=form(), files=upload()).json()["id"]
+        # s02 has skills outside the built-in syllabus, so planning asks the model
+        run_id = c.post("/api/runs", data=form("s02"), files=upload("s02")).json()["id"]
         view = wait_done(c, run_id)
         assert view["status"] == "interrupted"
         assert [s["state"] for s in view["steps"]][:3] == ["done"] * 3
