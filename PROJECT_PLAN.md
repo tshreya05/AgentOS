@@ -1,6 +1,6 @@
 # AgentOS: Project Plan and Timeline
 
-Source: `README.md` (AgentOS: Personal AI Operating System). Status at planning: no code yet.
+Source: the original plan, now in `docs/VISION.md` (AgentOS: Personal AI Operating System). Status at planning: no code yet.
 Plan date: 2026-12-17. Start: **Thu 2026-12-17 (today)**. Weeks run Thursday to Wednesday.
 
 > Holiday note: dates assume no time off. If you take the Christmas–New Year week off, shift every date below by one week.
@@ -25,7 +25,7 @@ Calendar (Milestone 2) and Gmail (Milestone 3) come only after the MVP loop is m
 | Personal / small-team use, not public SaaS | Public launch adds security review, billing, Google OAuth app verification |
 | A second person can review ~20 resume/JD pairs for the eval set | Without a reviewer, the "definition of done" cannot be measured |
 
-## 3. Gaps in the README that this plan fills
+## 3. Gaps in the original plan that this plan fills
 
 1. **Definition of done is not measurable.** "Gaps match what a human reviewer would identify" needs numbers.
    Proposed MVP targets on a 20-pair test set: gap **recall ≥ 0.75**, **precision ≥ 0.80**, **grounding ≥ 95%**
@@ -96,7 +96,7 @@ Each phase ends with an **exit gate**: do not start the next phase until it pass
 - Red-team set: injected instructions in resume/JD/web pages, oversized files, wrong file types.
 - Fix the top failure modes; re-run eval.
 - Docker Compose; deploy to a single VM or a PaaS; secrets management; backups for Postgres.
-- Write up results; fill in X and Y in the README resume bullet.
+- Write up results; add the measured results to the README.
 
 **Exit gate:** MVP targets in §3.1 met, deployed, results documented.
 
