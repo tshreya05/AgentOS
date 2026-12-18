@@ -29,6 +29,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from agentos.cli import make_model, report_markdown
 from agentos.config import ROOT
+from agentos.labelling import make_router as labelling_router
 from agentos.llm import ChatModel
 from agentos.parsing.jd import parse_jd
 from agentos.workflow import build_graph, new_state, run_config
@@ -170,7 +171,8 @@ def _jd_title(text: str) -> str:
     return "Job description"
 
 
-def create_app(data_dir: Path | None = None, model: ChatModel | None = None) -> FastAPI:
+def create_app(data_dir: Path | None = None, model: ChatModel | None = None,
+               pairs_dir: Path | None = None) -> FastAPI:
     runner_box: dict[str, Runner] = {}
 
     @asynccontextmanager
@@ -183,6 +185,8 @@ def create_app(data_dir: Path | None = None, model: ChatModel | None = None) -> 
 
     def runner() -> Runner:
         return runner_box["r"]
+
+    app.include_router(labelling_router(pairs_dir or SAMPLE_DIR))
 
     @app.get("/api/health")
     def health() -> dict:

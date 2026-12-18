@@ -5,6 +5,7 @@ import StatusMark, { type StatusMarkStatus } from "./components/reactbits/Status
 import { Footer } from "./HomeSections";
 import NewRun from "./NewRun";
 import RunView from "./RunView";
+import { LabelList, Labeller } from "./Labeller";
 
 function useHashRoute(): string {
   const [hash, setHash] = useState(window.location.hash);
@@ -125,6 +126,8 @@ function RunsMenu({ runs, activeId }: { runs: RunSummary[]; activeId: string | n
 export default function App() {
   const hash = useHashRoute();
   const runId = hash.match(/^#\/run\/([0-9a-f]{8})$/)?.[1] ?? null;
+  const labelId = hash.match(/^#\/label\/(r\d{2})$/)?.[1] ?? null;
+  const labelling = labelId !== null || hash === "#/label";
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [offline, setOffline] = useState(false);
 
@@ -172,13 +175,17 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main className={runId ? "main main-run" : "main"}>
+      <main className={runId || labelling ? "main main-run" : "main"}>
         {offline && (
           <div className="banner banner-warn" role="status">
             Can’t reach the AgentOS server. Start it with <code>python -m agentos.api</code>.
           </div>
         )}
-        {runId ? (
+        {labelId ? (
+          <Labeller key={labelId} id={labelId} />
+        ) : labelling ? (
+          <LabelList />
+        ) : runId ? (
           <RunView key={runId} id={runId} onChange={refresh} />
         ) : (
           <NewRun runs={runs} onCreated={(id) => { refresh(); go(`/run/${id}`); window.scrollTo({ top: 0 }); }} />

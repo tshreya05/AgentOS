@@ -88,6 +88,17 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return res.status === 204 ? (undefined as T) : res.json();
 }
 
+export type LabelStatus = Verdict | "TODO";
+export interface LabelGap { requirement_id: string; status: LabelStatus; evidence: Evidence[]; note: string }
+export interface LabelPairSummary { id: string; title: string; done: number; total: number; final: boolean }
+export interface LabelPair extends LabelPairSummary {
+  jd_text: string;
+  resume_lines: string[];
+  requirements: Requirement[];
+  gaps: LabelGap[];
+}
+export interface LabelSaveResult { done: number; total: number; final: boolean; needs_line: string[] }
+
 export const api = {
   runs: () => call<RunSummary[]>("/api/runs"),
   run: (id: string) => call<RunDetail>(`/api/runs/${id}`),
@@ -98,6 +109,12 @@ export const api = {
   resume: (id: string) => call<{ id: string }>(`/api/runs/${id}/resume`, { method: "POST" }),
   remove: (id: string) => call<void>(`/api/runs/${id}`, { method: "DELETE" }),
   reportUrl: (id: string) => `/api/runs/${id}/report.md`,
+  labelPairs: () => call<LabelPairSummary[]>("/api/labels"),
+  labelPair: (id: string) => call<LabelPair>(`/api/labels/${id}`),
+  saveLabels: (id: string, gaps: LabelGap[]) =>
+    call<LabelSaveResult>(`/api/labels/${id}`, {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gaps }),
+    }),
 };
 
 /** Parse "YYYY-MM-DD" as a local date (not UTC midnight). */

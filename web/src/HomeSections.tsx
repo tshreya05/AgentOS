@@ -462,6 +462,7 @@ export function Footer() {
           <button type="button" onClick={() => scrollToSection("start")}>Start an analysis</button>
           <button type="button" onClick={() => scrollToSection("preview")}>Example report</button>
           <button type="button" onClick={() => scrollToSection("features")}>How it’s built</button>
+          <a href="#/label" onClick={() => window.scrollTo({ top: 0 })}>Label resumes</a>
         </nav>
         <div className="footer-meta muted">
           <span><HugeiconsIcon icon={CodeIcon} size={14} /> Runs at 127.0.0.1 · model via Ollama</span>
