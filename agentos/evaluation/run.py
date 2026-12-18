@@ -42,6 +42,7 @@ from agentos.schemas import GapAnalysis
 ROOT = Path(__file__).resolve().parents[2]
 PAIRS = ROOT / "eval" / "pairs"
 RESULTS = ROOT / "eval" / "results"
+REAL_RESULTS = ROOT / "data" / "eval-real"  # git-ignored: reports on real resumes quote them
 ANALYSERS = ("baseline", "agent", "hybrid")
 
 
@@ -157,9 +158,11 @@ def main() -> None:
     report = run(args.analyser, labelled_pairs(args.pairs), args.as_of, model)
     print_report(report)
     if args.save:
-        RESULTS.mkdir(parents=True, exist_ok=True)
+        real = any(not p.startswith("s") for p in (x["pair"] for x in report["per_pair"]))
+        folder = REAL_RESULTS if real else RESULTS
+        folder.mkdir(parents=True, exist_ok=True)
         tag = args.analyser if model is None else f"{args.analyser}-{model.name.replace(':', '_')}"
-        out = RESULTS / f"{tag}-{date.today():%Y%m%d}.json"
+        out = folder / f"{tag}-{date.today():%Y%m%d}{'-real' if real else ''}.json"
         out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print(f"\nsaved {out.relative_to(ROOT)}")
 

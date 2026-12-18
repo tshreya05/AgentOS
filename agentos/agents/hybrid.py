@@ -8,14 +8,18 @@ said "met" too easily and timed out on long replies.
 How:
 1. Read the resume through the read-only Filesystem MCP server.
 2. Run the keyword baseline on every requirement.
-3. Keep baseline "met" verdicts as they are.
+3. Keep baseline "met" verdicts when the line clearly covers the requirement. Send the rest of
+   them to the model as well: a line that only names the broader skill ("LLMs" for "fine-tuning
+   language models"), or a claim in the summary, is not proof (on 4 real resumes, 7 of 13
+   errors were keyword "met" verdicts like these).
 4. For the rest, ask the model about ONE requirement at a time, showing the keyword result as
    a hint. The resume comes first in the prompt so Ollama can reuse it between calls.
 5. Accept the model's answer only if it is grounded: for met/partial it must name a real
    resume line and copy a phrase that appears on that line. Otherwise keep the keyword verdict.
 6. Deterministic guards win over the model: fewer dated years than an "N+ years" requirement
    caps the verdict at partial; a keyword partial (listed in skills, adjacent tool) is never
-   pushed down to missing; lines with embedded instructions are never citable.
+   pushed down to missing, and a keyword "met" no lower than partial; lines with embedded
+   instructions are never citable.
 7. A model call that fails twice keeps the keyword verdict, never a guess.
 """
 
@@ -29,7 +33,9 @@ from pathlib import Path
 from typing import Any
 
 from agentos.agents.profile import INJECTION, pick_resume
+from agentos.baseline.analyzer import _target_skills
 from agentos.baseline.analyzer import judge as keyword_judge
+from agentos.baseline.skills import mentions, skills_in
 from agentos.llm import ChatModel, LLMCall, LLMError
 from agentos.mcp.client import FilesystemTools, ResumeLineOut, ToolCall
 from agentos.parsing.resume import ParsedResume, ResumeLine
@@ -46,8 +52,15 @@ Status:
 - met: the resume shows the candidate did this in a job, project or degree.
 - partial: related but weaker: only listed in a skills section with no described use; an \
 adjacent tool in the same ecosystem (MySQL for PostgreSQL, Cypress for Playwright, TensorFlow \
-for PyTorch); or fewer years than asked. A different programming language does NOT count.
+for PyTorch); only the broader field, not the specific thing asked (general LLM work for \
+"fine-tuning"); a weaker item of the same kind (a course certificate for "a certification", an \
+unpublished research project for "a publication"); or fewer years than asked. A different \
+programming language does NOT count.
 - missing: nothing in the resume supports it.
+
+A skill named in a skills list AND used in a job or project is met: cite the job or project line.
+Soft skills (communication, documentation, mentoring) are met when the resume describes doing \
+them: writing reports or docs, presenting, documenting results, leading reviews.
 
 Be strict: if the resume does not clearly show it, it is not met.
 For met or partial give the ONE best line number and copy a short phrase from that line, \
@@ -94,11 +107,42 @@ def _hint(gap: Gap) -> str:
     if gap.status is Status.MISSING:
         return "A keyword check found no matching line."
     line = gap.evidence[0].resume_line
+    if gap.status is Status.MET:
+        return (f"A keyword check matched line {line}, but that line may only name the broader "
+                "skill or be a summary claim. Check the resume shows the whole requirement.")
     if "skills only" in gap.note.lower():
-        return f"A keyword check found it only in a skills list (line {line})."
+        return (f"A keyword check found it in a skills list (line {line}). If a job or project "
+                "also uses it, it is met.")
     if "related" in gap.note.lower():
         return f"A keyword check found only a related tool (line {line})."
     return f"A keyword check suggested line {line} ({gap.note or 'weaker evidence'})."
+
+
+_STOP = frozenset(re.split(r"\s+", """a an and or the of for to in on with using use such as e.g eg like including include
+experience experienced years year strong solid good proven hands-on hands working work knowledge
+understanding familiarity ability skills skill professional production level plus preferred similar
+other related tools tool fundamentals basics building build built designing design developing
+develop writing write running run clear"""))
+
+
+def _needs_check(req: Requirement, line: ResumeLine) -> bool:
+    """Is a keyword "met" weak proof? True for a summary claim, or when the requirement asks for
+    something the cited line does not mention beyond the matched skill name."""
+    if line.section == "summary":
+        return True
+    text = req.text.lower()
+    for skill in skills_in(req.text):  # the skill's own name is what the keyword matched
+        text = text.replace(skill.name.lower(), " ")
+    words = [w for w in re.findall(r"[a-z][a-z+#/.-]{2,}", text) if w not in _STOP]
+    return any(w[:5] not in line.text.lower() for w in words)
+
+
+def _work_line(req: Requirement, resume: ParsedResume, citable: dict[int, str]) -> ResumeLine | None:
+    """A job or project line naming the skill: better evidence than a summary claim."""
+    skills = _target_skills(req.text)
+    return next((ln for ln in resume.lines
+                 if ln.number in citable and ln.section not in (None, "summary")
+                 and not ln.in_list_section and any(mentions(s, ln.text) for s in skills)), None)
 
 
 def _norm(s: str) -> str:
@@ -145,7 +189,12 @@ def judge_hybrid(
         kw.evidence = [e for e in kw.evidence if e.resume_line in citable]
         if kw.status is not Status.MISSING and not kw.evidence:
             kw = Gap(requirement_id=req.id, status=Status.MISSING, note="Keyword hit not citable.")
-        if kw.status is Status.MET:
+        by_line = {ln.number: ln for ln in resume.lines}
+        if kw.status is Status.MET and by_line[kw.evidence[0].resume_line].section == "summary":
+            work = _work_line(req, resume, citable)
+            if work is not None:
+                kw.evidence = [Evidence(resume_line=work.number, quote=work.text)]
+        if kw.status is Status.MET and not _needs_check(req, by_line[kw.evidence[0].resume_line]):
             gaps.append(kw)
             decided[req.id] = "keyword"
             continue
@@ -168,6 +217,13 @@ def judge_hybrid(
             continue
 
         status = Status(reply["status"])
+        if status is Status.MISSING and kw.status is Status.MET:
+            # The keyword check found the skill on a real line, so it is at least related:
+            # the model may say "not the specific thing asked" (partial), not "nothing at all".
+            gaps.append(Gap(requirement_id=req.id, status=Status.PARTIAL, evidence=kw.evidence,
+                            note="The local model judged the matched line too broad for this."))
+            decided[req.id] = "guard"
+            continue
         if status is Status.MISSING and kw.status is Status.PARTIAL:
             # A keyword partial is a fact (listed in skills, or an adjacent tool), which the guide
             # defines as partial. The model may upgrade it to met, but not erase it.
