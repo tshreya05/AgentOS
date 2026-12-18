@@ -21,7 +21,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from agentos.agents.planning import PlanResult, plan_markdown
 from agentos.config import ROOT, load_settings
-from agentos.llm import ChatModel, OllamaModel
+from agentos.llm import CachedModel, ChatModel, OllamaModel
 from agentos.schemas import GapAnalysis, StudyPlan
 from agentos.workflow import RunState, build_graph, new_state, run_config
 
@@ -81,8 +81,10 @@ def _finish(graph, run_id: str) -> int:
 
 
 def make_model(name: str | None = None) -> ChatModel:
+    """The local model, with an answer cache so repeated runs skip calls already made."""
     cfg = load_settings()
-    return OllamaModel(name or cfg.llm_model, cfg.ollama_host, cfg.llm_timeout)
+    return CachedModel(OllamaModel(name or cfg.llm_model, cfg.ollama_host, cfg.llm_timeout),
+                       DATA / "cache" / "model-replies.sqlite")
 
 
 def main(argv: list[str] | None = None, model: ChatModel | None = None) -> int:

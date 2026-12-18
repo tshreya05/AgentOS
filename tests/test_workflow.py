@@ -69,10 +69,10 @@ def test_full_run_meets_goal(saver) -> None:
 
 
 def test_resume_after_crash_skips_finished_steps(saver) -> None:
-    config = wf.run_config("t-s02")
+    config = wf.run_config("t-s08")
     crashing = RuleModel(crash_on_activities=True)
     with pytest.raises(SimulatedCrash):
-        wf.build_graph(crashing, saver).invoke(start("s02"), config)
+        wf.build_graph(crashing, saver).invoke(start("s08"), config)
     graph = wf.build_graph(RuleModel(), saver)
     snapshot = graph.get_state(config)
     assert snapshot.next == ("build_plan",)
@@ -158,8 +158,8 @@ def test_short_time_reports_what_did_not_fit() -> None:
 
 
 def test_activities_fall_back_to_templates_when_model_fails() -> None:
-    # s02 has skills outside the built-in syllabus (Terraform, Rust, ...)
-    r = build_study_plan(_gold("s02"), AS_OF, date(2026, 12, 28), 2,
+    # s08 has must-haves outside the built-in syllabus (Figma, interaction design)
+    r = build_study_plan(_gold("s08"), AS_OF, date(2026, 12, 28), 2,
                          model=RuleModel(fail_activities=True))
     assert "template" in r.activity_source and "model" not in r.activity_source
     assert all(i.activity and i.steps for i in r.plan.items)
@@ -244,7 +244,7 @@ def test_mock_interview_collects_questions() -> None:
 
 
 def test_model_text_cannot_set_durations() -> None:
-    r = _plan("s02", model=RuleModel())
+    r = _plan("s08", model=RuleModel())
     assert "model" in r.activity_source
     for i in r.plan.items:
         for st in i.steps if i.kind.value in ("learn", "strengthen") else []:

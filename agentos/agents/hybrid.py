@@ -36,7 +36,7 @@ from agentos.parsing.resume import ParsedResume, ResumeLine
 from agentos.schemas import Evidence, Gap, GapAnalysis, Requirement, Status
 
 _YEARS = re.compile(r"(\d+)\+?\s*years?", re.IGNORECASE)
-MAX_REPLY_TOKENS = 200
+MAX_REPLY_TOKENS = 80   # a reply is about 15 tokens; every token costs ~0.3 s on a CPU
 
 SYSTEM_PROMPT = """You check one job requirement against a resume.
 
@@ -51,7 +51,8 @@ for PyTorch); or fewer years than asked. A different programming language does N
 
 Be strict: if the resume does not clearly show it, it is not met.
 For met or partial give the ONE best line number and copy a short phrase from that line, \
-word for word. For missing use line 0 and an empty phrase. Reason: under 15 words."""
+word for word. For missing use line 0 and an empty phrase.
+Reply with compact JSON on one line."""
 
 
 @dataclass
@@ -70,12 +71,11 @@ def _schema() -> dict[str, Any]:
     return {
         "type": "object",
         "properties": {
-            "reason": {"type": "string"},
+            "status": {"type": "string", "enum": [s.value for s in Status]},
             "line": {"type": "integer"},
             "phrase": {"type": "string"},
-            "status": {"type": "string", "enum": [s.value for s in Status]},
         },
-        "required": ["reason", "line", "phrase", "status"],
+        "required": ["status", "line", "phrase"],
     }
 
 
@@ -168,7 +168,6 @@ def judge_hybrid(
             continue
 
         status = Status(reply["status"])
-        reason = str(reply.get("reason", ""))[:200]
         if status is Status.MISSING and kw.status is Status.PARTIAL:
             # A keyword partial is a fact (listed in skills, or an adjacent tool), which the guide
             # defines as partial. The model may upgrade it to met, but not erase it.
@@ -177,7 +176,8 @@ def judge_hybrid(
             decided[req.id] = "guard"
             continue
         if status is Status.MISSING:
-            gaps.append(Gap(requirement_id=req.id, status=status, note=f"Model: {reason}"))
+            gaps.append(Gap(requirement_id=req.id, status=status,
+                            note="The local model found nothing in the resume that supports this."))
             decided[req.id] = "model"
             continue
         evidence = _grounded(reply, citable)
@@ -189,7 +189,8 @@ def judge_hybrid(
             continue
         capped = _years_cap(req, years, status)
         decided[req.id] = "guard" if capped is not status else "model"
-        note = f"Model: {reason}" + (f" Capped: {years} dated years." if capped is not status else "")
+        note = (f"The local model judged this {status.value} from line {evidence.resume_line}."
+                + (f" Capped at partial: {years} dated years." if capped is not status else ""))
         gaps.append(Gap(requirement_id=req.id, status=capped, evidence=[evidence], note=note))
     return gaps, decided, rejected, failed
 

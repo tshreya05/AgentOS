@@ -11,9 +11,9 @@ Every requirement gets the kind of preparation that fits it:
 - topics come back as short quizzes two days later (spaced recall), spare time goes to a small
   project per skill, and the last day is a mock interview built from every question collected.
 
-Topics come from a reviewed syllabus (`syllabus.py`). Only skills it does not cover are written
-by the local model, in one call, and any timings it adds are removed: the schedule alone decides
-hours. If the model fails, a plain template is used.
+Topics come from a reviewed syllabus (`syllabus.py`). Only must-have skills it does not cover are
+written by the local model, in one call, and any timings it adds are removed: the schedule alone
+decides hours. Nice-to-haves outside the syllabus, or a failed model call, get a plain template.
 
 Scheduling is deterministic and never exceeds the daily hours or the deadline (the StudyPlan
 schema rejects anything else). When time is short, sessions are shortened first, then the least
@@ -48,14 +48,15 @@ REVIEW_ID = "REVIEW"
 SLOT = 0.5            # hours: the smallest unit of scheduled time
 SHORT = 0.5           # quizzes, stories and revision
 REVIEW_HOURS = 1.0    # the final mock interview
-MAX_MODEL_SKILLS = 3  # skills outside the syllabus written by the model in one call (CPU: ~1 min each)
+MAX_MODEL_SKILLS = 3  # must-have skills outside the syllabus written by the model in one call
 TOKENS_PER_SKILL = 330
 
 SYSTEM_PROMPT = """You write interview study topics for each skill listed.
 For each skill give exactly 2 topics: fundamentals first, then a deeper or practical topic.
 For each topic: a short name (2-5 words), what to learn, a hands-on exercise, how the candidate
 knows they are done, and 2 likely interview questions. Keep every field to one short sentence
-(under 20 words). Be specific to the skill. Do not mention hours, minutes or days. JSON only."""
+(under 20 words). Be specific to the skill. Do not mention hours, minutes or days.
+Reply with compact JSON on one line."""
 
 # Requirements about experience or background: never studied, always prepared as a story.
 _BACKGROUND = re.compile(
@@ -318,8 +319,10 @@ def _sessions(analysis: GapAnalysis, topic_hours: float, model: ChatModel | None
             (Priority.NICE, Status.PARTIAL): 4, (Priority.NICE, Status.MET): 5}
     gaps.sort(key=lambda g: (rank[(reqs[g.requirement_id].priority, g.status)], order[g.requirement_id]))
 
+    # Only must-haves outside the syllabus are worth a model call (about a minute each on a CPU).
     unknown = [reqs[g.requirement_id] for g in gaps
-               if g.status is not Status.MET and not _is_story(reqs[g.requirement_id])
+               if g.status is not Status.MET and reqs[g.requirement_id].priority is Priority.MUST
+               and not _is_story(reqs[g.requirement_id])
                and not course_for([s.name for s in skills_in(reqs[g.requirement_id].text)])]
     written, used_model = _model_topics(unknown[:MAX_MODEL_SKILLS], model)
     used_syllabus = used_template = False
