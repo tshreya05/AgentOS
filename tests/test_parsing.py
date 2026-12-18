@@ -87,3 +87,32 @@ def test_jd_priorities_and_splitting() -> None:
 def test_jd_paragraph_with_plus_is_not_a_heading() -> None:
     jd = "Title\nRequirements\nA long paragraph that says experience is a plus for some people here\n- Go\n"
     assert parse_jd(jd)[0].priority.value == "must"
+
+
+def test_jd_without_bullets_reads_lines_under_qualification_headings() -> None:
+    """Text pasted from a job site often loses its bullet characters."""
+    jd = (
+        "Generative AI Engineer\n\nLocation: Remote\n\nAbout the role\n"
+        "Build and ship LLM-powered features that customers use every day.\n\n"
+        "What you bring\n\nStrong Python\nKubernetes in production\n"
+        "Experience with search or ranking systems\n\n"
+        "Nice to have\nFine-tuning with LoRA\n\n"
+        "What we offer\nCompetitive pay and a learning budget.\n"
+    )
+    reqs = parse_jd(jd)
+    assert [(r.id, r.text) for r in reqs] == [
+        ("R1", "Strong Python"),
+        ("R2", "Kubernetes in production"),
+        ("R3", "Experience with search or ranking systems"),
+        ("N1", "Fine-tuning with LoRA"),
+    ]
+
+
+def test_jd_plain_text_without_qualification_heading_gives_nothing() -> None:
+    assert parse_jd("Engineer\n\nAbout the role\nWe build things.\n\nWhat we offer\nPay.\n") == []
+
+
+@pytest.mark.parametrize("bullet", ["–", "·", "●", "▪", "✓", "1.", "2)", "(a)"])
+def test_jd_other_bullet_styles(bullet: str) -> None:
+    reqs = parse_jd(f"Title\nRequirements\n{bullet} Go\n\nNice to have\n{bullet} Rust\n")
+    assert [(r.id, r.text) for r in reqs] == [("R1", "Go"), ("N1", "Rust")]

@@ -30,6 +30,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from agentos.cli import make_model, report_markdown
 from agentos.config import ROOT
 from agentos.llm import ChatModel
+from agentos.parsing.jd import parse_jd
 from agentos.workflow import build_graph, new_state, run_config
 
 RESUME_TYPES = {".pdf", ".docx", ".txt"}
@@ -244,6 +245,11 @@ def create_app(data_dir: Path | None = None, model: ChatModel | None = None) -> 
             raise HTTPException(422, "Paste the job description.")
         if len(jd_text) > MAX_JD_CHARS:
             raise HTTPException(422, "The job description is too long (20,000 characters max).")
+        if not parse_jd(jd_text):
+            raise HTTPException(422, (
+                "No requirements found in the job description. Put them under a heading such as "
+                "\"Requirements\" or \"What you bring\", one per line or as bullet points."
+            ))
         start = start or date.today()
         if interview <= start:
             raise HTTPException(422, "The interview must be after the first study day.")

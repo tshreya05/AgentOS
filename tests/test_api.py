@@ -59,6 +59,7 @@ def test_upload_runs_to_a_finished_report(client: TestClient, tmp_path: Path) ->
     ({"resume": ("cv.txt", b"", "text/plain")}, {}, 422),
     ({"resume": ("cv.txt", b"x" * (5 * 1024 * 1024 + 1), "text/plain")}, {}, 413),
     (None, {"jd_text": "   "}, 422),
+    (None, {"jd_text": "Engineer\n\nAbout the role\nWe build things.\n"}, 422),  # no requirements
     (None, {"interview": "2026-12-18"}, 422),
     (None, {"hours_per_day": "20"}, 422),
 ])
@@ -135,3 +136,10 @@ def test_samples_are_synthetic_only(client: TestClient) -> None:
 @pytest.mark.parametrize("sample_id", ["r01", "s99", "..", "s01%2F..%2Fr01", "S01"])
 def test_real_or_odd_sample_ids_are_refused(client: TestClient, sample_id: str) -> None:
     assert client.get(f"/api/samples/{sample_id}").status_code == 404
+
+
+def test_jd_pasted_without_bullets_is_accepted(client: TestClient) -> None:
+    jd = "Data Analyst\n\nWhat you bring\nSQL\nExcel\n\nNice to have\nPython\n"
+    res = client.post("/api/runs", data=form(jd_text=jd), files=upload())
+    assert res.status_code == 201
+    assert wait_done(client, res.json()["id"])["status"] == "done"
